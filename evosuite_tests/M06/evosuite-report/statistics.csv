@@ -1,0 +1,2 @@
+TARGET_CLASS,BranchCoverage,Total_Goals,Covered_Goals
+org.apache.commons.io.input.WindowsLineEndingInputStream,1.0,231,227

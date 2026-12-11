@@ -1,0 +1,22 @@
+Analysis & Code Smells
+FastDateParser is a thread-safe, serializable replacement for SimpleDateFormat in Apache Commons Lang with strict serialization compatibility (serialVersionUID = 3L), package-private test hooks (TimeZoneStrategy, clear(), getPatterns(), JAPANESE_IMPERIAL), and lenient Calendar parsing semantics. Refactoring should remain focused—removing duplicated lookup logic, convoluted control flow, and legacy switch/instanceof boilerplate without altering parsing edge cases or public/package-private contracts:
+
+Duplicated Optional-Period Map Lookup (CaseInsensitiveTextStrategy & TimeZoneStrategy): Both strategies look up a parsed token in a Map and fall back to key + '.' when the display name omits a trailing period—repeated three times across CaseInsensitiveTextStrategy.setCalendar (locale fold + Locale.ROOT fold) and TimeZoneStrategy.setCalendar. Extracting a shared getWithOptionalPeriod(Map<String, T>, String) helper eliminates this repetition.
+
+Legacy switch Statements & instanceof Casts (ISO8601TimeZoneStrategy, getStrategy, equals): ISO8601TimeZoneStrategy.getStrategy and FastDateParser.getStrategy rely on verbose switch statements with manual break and fall-through comments, while equals uses a pre-Java 16 instanceof check with an explicit cast and omits a this == obj fast path.
+
+Side-Effecting Condition in Quote Parsing (StrategyParser.literal): if (c == '\'' && (++currentIdx == pattern.length() || pattern.charAt(currentIdx) != '\'')) mutates currentIdx inside a compound boolean expression, obscuring the distinction between an escaped quote ('') and a quote delimiter toggle (').
+
+Imperative Loops & Boilerplate (init, NumberStrategy.parse, simpleQuote): init uses an infinite for (;;) loop, NumberStrategy.parse uses for (; idx < last; ++idx) loops with manual break statements, and simpleQuote uses a 12-branch fall-through switch to escape regex metacharacters.
+
+Critical Behavioral Invariants Preserved:
+
+Serialization layout (serialVersionUID = 3L, non-transient field names/types, readObject validation via SerializationUtils.requireNonNull).
+
+WeekDateRecorder extending GregorianCalendar with target == null guards to handle callbacks triggered during superclass construction.
+
+PatternStrategy.parse matching against source.substring(pos.getIndex()) and converting IllegalArgumentException from setCalendar into a ParsePosition error index.
+
+Exact exception types and messages (including the JAPANESE_IMPERIAL pre-1868 note in parse(String)).
+
+Summary of ChangesDeduplicated Trailing-Period Fallback Lookups (getWithOptionalPeriod): Consolidated the repeated map.get(key) / map.get(key + '.') resolution shared by CaseInsensitiveTextStrategy.setCalendar (both locale and Locale.ROOT passes) and TimeZoneStrategy.setCalendar.   Modernized switch Expressions & Pattern Matching (ISO8601TimeZoneStrategy, getStrategy, WeekDateRecorder, equals): Replaced verbose switch statements and fall-through branches with arrow-syntax switch expressions/statements, and updated equals with a this == obj check and Java 16+ pattern matching instanceof.   Simplified Literal Quote & Number Scanning (StrategyParser.literal, NumberStrategy.parse, simpleQuote): Separated escaped single-quote ('') handling from quote-state toggling in StrategyParser.literal, replaced manual loop break blocks with idiomatic while conditions in NumberStrategy.parse and init, and streamlined regex escaping in simpleQuote via REGEX_METACHARS.

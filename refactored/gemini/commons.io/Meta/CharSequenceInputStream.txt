@@ -1,0 +1,27 @@
+Analysis & Code Smells
+CharSequenceInputStream is well-tested Apache Commons IO code, so refactoring should remain surgical while eliminating structural duplication and imperative noise:
+
+Duplicated Buffer-Refill & EOF Loops (read(), read(byte[], int, int), skipBytes(long)): All three methods repeat the same if (bBuf.hasRemaining()) ... else { fillBuffer(); if (!bBuf.hasRemaining() && encodingComplete()) ... } control flow. Extracting a single ensureBufferedBytes() helper removes this triplication and turns read() from an infinite loop into a linear guard.
+
+Duplicated Encoder/Buffer Reset Logic (Constructor & reset()): Both the constructor's CharacterCodingException recovery block and reset() manually reset charsetEncoder, endOfInputDrained, encoderFlushed, cBuf, bBuf, and position. Consolidating this into a resetState() helper prevents state drift between initialization failure recovery and stream reset().
+
+Parameter Reassignment (read(byte[], int, int), skipBytes(long)): Mutating method parameters (off, len, n) inside loops obscures initial arguments and prevents marking parameters final. Local loop variables improve readability.
+
+Inconsistent Field Qualification & NIO Buffer Idioms: Mixing this.bBuf / this.cBuf / this.charsetEncoder with unqualified field access adds visual noise, and Uncheck.get(() -> builder.getCharSequence()) can use a method reference (builder::getCharSequence).
+
+Behavioral Invariants to Preserve:
+
+read(byte[], int, int) validates array bounds via IOUtils.checkFromIndexSize before checking len == 0 or closed.
+
+available() delegates directly to bBuf.remaining() (which becomes 0 upon close() via bBuf.position(bBuf.limit())).
+
+reset() unconditionally calls mark(0) at the end, even when mark == NO_MARK.
+
+Constructor-time CharacterCodingException is swallowed and state is rewound so the exception is thrown lazily on the first read/skip.
+
+Summary of Changes
+Deduplicated Buffer Refill & EOF Logic (ensureBufferedBytes()): Centralized the repeated buffer-underflow and encodingComplete() checks used across read(), read(byte[], int, int), and skipBytes(long), simplifying read() to a linear flow without an infinite loop.
+
+Consolidated Encoder/Buffer Reset (resetState()): Unified the state-reset sequence shared between constructor exception recovery and reset().
+
+Eliminated Parameter Mutation & Inconsistent Field Prefixes: Made parameters final in read(byte[], int, int) and skipBytes(long) using dedicated local loop variables (offset, remaining), standardized field references, replaced the constructor lambda with builder::getCharSequence, and initialized bBuf directly via limit(0).

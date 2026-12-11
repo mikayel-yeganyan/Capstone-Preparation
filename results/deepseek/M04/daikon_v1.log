@@ -1,0 +1,369 @@
+Daikon version 5.9.0, released September 1, 2026; http://plse.cs.washington.edu/daikon.
+Reading declaration files Processing trace data; reading 1 dtrace file:
+
+No return from procedure observed 43 times.  Unmatched entries are ignored!
+Unterminated calls:
+  org.apache.commons.io.input.ObservableInputStream.consume() : 3 invocations
+  org.apache.commons.io.input.ObservableInputStream.read(byte[]) : 6 invocations
+  org.apache.commons.io.input.ObservableInputStream.notify(byte[], int, int, java.io.IOException) : 6 invocations
+  org.apache.commons.io.input.ObservableInputStream.noteError(java.io.IOException) : 4 invocations
+  org.apache.commons.io.input.ObservableInputStream.forEachObserver(org.apache.commons.io.function.IOConsumer) : 7 invocations
+  org.apache.commons.io.input.ObservableInputStream.ObservableInputStream(org.apache.commons.io.input.ObservableInputStream$AbstractBuilder) : 1 invocation
+  org.apache.commons.io.input.ObservableInputStream.removeAllObservers() : 1 invocation
+  org.apache.commons.io.input.ObservableInputStream.read(byte[], int, int) : 4 invocations
+  org.apache.commons.io.input.ObservableInputStream.read() : 4 invocations
+  org.apache.commons.io.input.ObservableInputStream.noteFinished() : 1 invocation
+  org.apache.commons.io.input.ObservableInputStream.noteDataBytes(byte[], int, int) : 1 invocation
+  org.apache.commons.io.input.ObservableInputStream.getObservers() : 1 invocation
+  org.apache.commons.io.input.ObservableInputStream.close() : 1 invocation
+  org.apache.commons.io.input.ObservableInputStream.noteClosed() : 1 invocation
+  org.apache.commons.io.input.ObservableInputStream.ObservableInputStream(java.io.InputStream, org.apache.commons.io.input.ObservableInputStream$Observer[]) : 1 invocation
+  org.apache.commons.io.input.ObservableInputStream.add(org.apache.commons.io.input.ObservableInputStream$Observer) : 1 invocation
+End of report for procedures not returned from.  Unmatched entries are ignored!
+
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream:::OBJECT
+this.observers[] elements are equal
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.ObservableInputStream(java.io.InputStream):::ENTER
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.ObservableInputStream(java.io.InputStream):::EXIT
+this.observers != null
+this.observers[] == []
+this.observers[].getClass().getName() == []
+this.observers.getClass().getName() == java.util.ArrayList.class
+this.observers.getClass().getName() != orig(inputStream.getClass().getName())
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.ObservableInputStream(java.io.InputStream, java.util.List):::ENTER
+observers != null
+observers[] elements are equal
+inputStream.getClass().getName() != observers.getClass().getName()
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.ObservableInputStream(java.io.InputStream, java.util.List):::EXIT
+this.observers == orig(observers)
+this.observers[] == observers[]
+this.observers.getClass().getName() == orig(observers.getClass().getName())
+observers[] == orig(observers[])
+this.observers != null
+observers[] elements are equal
+this.observers.getClass().getName() != orig(inputStream.getClass().getName())
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.ObservableInputStream(java.io.InputStream, org.apache.commons.io.input.ObservableInputStream$Observer[]):::ENTER
+observers.getClass().getName() == org.apache.commons.io.input.ObservableInputStream$Observer[].class
+observers[] elements are equal
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.ObservableInputStream(java.io.InputStream, org.apache.commons.io.input.ObservableInputStream$Observer[]):::EXIT
+observers[] == orig(observers[])
+size(this.observers[]) == orig(size(observers[]))
+this.observers.getClass().getName() == java.util.Arrays$ArrayList.class
+observers[] elements are equal
+this.observers.getClass().getName() != orig(observers.getClass().getName())
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.ObservableInputStream(org.apache.commons.io.input.ObservableInputStream$AbstractBuilder):::ENTER
+builder.getClass().getName() == org.apache.commons.io.input.ObservableInputStream$Builder.class
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.ObservableInputStream(org.apache.commons.io.input.ObservableInputStream$AbstractBuilder):::EXIT
+this.observers == null
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.add(org.apache.commons.io.input.ObservableInputStream$Observer):::ENTER
+this.observers[] == []
+this.observers[].getClass().getName() == []
+this.observers.getClass().getName() == java.util.ArrayList.class
+observer.getClass().getName() == org.apache.commons.io.input.TimestampedObserver.class
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.add(org.apache.commons.io.input.ObservableInputStream$Observer):::EXIT
+this.observers == orig(this.observers)
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+size(this.observers[])-1 == orig(size(this.observers[]))
+this.observers[].getClass().getName() == [org.apache.commons.io.input.TimestampedObserver]
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers.getClass().getName() == java.util.ArrayList.class
+size(this.observers[]) == 1
+orig(observer) in this.observers[]
+this.observers[] elements == orig(observer)
+orig(observer.getClass().getName()) in this.observers[].getClass().getName()
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.close():::ENTER
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.close():::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.consume():::ENTER
+this has only one value
+this.observers has only one value
+this.observers[] contains no nulls and has only one value, of length 1
+this.observers[] elements has only one value
+this.observers[].getClass().getName() == [org.apache.commons.io.input.TimestampedObserver]
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers.getClass().getName() == java.util.ArrayList.class
+size(this.observers[]) == 1
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.consume():::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+this.observers has only one value
+this.observers[] contains no nulls and has only one value, of length 1
+this.observers[] elements has only one value
+this.observers[].getClass().getName() == [org.apache.commons.io.input.TimestampedObserver]
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers.getClass().getName() == java.util.ArrayList.class
+size(this.observers[]) == 1
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.forEachObserver(org.apache.commons.io.function.IOConsumer):::ENTER
+this.observers != null
+this.observers[] elements != null
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+action != null
+size(this.observers[]) one of { 0, 1, 6 }
+this.observers.getClass().getName() != action.getClass().getName()
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.forEachObserver(org.apache.commons.io.function.IOConsumer):::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+this.observers != null
+this.observers[] elements != null
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+size(this.observers[]) one of { 0, 1, 6 }
+this.observers.getClass().getName() != orig(action.getClass().getName())
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.getObservers():::ENTER
+this.observers[] elements has only one value
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+this.observers.getClass().getName() == java.util.ArrayList.class
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.getObservers():::EXIT
+this.observers == orig(this.observers)
+this.observers[] == return[]
+this.observers.getClass().getName() == return.getClass().getName()
+return[] == orig(this.observers[])
+return.getClass().getName() == orig(this.observers.getClass().getName())
+return[] elements has only one value
+return[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+return[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+return.getClass().getName() == java.util.ArrayList.class
+size(return[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.noteClosed():::ENTER
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.noteClosed():::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.noteDataByte(int):::ENTER
+this.observers[] elements has only one value
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+this.observers.getClass().getName() == java.util.ArrayList.class
+value one of { 0, 1, 45 }
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.noteDataByte(int):::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+this.observers[] elements has only one value
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+this.observers.getClass().getName() == java.util.ArrayList.class
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.noteDataBytes(byte[], int, int):::ENTER
+this.observers[] elements has only one value
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+this.observers.getClass().getName() == java.util.ArrayList.class
+buffer[] elements == 0
+offset one of { 0, 1, 679 }
+length one of { 1, 6, 30 }
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.noteDataBytes(byte[], int, int):::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+buffer[] == orig(buffer[])
+this.observers[] elements has only one value
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+this.observers.getClass().getName() == java.util.ArrayList.class
+buffer[] elements == 0
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.noteError(java.io.IOException):::ENTER
+this.observers[] == []
+this.observers[].getClass().getName() == []
+this.observers.getClass().getName() == java.util.ArrayList.class
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.noteError(java.io.IOException):::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+this.observers[] == []
+this.observers[].getClass().getName() == []
+this.observers.getClass().getName() == java.util.ArrayList.class
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.noteFinished():::ENTER
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+size(this.observers[]) one of { 0, 1, 6 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.noteFinished():::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+size(this.observers[]) one of { 0, 1, 6 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.notify(byte[], int, int, java.io.IOException):::ENTER
+this.observers[] elements has only one value
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+this.observers.getClass().getName() == java.util.ArrayList.class
+buffer[] elements == 0
+offset one of { -2436, 0, 1 }
+result >= -1
+ioe == null
+size(this.observers[]) one of { 0, 1 }
+offset <= size(buffer[])
+offset != size(buffer[])-1
+result <= size(buffer[])
+result != size(buffer[])-1
+size(this.observers[]) <= size(buffer[])
+size(this.observers[]) != size(buffer[])-1
+size(this.observers[])-1 <= size(buffer[])-1
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.notify(byte[], int, int, java.io.IOException):::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+buffer[] == orig(buffer[])
+this.observers[] elements has only one value
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+this.observers.getClass().getName() == java.util.ArrayList.class
+buffer[] elements == 0
+size(this.observers[]) one of { 0, 1 }
+orig(offset) != size(buffer[])-1
+orig(result) != size(buffer[])-1
+size(this.observers[]) != size(buffer[])-1
+size(this.observers[]) <= orig(size(buffer[]))
+size(this.observers[])-1 <= size(buffer[])-1
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.read():::ENTER
+this.observers[] elements has only one value
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+this.observers.getClass().getName() == java.util.ArrayList.class
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.read():::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+this.observers[] elements has only one value
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+this.observers.getClass().getName() == java.util.ArrayList.class
+return one of { -1, 0, 45 }
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.read(byte[]):::ENTER
+this.observers[] elements has only one value
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+this.observers.getClass().getName() == java.util.ArrayList.class
+buffer[] elements == 0
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.read(byte[]):::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+buffer[] == orig(buffer[])
+this.observers[] elements has only one value
+this.observers[].getClass().getName() elements == org.apache.commons.io.input.TimestampedObserver.class
+this.observers[].getClass().getName() one of { [], [org.apache.commons.io.input.TimestampedObserver] }
+this.observers.getClass().getName() == java.util.ArrayList.class
+buffer[] elements == 0
+size(this.observers[]) one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.read(byte[], int, int):::ENTER
+size(this.observers[]) == buffer[length]
+this.observers[] == []
+this.observers[].getClass().getName() == []
+this.observers.getClass().getName() == java.util.ArrayList.class
+buffer[] elements == 0
+buffer[] one of { [0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }
+offset one of { -2436, 1 }
+length one of { 0, 1 }
+size(buffer[]) one of { 4, 19 }
+buffer[] elements == size(this.observers[])
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.read(byte[], int, int):::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+buffer[] == orig(buffer[])
+size(this.observers[]) == buffer[orig(length)]
+size(this.observers[]) == orig(buffer[post(length)])
+size(this.observers[]) == orig(buffer[length])
+this.observers[] == []
+this.observers[].getClass().getName() == []
+this.observers.getClass().getName() == java.util.ArrayList.class
+buffer[] elements == 0
+buffer[] one of { [0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }
+return one of { -1, 0, 1 }
+buffer[] elements == size(this.observers[])
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.remove(org.apache.commons.io.input.ObservableInputStream$Observer):::ENTER
+this has only one value
+this.observers has only one value
+this.observers[] == []
+this.observers[].getClass().getName() == []
+this.observers.getClass().getName() == java.util.ArrayList.class
+observer has only one value
+observer.getClass().getName() == org.apache.commons.io.input.TimestampedObserver.class
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.remove(org.apache.commons.io.input.ObservableInputStream$Observer):::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+this.observers has only one value
+this.observers[] == []
+this.observers[].getClass().getName() == []
+this.observers.getClass().getName() == java.util.ArrayList.class
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.removeAllObservers():::ENTER
+this has only one value
+this.observers has only one value
+this.observers[] == []
+this.observers[].getClass().getName() == []
+this.observers.getClass().getName() == java.util.ArrayList.class
+===========================================================================
+org.apache.commons.io.input.ObservableInputStream.removeAllObservers():::EXIT
+this.observers == orig(this.observers)
+this.observers[] == orig(this.observers[])
+this.observers.getClass().getName() == orig(this.observers.getClass().getName())
+this.observers has only one value
+this.observers[] == []
+this.observers[].getClass().getName() == []
+this.observers.getClass().getName() == java.util.ArrayList.class
+Exiting Daikon.

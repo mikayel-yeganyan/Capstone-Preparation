@@ -1,0 +1,17 @@
+Analysis & Code Smells
+DurationFormatUtils is a core utility class in Apache Commons Lang with strict backward-compatibility and formatting edge-case requirements. Refactoring should remain surgical—eliminating imperative boilerplate, dead loops, and redundant temporary variables without altering public/package-private signatures, tokenization rules, or calendar borrowing semantics:
+
+Redundant Intermediate Variables & Chained Replacements (formatDurationWords): Leading/trailing zero suppression and pluralization introduce nine single-use aliases (text, text1, text2, text3, tmp) and repetitive tmp.length() != duration.length() checks. Extracting small helpers (stripLeadingUnits, stripTrailingUnits, singularizeUnits) clarifies the three formatting stages while preserving the exact sequential replacement cascade.
+
+Legacy switch Statements & Pre-Java 16 instanceof (Token.equals, format, lexx): Token.equals uses a manual instanceof cast and verbose null checks around StringBuilder.toString(); format uses a verbose multi-branch switch statement with break boilerplate; and lexx mixes unit token mapping into a 70-line switch statement. Modernizing these with pattern matching instanceof, Objects.toString, and exhaustive/expression switch constructs improves readability.
+
+Unnecessary Date Allocations & Redundant while Loop (formatPeriod): Initializing Calendar instances via setTime(new Date(millis)) allocates transient Date objects unnecessarily when setTimeInMillis(millis) is available, and while (years != 0) { months += 12 * years; years = 0; } executes at most once and is clearer as a direct assignment.
+
+Inconsistent Indentation & Encapsulation (Token, format): format mixes 2-space and 4-space indentation inside the optional-block transition check and directly accesses Token fields (token.literal != null, token.optionalIndex > -1) instead of expressive predicates (isLiteral(), isOptional()).
+
+Summary of Changes
+Decomposed formatDurationWords into Focused Helpers: Extracted stripLeadingZeroElements, stripTrailingZeroElements, and singularizeUnits, removing nine single-use temporary variables (text, text1–text3, tmp) while preserving exact cascading replacement semantics.
+
+Modernized Switch Expressions & Pattern Matching: Converted format unit resolution, Unit.fromChar, and lexx into arrow-syntax switch expressions/statements, and updated Token.equals to use Java 16+ pattern matching instanceof alongside Objects.toString.
+
+Improved Token Encapsulation & Formatting Clarity: Added Token#isLiteral() and Token#isOptional() predicates, fixed inconsistent indentation in format, avoided transient Date allocations in formatPeriod via Calendar#setTimeInMillis, and simplified the redundant single-iteration while (years != 0) loop.

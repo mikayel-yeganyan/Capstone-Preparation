@@ -1,0 +1,409 @@
+Daikon version 5.9.0, released September 1, 2026; http://plse.cs.washington.edu/daikon.
+Reading declaration files Processing trace data; reading 1 dtrace file:
+
+No return from procedure observed 3 times.  Unmatched entries are ignored!
+Unterminated calls:
+  org.apache.commons.io.output.ThresholdingOutputStream.write(byte[], int, int) : 2 invocations
+  org.apache.commons.io.output.ThresholdingOutputStream.write(byte[]) : 1 invocation
+End of report for procedures not returned from.  Unmatched entries are ignored!
+
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream:::CLASS
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER != null
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream:::OBJECT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == this.outputStreamGetter
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == this.outputStreamGetter.getClass().getName()
+this.threshold >= 0
+this.thresholdConsumer has only one value
+this.thresholdConsumer != null
+this.thresholdConsumer.getClass().getName() == org.apache.commons.io.function.IOConsumer$$Lambda$228/0x000071f854197090.class
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() != this.thresholdConsumer.getClass().getName()
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.ThresholdingOutputStream(int):::ENTER
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.ThresholdingOutputStream(int):::EXIT
+this.written == 0
+this.thresholdExceeded == false
+this.threshold >= this.written
+this.threshold >= orig(threshold)
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.ThresholdingOutputStream(int, org.apache.commons.io.function.IOConsumer, org.apache.commons.io.function.IOFunction):::ENTER
+thresholdConsumer.getClass().getName() == org.apache.commons.io.function.IOConsumer$$Lambda$228/0x000071f854197090.class
+thresholdConsumer.getClass().getName() != outputStreamGetter.getClass().getName()
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.ThresholdingOutputStream(int, org.apache.commons.io.function.IOConsumer, org.apache.commons.io.function.IOFunction):::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(outputStreamGetter.getClass().getName())
+this.thresholdConsumer.getClass().getName() == orig(thresholdConsumer.getClass().getName())
+this.written == 0
+this.thresholdExceeded == false
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() != orig(thresholdConsumer.getClass().getName())
+this.threshold >= this.written
+this.threshold >= orig(threshold)
+this.thresholdConsumer.getClass().getName() != orig(outputStreamGetter.getClass().getName())
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.checkThreshold(int):::ENTER
+this.threshold one of { 0, 1, 5328 }
+this.written one of { 0, 1 }
+count one of { 0, 1, 7 }
+this.threshold >= this.written
+this.written <= count
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.checkThreshold(int):::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == orig(this.threshold)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.written == orig(this.written)
+this.threshold one of { 0, 1, 5328 }
+this.written one of { 0, 1 }
+this.threshold >= this.written
+this.written <= orig(count)
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.close():::ENTER
+this.threshold == this.written
+this has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold == 0
+this.thresholdExceeded == false
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.close():::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == this.written
+this.threshold == orig(this.threshold)
+this.threshold == orig(this.written)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.thresholdExceeded == orig(this.thresholdExceeded)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold == 0
+this.thresholdExceeded == false
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.flush():::ENTER
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold one of { 0, 5328 }
+this.written == 0
+this.thresholdExceeded == false
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.flush():::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == orig(this.threshold)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.written == orig(this.written)
+this.thresholdExceeded == orig(this.thresholdExceeded)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold one of { 0, 5328 }
+this.written == 0
+this.thresholdExceeded == false
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.getByteCount():::ENTER
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.getByteCount():::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == orig(this.threshold)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.written == return
+this.thresholdExceeded == orig(this.thresholdExceeded)
+return == orig(this.written)
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.getOutputStream():::ENTER
+this.threshold one of { 0, 1, 5328 }
+this.written one of { 0, 1 }
+this.threshold >= this.written
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.getOutputStream():::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == orig(this.threshold)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.written == orig(this.written)
+this.thresholdExceeded == orig(this.thresholdExceeded)
+this.threshold one of { 0, 1, 5328 }
+this.written one of { 0, 1 }
+return != null
+return.getClass().getName() == org.apache.commons.io.output.NullOutputStream.class
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() != return.getClass().getName()
+this.threshold >= this.written
+this.thresholdConsumer.getClass().getName() != return.getClass().getName()
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.getStream():::ENTER
+this.threshold one of { 0, 1, 5328 }
+this.written one of { 0, 1 }
+this.threshold >= this.written
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.getStream():::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == orig(this.threshold)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.written == orig(this.written)
+this.thresholdExceeded == orig(this.thresholdExceeded)
+this.threshold one of { 0, 1, 5328 }
+this.written one of { 0, 1 }
+return.getClass().getName() == org.apache.commons.io.output.NullOutputStream.class
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() != return.getClass().getName()
+this.threshold >= this.written
+this.thresholdConsumer.getClass().getName() != return.getClass().getName()
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.getThreshold():::ENTER
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold one of { 0, 2190, 5328 }
+this.written == 0
+this.thresholdExceeded == false
+this.threshold >= this.written
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.getThreshold():::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == return
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.written == orig(this.written)
+this.thresholdExceeded == orig(this.thresholdExceeded)
+return == orig(this.threshold)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.written == 0
+this.thresholdExceeded == false
+return one of { 0, 2190, 5328 }
+this.written <= return
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.isThresholdExceeded():::ENTER
+this.threshold one of { 0, 1, 2190 }
+this.written one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.isThresholdExceeded():::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == orig(this.threshold)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.written == orig(this.written)
+this.thresholdExceeded == return
+return == orig(this.thresholdExceeded)
+(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$227/0x000071f8541956a0.class)  <==>  (return == true)
+(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$227/0x000071f8541956a0.class)  <==>  (this.threshold == 1)
+(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$227/0x000071f8541956a0.class)  <==>  (this.written == 1)
+(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$227/0x000071f8541956a0.class)  ==>  (orig(this) has only one value)
+(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$227/0x000071f8541956a0.class)  ==>  (this.threshold == this.written)
+(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class)  <==>  (return == false)
+(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class)  <==>  (this.threshold one of { 0, 2190 })
+(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class)  <==>  (this.written == 0)
+this.threshold one of { 0, 1, 2190 }
+this.written one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.isThresholdExceeded():::EXIT;condition="return == true"
+this.threshold == this.written
+this.threshold == orig(this.written)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$227/0x000071f8541956a0.class
+this.threshold == 1
+return == true
+orig(this) has only one value
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.isThresholdExceeded():::EXIT;condition="not(return == true)"
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold one of { 0, 2190 }
+this.written == 0
+return == false
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.resetByteCount():::ENTER
+this.threshold == this.written
+this has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold == 0
+this.thresholdExceeded == false
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.resetByteCount():::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == this.written
+this.threshold == orig(this.threshold)
+this.threshold == orig(this.written)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.thresholdExceeded == orig(this.thresholdExceeded)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold == 0
+this.thresholdExceeded == false
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.setByteCount(long):::ENTER
+this has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold == 2190
+this.written == 0
+this.thresholdExceeded == false
+count == -20
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.setByteCount(long):::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == orig(this.threshold)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.written == orig(count)
+this.thresholdExceeded == orig(this.thresholdExceeded)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold == 2190
+this.written == -20
+this.thresholdExceeded == false
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.thresholdReached():::ENTER
+this.threshold == this.written
+this.threshold one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.thresholdReached():::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == this.written
+this.threshold == orig(this.threshold)
+this.threshold == orig(this.written)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.thresholdExceeded == orig(this.thresholdExceeded)
+this.threshold one of { 0, 1 }
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.write(byte[]):::ENTER
+this.written == b[this.written]
+this has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold == 5328
+this.written == 0
+this.thresholdExceeded == false
+b has only one value
+b[] == [0, 0, 0, 0, 0, 0, 0]
+b[] elements == 0
+size(b[]) == 7
+b[] elements == this.written
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.write(byte[]):::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == orig(this.threshold)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.written == orig(size(b[]))
+this.thresholdExceeded == orig(this.thresholdExceeded)
+b[] == orig(b[])
+orig(this.written) == b[this.written-1]
+orig(this.written) == orig(b[post(this.written)-1])
+orig(this.written) == b[orig(this.written)]
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold == 5328
+this.written == 7
+this.thresholdExceeded == false
+b[] == [0, 0, 0, 0, 0, 0, 0]
+b[] elements == 0
+b[] elements == orig(this.written)
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.write(byte[], int, int):::ENTER
+this.threshold == this.written
+this.threshold == b[this.threshold]
+this.threshold == b[this.written]
+this.threshold == b[off]
+this.threshold == b[len]
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold == 0
+this.thresholdExceeded == false
+b[] elements == 0
+b[] one of { [0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0] }
+off one of { 0, 1 }
+len one of { 0, 1 }
+size(b[]) one of { 5, 9 }
+b[] elements == this.threshold
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.write(byte[], int, int):::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == orig(this.threshold)
+this.threshold == orig(this.written)
+this.threshold == b[this.threshold]
+this.threshold == orig(b[post(this.threshold)])
+this.threshold == b[this.written]
+this.threshold == orig(b[post(this.written)])
+this.threshold == b[orig(this.threshold)]
+this.threshold == b[orig(this.written)]
+this.threshold == b[orig(off)]
+this.threshold == b[orig(len)]
+this.threshold == orig(b[post(off)])
+this.threshold == orig(b[post(len)])
+this.threshold == orig(b[this.threshold])
+this.threshold == orig(b[this.written])
+this.threshold == orig(b[off])
+this.threshold == orig(b[len])
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.written == orig(len)
+b[] == orig(b[])
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER has only one value
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == org.apache.commons.io.output.ThresholdingOutputStream$$Lambda$230/0x000071f85419faf0.class
+this.threshold == 0
+this.written one of { 0, 1 }
+b[] elements == 0
+b[] one of { [0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0] }
+b[] elements == this.threshold
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.write(int):::ENTER
+this.threshold == 1
+this.written one of { 0, 1 }
+b one of { -1478, 1 }
+===========================================================================
+org.apache.commons.io.output.ThresholdingOutputStream.write(int):::EXIT
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER == orig(this.outputStreamGetter)
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName())
+org.apache.commons.io.output.ThresholdingOutputStream.NOOP_OS_GETTER.getClass().getName() == orig(this.outputStreamGetter.getClass().getName())
+this.threshold == orig(this.threshold)
+this.thresholdConsumer == orig(this.thresholdConsumer)
+this.thresholdConsumer.getClass().getName() == orig(this.thresholdConsumer.getClass().getName())
+this.thresholdExceeded == orig(this.thresholdExceeded)
+this.threshold == 1
+this.written one of { 1, 2 }
+Exiting Daikon.

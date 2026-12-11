@@ -1,0 +1,555 @@
+Daikon version 5.9.0, released September 1, 2026; http://plse.cs.washington.edu/daikon.
+Reading declaration files Processing trace data; reading 1 dtrace file:
+
+No return from procedure observed 22 times.  Unmatched entries are ignored!
+Unterminated calls:
+  org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.lang.String, int) : 7 invocations
+  org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.nio.charset.Charset, int) : 6 invocations
+  org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(org.apache.commons.io.input.CharSequenceInputStream$Builder) : 2 invocations
+  org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.nio.charset.Charset) : 1 invocation
+  org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.lang.String) : 3 invocations
+  org.apache.commons.io.input.CharSequenceInputStream.read(byte[], int, int) : 2 invocations
+  org.apache.commons.io.input.CharSequenceInputStream.read(byte[]) : 1 invocation
+End of report for procedures not returned from.  Unmatched entries are ignored!
+
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream:::CLASS
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream:::OBJECT
+this.endOfInputDrained == this.encoderFlushed
+this.bBuf != null
+this.bBuf.getClass().getName() == java.nio.HeapByteBuffer.class
+this.cBuf != null
+this.cBuf.getClass().getName() == java.nio.StringCharBuffer.class
+this.charsetEncoder != null
+this.charsetEncoder.getClass().getName() == sun.nio.cs.UTF_8$Encoder.class
+this.position >= 0
+this.mark one of { -1, 0 }
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK < this.position
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK <= this.mark
+this.bBuf.getClass().getName() != this.cBuf.getClass().getName()
+this.bBuf.getClass().getName() != this.charsetEncoder.getClass().getName()
+this.cBuf.getClass().getName() != this.charsetEncoder.getClass().getName()
+this.position >= this.mark
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.lang.String):::ENTER
+cs.getClass().getName() == java.lang.StringBuffer.class
+charset == null
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.lang.String):::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.endOfInputDrained == true
+this.closed == false
+this.position == 0
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.lang.String, int):::ENTER
+charset == null
+bufferSize one of { -993, 8192 }
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.lang.String, int):::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.endOfInputDrained == true
+this.closed == false
+this.position == 0
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.nio.charset.Charset):::ENTER
+cs != null
+charset has only one value
+charset != null
+charset.getClass().getName() == sun.nio.cs.UTF_8.class
+cs.getClass().getName() != charset.getClass().getName()
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.nio.charset.Charset):::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.endOfInputDrained == true
+this.closed == false
+this.position == 0
+this.bBuf.getClass().getName() != orig(cs.getClass().getName())
+this.bBuf.getClass().getName() != orig(charset.getClass().getName())
+this.cBuf.getClass().getName() != orig(cs.getClass().getName())
+this.cBuf.getClass().getName() != orig(charset.getClass().getName())
+this.charsetEncoder.getClass().getName() != orig(cs.getClass().getName())
+this.charsetEncoder.getClass().getName() != orig(charset.getClass().getName())
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.nio.charset.Charset, int):::ENTER
+cs != null
+charset has only one value
+charset != null
+charset.getClass().getName() == sun.nio.cs.UTF_8.class
+cs.getClass().getName() != charset.getClass().getName()
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(java.lang.CharSequence, java.nio.charset.Charset, int):::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.closed == false
+this.position == 0
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK != orig(bufferSize)
+this.bBuf.getClass().getName() != orig(cs.getClass().getName())
+this.bBuf.getClass().getName() != orig(charset.getClass().getName())
+this.cBuf.getClass().getName() != orig(cs.getClass().getName())
+this.cBuf.getClass().getName() != orig(charset.getClass().getName())
+this.charsetEncoder.getClass().getName() != orig(cs.getClass().getName())
+this.charsetEncoder.getClass().getName() != orig(charset.getClass().getName())
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(org.apache.commons.io.input.CharSequenceInputStream$Builder):::ENTER
+builder != null
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.CharSequenceInputStream(org.apache.commons.io.input.CharSequenceInputStream$Builder):::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.closed == false
+this.position == 0
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.available():::ENTER
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.closed == false
+this.position one of { 0, 7 }
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.available():::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.endOfInputDrained == orig(this.endOfInputDrained)
+this.endOfInputDrained == orig(this.encoderFlushed)
+this.closed == orig(this.closed)
+this.position == orig(this.position)
+this.closed == false
+this.position one of { 0, 7 }
+return one of { 0, 238 }
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.builder():::ENTER
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.builder():::EXIT
+return != null
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.close():::ENTER
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.endOfInputDrained == true
+this.closed == false
+this.position == 0
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.close():::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.endOfInputDrained == this.closed
+this.endOfInputDrained == orig(this.endOfInputDrained)
+this.endOfInputDrained == orig(this.encoderFlushed)
+this.position == orig(this.position)
+this.endOfInputDrained == true
+this.position == 0
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.encodingComplete():::ENTER
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.endOfInputDrained == true
+this.closed == false
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.encodingComplete():::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.endOfInputDrained == return
+this.encoderFlushed == return
+this.closed == orig(this.closed)
+this.position == orig(this.position)
+return == orig(this.endOfInputDrained)
+return == orig(this.encoderFlushed)
+this.closed == false
+return == true
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.encodingComplete():::EXIT;condition="return == true"
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.fillBuffer():::ENTER
+this.closed == false
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.fillBuffer():::EXIT
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.closed == orig(this.closed)
+this.position == orig(this.position)
+this.mark == orig(this.mark)
+this.closed == false
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.getCharsetEncoder():::ENTER
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this has only one value
+this.bBuf has only one value
+this.cBuf has only one value
+this.charsetEncoder has only one value
+this.endOfInputDrained == true
+this.closed == false
+this.position == 0
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.getCharsetEncoder():::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == return
+this.charsetEncoder.getClass().getName() == return.getClass().getName()
+this.endOfInputDrained == orig(this.endOfInputDrained)
+this.endOfInputDrained == orig(this.encoderFlushed)
+this.closed == orig(this.closed)
+this.position == orig(this.position)
+return == orig(this.charsetEncoder)
+return.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.bBuf has only one value
+this.cBuf has only one value
+this.endOfInputDrained == true
+this.closed == false
+this.position == 0
+return has only one value
+return.getClass().getName() == sun.nio.cs.UTF_8$Encoder.class
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.mark(int):::ENTER
+this.endOfInputDrained == true
+this.position == 0
+readLimit one of { 0, 1263 }
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.mark(int):::EXIT
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.endOfInputDrained == orig(this.endOfInputDrained)
+this.endOfInputDrained == orig(this.encoderFlushed)
+this.closed == orig(this.closed)
+this.position == orig(this.position)
+this.endOfInputDrained == true
+this.position == 0
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.markSupported():::ENTER
+this.endOfInputDrained == true
+this.position == 0
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.markSupported():::EXIT
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.endOfInputDrained == return
+this.encoderFlushed == return
+this.closed == orig(this.closed)
+this.position == orig(this.position)
+this.mark == orig(this.mark)
+return == orig(this.endOfInputDrained)
+return == orig(this.encoderFlushed)
+this.position == 0
+return == true
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.markSupported():::EXIT;condition="return == true"
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.newEncoder(java.nio.charset.Charset):::ENTER
+charset has only one value
+charset != null
+charset.getClass().getName() == sun.nio.cs.UTF_8.class
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.newEncoder(java.nio.charset.Charset):::EXIT
+return != null
+return.getClass().getName() == sun.nio.cs.UTF_8$Encoder.class
+return.getClass().getName() != orig(charset.getClass().getName())
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read():::ENTER
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.endOfInputDrained == true
+this.position == 0
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read():::EXIT355
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == return
+this.endOfInputDrained == this.closed
+this.endOfInputDrained == orig(this.closed)
+this.position == orig(this.position)
+this.bBuf has only one value
+this.cBuf has only one value
+this.charsetEncoder has only one value
+this.position == 0
+orig(this) has only one value
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read():::EXIT360
+this.closed == false
+this.position == 1
+return one of { 0, 50 }
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read():::EXIT364
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == return
+this.position == orig(this.position)
+this.bBuf has only one value
+this.cBuf has only one value
+this.charsetEncoder has only one value
+this.closed == false
+this.position == 0
+orig(this) has only one value
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read():::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.endOfInputDrained == orig(this.endOfInputDrained)
+this.endOfInputDrained == orig(this.encoderFlushed)
+this.closed == orig(this.closed)
+this.endOfInputDrained == true
+this.position one of { 0, 1 }
+return one of { -1, 0, 50 }
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read(byte[]):::ENTER
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.endOfInputDrained == true
+this.position == 0
+b[] elements == 0
+b[] one of { [], [0, 0, 0, 0, 0, 0, 0, 0] }
+size(b[]) one of { 0, 8 }
+b[] elements == this.position
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read(byte[]):::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.endOfInputDrained == orig(this.endOfInputDrained)
+this.endOfInputDrained == orig(this.encoderFlushed)
+this.closed == orig(this.closed)
+b[] == orig(b[])
+this.endOfInputDrained == true
+this.position one of { 0, 4 }
+b[] elements == 0
+b[] one of { [], [0, 0, 0, 0, 0, 0, 0, 0] }
+return one of { -1, 0, 4 }
+b[] elements == orig(this.position)
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read(byte[], int, int):::ENTER
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.endOfInputDrained == true
+this.position one of { 0, 7 }
+array[] elements == 0
+off one of { 0, 1 }
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK < off
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK < len
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK <= size(array[])-1
+this.position <= len
+this.position <= size(array[])
+off <= len
+off <= size(array[])
+len <= size(array[])
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read(byte[], int, int):::EXIT378
+this.position == return
+array[] == orig(array[])
+return == orig(this.position)
+return == orig(off)
+return == orig(len)
+this.closed == false
+array[] elements == 0
+array[] one of { [], [0] }
+return == 0
+orig(size(array[])) one of { 0, 1 }
+array[] elements == return
+array[] elements == size(array[])-1
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read(byte[], int, int):::EXIT381
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == return
+this.endOfInputDrained == this.closed
+this.endOfInputDrained == orig(this.closed)
+this.position == orig(this.position)
+this.position == orig(off)
+this.position == array[this.position]
+this.position == orig(array[post(this.position)])
+this.position == array[orig(this.position)]
+this.position == array[orig(off)]
+this.position == array[orig(len)-1]
+this.position == orig(array[post(off)])
+this.position == orig(array[post(len)-1])
+this.position == orig(array[this.position])
+this.position == orig(array[off])
+this.position == orig(array[len-1])
+array[] == orig(array[])
+this.position == 0
+array[] elements == 0
+array[] one of { [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0] }
+orig(len) one of { 2, 8 }
+orig(size(array[])) one of { 8, 9 }
+array[] elements == this.position
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read(byte[], int, int):::EXIT384
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == return
+this.position == orig(this.position)
+array[] == orig(array[])
+orig(off) == array[this.position]
+orig(off) == orig(array[post(this.position)])
+orig(off) == array[orig(this.position)]
+orig(off) == array[orig(off)]
+orig(off) == array[orig(len)-1]
+orig(off) == orig(array[post(off)])
+orig(off) == orig(array[post(len)-1])
+orig(off) == orig(array[this.position])
+orig(off) == orig(array[off])
+orig(off) == orig(array[len-1])
+orig(len) == orig(size(array[]))
+this.closed == false
+this.position one of { 0, 7 }
+array[] elements == 0
+array[] one of { [0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }
+orig(off) == 0
+orig(len) one of { 1, 8192 }
+array[] elements == orig(off)
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read(byte[], int, int):::EXIT402
+this.position == return
+orig(this.position) == array[this.position]
+orig(this.position) == orig(array[post(this.position)])
+orig(this.position) == orig(array[post(this.position)-1])
+orig(this.position) == array[return]
+orig(this.position) == array[orig(len)-1]
+orig(this.position) == orig(array[post(off)])
+orig(this.position) == orig(array[post(off)-1])
+orig(this.position) == orig(array[post(len)])
+orig(this.position) == orig(array[post(return)])
+orig(this.position) == orig(array[post(return)-1])
+orig(this.position) == orig(array[this.position])
+orig(this.position) == orig(array[off])
+orig(this.position) == orig(array[len-1])
+array[return-1] == array[orig(this.position)]
+array[return-1] == array[orig(off)]
+this.closed == false
+return one of { 1, 4, 7 }
+orig(this.position) == 0
+orig(len) is a power of 2
+orig(array[]) elements == orig(this.position)
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.read(byte[], int, int):::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.endOfInputDrained == orig(this.endOfInputDrained)
+this.endOfInputDrained == orig(this.encoderFlushed)
+this.closed == orig(this.closed)
+this.endOfInputDrained == true
+array[] elements one of { 0, 124 }
+array[] sorted by >=
+return >= -1
+array[] elements > org.apache.commons.io.input.CharSequenceInputStream.NO_MARK
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK <= return
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK <= size(array[])-1
+this.position >= return
+this.position >= orig(this.position)
+this.position >= orig(off)
+this.position <= orig(len)
+this.position <= orig(size(array[]))
+array[] >= orig(array[]) (lexically)
+return <= orig(len)
+return <= orig(size(array[]))
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.reset():::ENTER
+this.endOfInputDrained == true
+this.position == 0
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.reset():::EXIT408
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == orig(this.mark)
+this.endOfInputDrained == this.closed
+this.endOfInputDrained == orig(this.closed)
+this.bBuf has only one value
+this.cBuf has only one value
+this.charsetEncoder has only one value
+orig(this) has only one value
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.reset():::EXIT427
+this.position == this.mark
+this.bBuf has only one value
+this.cBuf has only one value
+this.charsetEncoder has only one value
+this.closed == false
+orig(this) has only one value
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.reset():::EXIT
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.endOfInputDrained == orig(this.endOfInputDrained)
+this.endOfInputDrained == orig(this.encoderFlushed)
+this.closed == orig(this.closed)
+this.position == orig(this.position)
+(this.closed == false)  <==>  (this.mark == 0)
+(this.closed == false)  <==>  (this.position == this.mark)
+(this.closed == false)  ==>  (orig(this.mark) one of { -1, 0 })
+(this.closed == true)  <==>  (org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark)
+(this.closed == true)  ==>  (org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == orig(this.mark))
+(this.closed == true)  ==>  (this.endOfInputDrained == this.closed)
+this.endOfInputDrained == true
+this.position == 0
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.skip(long):::ENTER
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.endOfInputDrained == true
+this.position == 0
+n one of { -3117, 2675, 2147483640 }
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.skip(long):::EXIT
+org.apache.commons.io.input.CharSequenceInputStream.NO_MARK == this.mark
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.endOfInputDrained == orig(this.endOfInputDrained)
+this.endOfInputDrained == orig(this.encoderFlushed)
+this.closed == orig(this.closed)
+this.position == return
+this.endOfInputDrained == true
+return one of { 0, 30 }
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.skipBytes(long):::ENTER
+this.endOfInputDrained == true
+this.closed == false
+this.position == 0
+n one of { -3117, 0, 2147483640 }
+===========================================================================
+org.apache.commons.io.input.CharSequenceInputStream.skipBytes(long):::EXIT
+this.bBuf == orig(this.bBuf)
+this.bBuf.getClass().getName() == orig(this.bBuf.getClass().getName())
+this.cBuf == orig(this.cBuf)
+this.cBuf.getClass().getName() == orig(this.cBuf.getClass().getName())
+this.charsetEncoder == orig(this.charsetEncoder)
+this.charsetEncoder.getClass().getName() == orig(this.charsetEncoder.getClass().getName())
+this.endOfInputDrained == orig(this.endOfInputDrained)
+this.endOfInputDrained == orig(this.encoderFlushed)
+this.closed == orig(this.closed)
+this.position == return
+this.mark == orig(this.mark)
+this.endOfInputDrained == true
+this.closed == false
+return one of { 0, 30 }
+Exiting Daikon.

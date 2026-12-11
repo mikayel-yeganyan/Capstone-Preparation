@@ -1,0 +1,34 @@
+The public and protected API is identical (176 lines of javap output), and so is the package-private surface. The deliverable write failed on another sh quirk, so I'll redo it under bash.
+
+I refactored IOUtils.java and kept its behavior unchanged. It is a focused cleanup, not a rewrite. Executable lines went from 1,098 to 1,083, and the file is 80 lines longer overall because the new helpers carry Javadoc.
+
+I couldn't run Commons IO's own JUnit suite, because Maven Central isn't reachable from my sandbox. Instead I ran 5,473 identical calls through the original and the refactored class and compared the transcripts, which were byte-identical. They cover return values, exception types and exact messages, and chunk-by-chunk writes. The inputs include streams with random chunk sizes and occasional 0-length reads, plus edge-case arguments. Three deliberately injected bugs were all caught, so the check does detect regressions.
+
+Other checks passed too:
+
+The public and protected API is identical by javap.
+The whole Commons IO source tree compiles with --release 8.
+Javadoc lint is slightly cleaner than before (4 warnings down to 2).
+What I found
+ScratchBytes and ScratchChars were near-identical copies. Both stored state in an untyped Object[] { Boolean, array } and relied on casts and magic indexes [0] and [1].
+The same failure paths were repeated. The EOFException messages for "Length to read", "Bytes/Chars to skip" and "Expected read size" each appeared 2–4 times, and so did the two negative-skip checks.
+Duplicated logic.
+The "read until non-empty" loop appeared twice in contentEquals(Reader, Reader).
+The chunk-size arithmetic was duplicated across the two ranged copyLarge methods.
+The count > Integer.MAX_VALUE ? EOF : (int) count narrowing appeared twice.
+toBufferedReader re-implemented buffer(Reader), and toInputStream(String, String) re-implemented toInputStream(String, Charset).
+Hard-to-read code. read(...) tracked what remained instead of what had been read, contentEquals hoisted four mutable variables outside its loops, and writeLines reassigned its parameters.
+Small slips.
+A bare 4 stood for "null".length().
+The OutputStream buffer(...) overloads had a copy-pasted comment that said BufferedInputStream.
+bytes was used as a variable name in the char[] chunk writer.
+IOUtils.ScratchChars was qualified redundantly inside IOUtils itself.
+What I changed
+Scratch buffers. A generic Scratch<A> base and a typed ScratchSlot<A> replace the Object[] holders. ScratchBytes and ScratchChars shrink to a thread-local, a get() and a one-line zero(). The reentrancy semantics that IOCaseTest relies on are unchanged: the same instance and array are reused, a nested call gets a fresh array, and the array is zeroed on release.
+Shared helpers. New private methods: requireFullyRead, requireFullySkipped, requireNonNegativeSkipCount, requireNonNegativeBytesToSkip, requireExpectedReadSize, readNonEmpty, nextChunkSize, toIntOrEof and lineEndingOrDefault. Exception messages are byte-for-byte the same, including the %,d formatting.
+Smaller fixes. Delegation replaced duplicated bodies, the loops were simplified, writeLines no longer reassigns its parameters, and the "null".length() constant, the stale comment and the redundant qualifiers are fixed.
+What I left alone on purpose
+Java 8 baseline. The project's pom.xml targets Java 8, so I used no pattern matching, var or Stream.toList(). Stream.toList() would also have changed readLines from a mutable to an unmodifiable list.
+The buffer(...) overloads. I did not collapse them into the default-size versions, because BufferedOutputStream's default size can differ from 8192 on some JDKs.
+copy(Reader, Appendable, CharBuffer). It never calls buffer.clear(), so a reader that returns 0 chars can make it loop forever (my first test run hung on the original for this reason). It looks like an upstream latent bug, but fixing it would change behavior, so I left it.
+writeLines(..., Charset). The Javadoc says a null charset means platform default, but the code throws NullPointerException. I preserved the code's behavior.

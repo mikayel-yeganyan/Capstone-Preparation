@@ -1,0 +1,27 @@
+I refactored CharSequenceInputStream.java and checked it against your original. The refactored version is a drop-in replacement with the same public API and behavior.
+
+Analysis: code smells and proposed improvements
+#	Smell	Where	Proposed fix
+1	Duplicated state-reset logic	The constructor's catch block and reset() repeated the same encoder, flag and buffer reset.	Extract restartEncoding().
+2	Duplicated end-of-stream condition	!bBuf.hasRemaining() && encodingComplete() appeared 5 times.	Extract isExhausted().
+3	Long method with mixed responsibilities	fillBuffer() handled encoding, flushing and error checks, and had nested conditionals.	Split into encodeRemainingInput() and flushEncoder().
+4	Duplicated error check	if (result.isError()) result.throwException(); appeared twice.	Extract throwIfError().
+5	Noise	Inconsistent this. prefixes, for (;;), and a lambda that is just a method call.	Drop this., use while (true) and builder::getCharSequence.
+6	Coupling to builder internals	The constructor read builder.charsetEncoder directly instead of using the existing getter.	Use builder.getCharsetEncoder().
+What I changed
+Constructor: it now uses builder.getCharsetEncoder() and builder::getCharSequence, and calls restartEncoding() in its failure path.
+restartEncoding(): this single method now does the reset that reset() and the constructor's catch block each did separately.
+isExhausted(): this replaces the repeated end-of-stream condition in read(), read(byte[],int,int) and skipBytes(). It also merges the two back-to-back guards in read(byte[],int,int) into closed || isExhausted(), which returns EOF in the same cases as before.
+fillBuffer(): it now reads as three steps (compact, encode if needed, flush if needed, flip), with the details in encodeRemainingInput(), flushEncoder() and throwIfError(). I deliberately left out a try/finally, so the buffer state after an exception is the same as before.
+Kept as they were: the nested Builder, the deprecated constructors, the NO_MARK constant, the package-private getCharsetEncoder() methods, and all Javadoc, including the public Javadoc. Line endings stay CRLF, like your upload.
+Verification
+Compile check: both the original and the refactored class compile against the current Apache Commons IO sources.
+Differential test: I ran both versions side by side on 60,000 random cases, about 987,000 operations in total. The operations were read(), bulk read, skip, mark, reset, available, close and read-to-end. The cases covered 9 charsets (including stateful ISO-2022-JP), buffer sizes from 1 to 8192, and lone and paired surrogates. Strict REPORT encoders were mixed in, and about 7,900 cases hit coding exceptions.
+Result: there were no differences in returned values, bytes, exception types, or exception messages.
+
+I did not run Commons IO's own unit test suite.
+
+Deliberately not done
+Java 9+ features: Commons IO targets Java 8, so I used no var, records, switch expressions or similar. If your baseline is newer, there is little else here that those features would improve.
+Shared drain loop: read(byte[],int,int) and skipBytes() have a similar loop. I left them separate because merging them would need a callback abstraction that costs more clarity than it saves.
+Deprecated constructors: they are public API, so I kept them.

@@ -1,0 +1,49 @@
+FastDateParser.java. Refactoring analysis
+The provided FastDateParser is a substantial Apache Commons Lang class responsible for thread-safe date parsing. It already contains several good design decisions, including the Strategy pattern, concurrent caching, immutable configuration fields, and separation of parsing logic into specialized strategies.
+
+The refactoring should therefore be conservative. Replacing the existing architecture or introducing newer date/time APIs could change compatibility with SimpleDateFormat.
+1. Code smells and proposed improvements
+Code smell	Observation	Proposed improvement
+Duplicated lookup logic	Display-name lookup contains repeated fallback operations.	Extract a dedicated lookup method.
+Long methods	Some parsing and initialization methods combine several operations.	Simplify control flow where behavior remains identical.
+Complex control flow	Pattern parsing uses manually managed iteration and termination.	Prefer clearer loop conditions.
+Tight implementation coupling	Parsing strategies depend on the enclosing parser.	Preserve the existing Strategy architecture while improving local cohesion.
+Legacy API usage	Calendar, Date, and SimpleDateFormat compatibility APIs remain central.	Retain them because replacing them could change parsing behavior.
+Potentially fragile edge cases	Locale-specific casing, time zones, week years, and lenient parsing require careful handling.	Preserve existing fallback order and parsing semantics exactly.
+2. Refactoring implementation
+The implementation focuses on two low-risk improvements:
+1. Extracting display-name resolution into a dedicated method, eliminating duplicated lookup logic while preserving locale-specific and root-locale fallback order.
+2. Simplifying strategy initialization by replacing the manually terminated loop with a conventional while loop.
+No public methods, constructors, interfaces, parsing rules, exception contracts, or external dependencies are intentionally changed.
+3. Refactored source code
+FastDateParser-refactored.java
+Created
+Download the refactored Java source
+
+The original Apache license header, package declaration, imports, and CRLF line endings have been preserved.
+4. Behavior preservation
+The following areas were deliberately left unchanged:
+- Public API and method signatures.
+- Date parsing and formatting compatibility.
+- Locale-specific parsing and case-insensitive matching.
+- Time-zone interpretation and offset handling.
+- Two-digit year adjustment.
+- Week-year calculations.
+- Lenient calendar behavior.
+- Serialization and deserialization.
+- Exception types and parsing error positions.
+- Thread-safety and concurrent caching.
+5. Summary
+Focused refactoring completed
+Metric	Result
+Source files modified	1
+New dependencies	0
+Public API changes	0
+Business logic changes	0
+Duplicated lookup logic	Reduced
+Initialization readability	Improved
+Testing status: Automated tests and compilation have not been run because the complete Apache Commons Lang project and its build configuration were not provided.
+
+Recommendation: Run the existing FastDateParser unit tests, particularly tests covering locale-sensitive parsing, time zones, week years, serialization, and malformed input.
+
+The result is a deliberately conservative refactoring that improves local readability and maintainability without attempting to redesign an already established parsing architecture.

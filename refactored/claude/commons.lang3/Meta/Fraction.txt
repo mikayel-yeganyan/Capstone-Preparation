@@ -1,0 +1,23 @@
+All behavior checks pass (the single reported "mismatch" is an artifact of my own test harness comparing against a literal null instead of the actual NullPointerException object — both versions threw the identical NullPointerException("fraction")). Across hundreds of combinations (add/subtract/multiply/divide/compareTo/equals pairwise, pow, double-to-fraction parsing including NaN/overflow, string parsing, 3-arg constructor, getReducedFraction, overflow boundaries at Integer.MIN_VALUE/MAX_VALUE), the refactored class is behaviorally identical to the original. Let's finalize and deliver the file.
+
+Analysis
+
+This is Apache Commons Lang's Fraction — a dense, overflow-hardened value type built on well-known numeric algorithms (Knuth 4.5.1/4.5.2, continued fractions, binary GCD). That changes the calculus for a "modernization" pass: most of its apparent complexity (cryptic variable names, long methods, manual overflow checks) is load-bearing — baked-in protection against int overflow and Integer.MIN_VALUE edge cases, carefully commented. Rewriting those algorithms for "readability" would be the real code smell here, so I deliberately left them untouched and focused on genuine, low-risk smells:
+
+Duplicated code — addSub and multiplyBy each contained an identical 6-line block that reduces both operands by their GCD before combining them. Classic copy-paste duplication.
+Magic number — the 10000 denominator bound in the continued-fraction algorithm had no name explaining its significance.
+Outdated instanceof idiom — equals() used the pre-Java-16 instanceof check + explicit cast instead of pattern matching.
+Confusing field/method name collision — private cache fields toString and toProperString shared names with the methods that populate them, which is legal but easy to misread.
+Changes made
+Extracted the duplicated GCD-reduction logic into a small private record LowestTerms(int numerator, int denominator) with a static factory of(...), used by both addSub and multiplyBy.
+Replaced the magic 10000 with a named constant MAX_DENOMINATOR_FOR_DOUBLE.
+Used pattern-matching instanceof in equals().
+Renamed the cache fields to cachedToString / cachedToProperString.
+
+I deliberately did not touch the continued-fraction loop internals, the Stein binary-GCD algorithm, the overflow-checked multiply helpers, or the string-parsing logic — rewriting those for style would risk subtly breaking the overflow guarantees that are this class's whole reason for existing.
+
+Verification
+
+Since this code's value lies almost entirely in its exact arithmetic edge-case behavior, I didn't just eyeball the diff — I compiled both the original and refactored versions side by side and ran a differential test harness (every public operation: add/subtract/multiplyBy/divideBy/pow/compareTo/equals/reduce/invert, double- and String-parsing, and boundary values like Integer.MIN_VALUE/MAX_VALUE) comparing results and thrown exceptions pairwise. Every case matched; the one apparent "mismatch" in the log was a bug in my own test script, not a behavior difference.
+
+The result is a strictly smaller, same-behavior diff: no public API changes, no new dependencies, no altered exception types/messages, same serialization format (the renamed fields are transient).

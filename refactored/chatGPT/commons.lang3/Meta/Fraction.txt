@@ -1,0 +1,72 @@
+1. Code analysis – Fraction.java
+The provided Fraction class is an immutable implementation of Number that represents rational numbers using an integer numerator and denominator.
+
+It contains several important responsibilities:
+- Fraction construction and parsing.
+- Fraction reduction and greatest common divisor calculation.
+- Arithmetic operations (addition, subtraction, multiplication, division).
+- Comparison and equality.
+- Numeric conversions.
+- String formatting.
+- Serialization and cached values.
+The implementation already contains careful handling of integer overflow, negative values, serialization, and mathematical edge cases. These behaviors are particularly important to preserve during modernization.
+Main code smells and proposed improvements
+Code smell	Proposed improvement
+Long methods	Extract cohesive operations into smaller private methods where this improves readability.
+Complex arithmetic logic	Separate intermediate calculations from validation and result construction.
+Repeated validation	Keep common validation centralized in existing helper methods.
+Low-level arithmetic expressions	Improve naming and make intermediate calculations easier to understand.
+Boolean method parameters	Consider clearer internal method structure without changing the public API.
+Repeated object access	Use direct field access inside the class where appropriate.
+Dense conditional logic	Improve formatting and simplify branches without changing their conditions.
+Mixed responsibilities	Organize related internal operations consistently.
+
+Important: The class's public API, serialization compatibility, exception types and messages, arithmetic behavior, and existing edge cases must remain unchanged. In particular, replacing its custom GCD or overflow-handling algorithms with seemingly simpler alternatives could introduce regressions.
+2. Implemented refactoring
+The refactoring focuses on the string-parsing logic, where several distinct parsing responsibilities were combined in one method.
+A. Extracted parsing methods
+The original getFraction(String) handled decimal, mixed-number, simple-fraction, and whole-number formats in a single method.
+
+It now delegates to three private methods:
+- parseDecimalFraction(String) – handles decimal representations.
+- parseMixedFraction(String, int) – handles X Y/Z.
+- parseSimpleFraction(String) – handles Y/Z and whole numbers.
+This makes the main method shorter and gives each parsing operation a clearly defined responsibility.
+
+Importantly, exception handling remains in the individual parsing methods. This preserves the distinction between parsing errors and arithmetic errors.
+B. Simplified equality comparison
+Changed equals() to compare the private fields directly:
+final Fraction other = (Fraction) obj;
+return numerator == other.numerator
+        && denominator == other.denominator;
+
+
+Since both objects belong to the same class, accessing their private fields directly is valid. This also avoids unnecessary getter calls.
+C. Preserved existing implementation decisions
+The following were deliberately left unchanged:
+- Continued-fraction approximation algorithm.
+- Binary GCD implementation.
+- Overflow detection and arithmetic algorithms.
+- Fraction normalization and reduction.
+- Lazy string caching.
+- Serialization validation.
+- Public constants, constructors, and methods.
+- Existing exception messages and handling.
+These areas contain important edge-case behavior, so changing them without dedicated regression tests would introduce unnecessary risk.
+3. Validation
+Compilation successful
+
+- Compiled successfully using javac.
+- No additional dependencies introduced.
+- Public method signatures remain unchanged.
+- Original Apache license header retained.
+- Original source file left untouched.
+A full behavioral regression test suite was not provided, so compilation should not be interpreted as proof of complete behavioral equivalence.
+4. Refactored file
+Fraction.java
+Refactored Java source · approximately 1,017 lines
+Compiled
+
+Download refactored Fraction.java⁠
+
+Overall assessment: This is intentionally a conservative refactoring. It improves separation of responsibilities and readability without unnecessarily redesigning a mathematically sensitive class.

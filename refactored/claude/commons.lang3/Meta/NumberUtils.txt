@@ -1,0 +1,21 @@
+Analysis first
+
+A quick fact that shapes everything else here: this file is byte-for-byte the real org.apache.commons.lang3.math.NumberUtils from Apache Commons Lang3 (I diffed it against the upstream GitHub repo — identical except for CRLF line endings). That matters for scope: it's a ~1,700-line, extremely widely-used, performance-sensitive public API with a full existing test suite, not a greenfield module. So I treated "modernize" conservatively — real improvements, zero risk to the enormous dependent ecosystem.
+
+Code smells found:
+
+Dead scratch-note comment block (~35 lines) dumped mid-file between two unrelated max(float...) overloads — leftover developer notes with no documentation value, breaking the logical grouping of the overloaded methods.
+Per-call array allocation — createNumber allocated a new {"0x","0X","#"} array on every invocation instead of reusing a constant.
+High cyclomatic complexity / long method — createNumber (~175 lines) mixed hex-literal parsing, decimal/exponent parsing, and type-suffix handling in one method, hurting readability and testability.
+Large, low-cohesion "God utility" class — parsing, comparison, min/max reduction, and scaling logic all live in one class. I did not split this: it's a stable public API consumed everywhere, and introducing new classes/facades for a cosmetic SRP win would be overengineering relative to the "focused, no new functionality" brief.
+Apparent duplication across min/max for byte/short/int/long/float/double (array + 3-arg forms). I deliberately left this alone — it's intentional in this library to avoid autoboxing and preserve exact primitive/NaN semantics; collapsing it into generics would change performance characteristics and risk subtle behavioral drift, which conflicts directly with "strictly preserve behavior."
+
+What I changed:
+
+Removed the orphaned comment block.
+Hoisted the hex-prefix array to a private static final String[] HEX_PREFIXES constant.
+Extracted the self-contained hex-literal branch of createNumber into a new private method, createNumberFromHex(...), via pure Extract Method (no logic touched) — cutting createNumber's complexity meaningfully while keeping every line of logic identical.
+
+Verification, not just review: I pulled the real upstream NumberUtilsTest.java (2,196 lines, 301 test cases) and ran it against both the original and refactored class with JUnit 5 — 301/301 pass on both, confirming behavior, exceptions, and edge cases (hex/octal parsing, overflow boundaries, NaN handling, etc.) are unchanged.
+
+Why I stopped there: further decomposition of the remaining decimal/exponent branch of createNumber is possible but its locals (mant, dec, exp, requestType) are tightly interleaved with control flow; doing that safely would need deeper restructuring that goes beyond a "focused, non-overengineered" pass on code this critical, so I left it intact and documented rather than guessed.

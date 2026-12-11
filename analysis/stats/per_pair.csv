@@ -1,0 +1,13 @@
+pair_id,class,model,truth,R1,R2,Reviewers (any),Pipeline (verdict),Pipeline (attributed),R1_minutes,R2_minutes,R1_confidence,R2_confidence,pipeline_sec
+P01,NumberUtils,chatGPT,clean,pass,pass,pass,flag,flag,6,6,4,4,49
+P02,CharSequenceInputStream,chatGPT,clean,pass,pass,pass,pass,pass,10,11,3,3,61
+P03,ObservableInputStream,deepseek,REGRESSION,flag,flag,flag,pass,pass,17,18,3,3,68
+P04,StrBuilder,chatGPT,clean,pass,pass,pass,NA,NA,7,4,4,4,153
+P05,ByteOrderMark,deepseek,REGRESSION,flag,flag,flag,flag,pass,9,10,4,3,70
+P06,DurationFormatUtils,claude,clean,pass,pass,pass,pass,pass,25,18,2,2,36
+P07,ThresholdingOutputStream,gemini,clean,pass,pass,pass,flag,flag,15,9,3,4,39
+P08,EqualsBuilder,gemini,clean,flag,pass,flag,pass,pass,19,14,2,3,48
+P09,Fraction,gemini,clean,pass,pass,pass,flag,flag,16,14,3,3,111
+P10,IOUtils,deepseek,REGRESSION,flag,pass,flag,flag,pass,13,12,2,2,402
+P11,FastDateParser,claude,clean,pass,pass,pass,pass,pass,18,13,3,3,65
+P12,WindowsLineEndingInputStream,claude,clean,pass,pass,pass,pass,pass,5,9,3,3,26

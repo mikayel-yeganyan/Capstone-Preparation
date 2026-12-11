@@ -1,0 +1,2 @@
+TARGET_CLASS,BranchCoverage,Total_Goals,Covered_Goals
+org.apache.commons.lang3.builder.EqualsBuilder,0.9029850746268657,1539,1357

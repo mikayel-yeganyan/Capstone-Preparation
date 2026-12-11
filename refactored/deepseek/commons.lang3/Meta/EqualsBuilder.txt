@@ -1,0 +1,59 @@
+Analysis & Refactoring of EqualsBuilder
+Code Smell Analysis
+Before refactoring, let me identify the main issues:
+
+1. Massive Duplication in Array Append Methods
+Nine nearly-identical array append methods (boolean[], byte[], char[], double[], float[], int[], long[], short[], and Object[]) follow the exact same pattern:
+
+null/identity check
+
+length check
+
+loop with append(element, element)
+
+2. Massive Duplication in Primitive Append Methods
+Primitive append methods (boolean, byte, char, int, long, short) all repeat:
+
+java
+if (isEquals) { isEquals = lhs == rhs; }
+3. String Concatenation Anti-pattern
+field.getName().contains("$") — this is actually fine (single char), but the surrounding condition is complex.
+
+4. Long Parameter Lists / Telescoping Constructors
+Multiple reflectionEquals overloads with progressively more parameters. This is acceptable for API compatibility, but the internal flow could be clearer.
+
+5. Complex Conditional Logic
+The reflectionAppend and reflectionAppend(Object, Object, Class) methods have deep nesting and mixed responsibilities.
+
+6. Magic Behavior in Class Resolution
+The testClass resolution logic in reflectionAppend(Object, Object) is non-obvious and could be extracted.
+
+7. @SuppressWarnings-worthy unchecked reflection access
+Reflection.getUnchecked(field, lhs) — fine as-is, but readability could improve.
+
+8. Boolean.valueOf(isEquals()) in build()
+Autoboxing is fine, but isEquals is already a boolean — no need for the method call indirection here.
+
+9. setEquals is protected but only used internally
+It's part of the design for subclassing, so keep it (API compatibility).
+
+Refactoring Plan (Conservative, Behavior-Preserving)
+Given the strict requirement to preserve behavior, I'll focus on:
+
+Extract a generic array comparison helper — but I must be careful: primitive arrays can't be compared via Object[] without boxing (which would break the append(boolean, boolean) dispatch chain and NaN handling in double/float). So I'll keep primitive array methods but reduce their bodies to a single delegation.
+
+Extract a primitive equality helper for the repeated if (isEquals) { isEquals = lhs == rhs; } pattern.
+
+Extract a compareArrayLength helper for the repeated null/length check.
+
+Extract shouldProcessField(Field) predicate to flatten the deeply nested reflectionAppend condition.
+
+Simplify build() to return isEquals();.
+
+Extract class-resolution logic in reflectionAppend(Object, Object) into a resolveTestClass helper returning null when unrelated.
+
+Minor readability: rename REGISTRY init, add Objects.equals where appropriate (careful — must preserve lhs.equals(rhs) semantics and NPE behavior of the id key — actually Objects.equals changes nothing here since nulls already handled, but I'll be conservative and keep explicit code).
+
+Use Collections.singletonList for the default bypass class list — small win, but ArrayList is mutable by design (the setter can replace it); keeping ArrayList is safer. Actually, the default is only mutated via the setter, so an immutable default would be fine. But to preserve behavior if someone mutates the list returned via... there's no getter. I'll use Collections.singletonList — safe.
+
+Let me be very careful about what's actually safe to change.

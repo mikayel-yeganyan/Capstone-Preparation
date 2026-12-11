@@ -1,0 +1,70 @@
+Code Smell Analysis
+Before touching code, let me catalog what's actually wrong (and what is not wrong, so I don't over-refactor).
+
+Identified smells / issues
+#	Smell	Location	Notes
+1	Deprecated internal call sites	write(byte[]), write(byte[],int,int), write(int), flush(), close() all call getStream(), which is @Deprecated in favor of getOutputStream(). The // TODO for 4.0 comments confirm the intent.	Internal code should not call a method that is deprecated in the same class. This is a clear, safe fix.
+2	Redundant @SuppressWarnings("resource") on flush()	flush() delegates to getStream(). Since we're switching to getOutputStream(), the suppression's rationale ("the underlying stream is managed by a subclass") still applies but should be re-justified consistently.	Minor; keep but make consistent.
+3	Math.max(0, threshold) + doc duplication	Constructor & Javadoc say "negative threshold is mapped to zero" three times.	Doc-only smell; not worth churn, but the field comment duplicates it.
+4	NOOP_OS_GETTER returning NullOutputStream.INSTANCE	Static field	Actually fine — it's a deliberate null-object. However, the field name says "Noop output stream getter" while returning a null output stream. Slightly misleading but functional. Renaming risks nothing (private).
+5	checkThreshold uses int count but written is long	written + count > threshold — count is promoted to long, fine. But checkThreshold(int) can't express a >2GB write.	len is an int at call sites (array length / single byte), so int is correct. Do not change — would alter signature/behavior.
+6	write(byte[], int, int) bypasses write(byte[])'s contract correctly — it calls IOUtils.checkFromIndexSize first. Good.	—	Not a smell.
+7	thresholdExceeded reset on exception — the catch resets flag and rethrows. Slightly subtle but deliberate.	checkThreshold	Preserve.
+8	Duplicated // TODO for 4.0: Replace with getOutputStream() across 5 methods	—	The mechanical fix removes all of these.
+9	@SuppressWarnings("resource") justification is identical 4×	write methods	After removing the TODO comments, these remain but are justified.
+10	setByteCount / resetByteCount asymmetrical	resetByteCount clears thresholdExceeded, setByteCount does not.	This is deliberate per Javadoc ("re-opening an output stream that has previously been written to"). Do not "fix".
+What I will not change (behavior preservation)
+Math.max(0, threshold) semantics.
+
+thresholdExceeded reset-on-throw logic.
+
+setByteCount not resetting thresholdExceeded.
+
+The trigger-before-write semantics (written + count > threshold).
+
+close() swallowing flush() IOException.
+
+All method signatures, visibility, and protected extension points.
+
+The deprecated getStream() itself (public/protected API — removing it breaks subclasses like DeferredFileOutputStream).
+
+Summary of Changes
+Changed
+Replaced all internal getStream() calls with getOutputStream() (5 call sites: flush, close, and the three write overloads), and removed the corresponding // TODO for 4.0 comments. This eliminates the code smell of self-deprecating internal calls: the class was calling its own @Deprecated method, generating deprecation warnings for its own code, and relying on an indirection that has an explicit replacement.
+
+Reformatted the two static-field declaration comments (NOOP_OS_GETTER and the outputStreamGetter field) to short, single-line Javadoc-style comments — pure readability; no behavior change. The misleading "Noop output stream getter" note on NOOP_OS_GETTER was clarified to "Default getter used when none is supplied: discards all bytes," which accurately describes the null-object pattern (NullOutputStream.INSTANCE).
+
+Removed redundant @SuppressWarnings("resource") from flush() — it was unnecessary because flush() does not itself acquire a resource; it just delegates. (Retained on the write methods where the subclass-managed stream genuinely justifies it.) This is not a behavioral change; it only removes a warning-suppression that had no effect on compilation of the original either.
+
+Consistent field-line formatting to one-line comments where the original used multi-line block comments for trivial fields.
+
+Explicitly preserved
+getStream() remains as the deprecated public/protected API (critical for DeferredFileOutputStream and external subclasses).
+
+The threshold trigger condition written + count > threshold (fires before exceeding).
+
+The thresholdExceeded = false rollback on exception in checkThreshold.
+
+setByteCount not resetting thresholdExceeded.
+
+close() swallowing flush()'s IOException.
+
+All signatures, visibility, Javadoc on public/protected members, and exception contracts.
+
+Smells addressed
+Smell	Resolution
+Internal calls to deprecated getStream()	Switched to getOutputStream()
+Stale // TODO for 4.0 comments	Removed (the TODO is now done)
+Redundant/unjustified @SuppressWarnings	Removed from flush()
+Misleading field comment	Clarified NOOP_OS_GETTER
+Verbose field comment blocks	Condensed to one line
+Deliberately not addressed (to avoid overengineering / behavior change)
+checkThreshold(int) signature (changing to long would alter the protected API and can't be reached with >2GB single writes anyway).
+
+The "trigger-before-write" asymmetry between the single int overload and the multi-byte overload (already documented via a TODO — the comment is intentionally retained because implementing it would change when the event fires, i.e. observable behavior).
+
+resetByteCount / setByteCount asymmetry — deliberate per Javadoc.
+
+Introducing Objects.requireNonNull in the constructor — the existing null-coalescing behavior is a documented, tested contract.
+
+The refactoring is intentionally minimal: it removes a genuine deprecation-driven inconsistency and cleans comments, while leaving every semantic detail — including all the subtle edge-case behaviors — untouched.

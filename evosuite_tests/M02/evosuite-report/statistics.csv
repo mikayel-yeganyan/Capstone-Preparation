@@ -1,0 +1,2 @@
+TARGET_CLASS,BranchCoverage,Total_Goals,Covered_Goals
+org.apache.commons.io.input.CharSequenceInputStream,0.7857142857142857,651,562

@@ -1,0 +1,13 @@
+pair_id,project,target_class,v1_loc,changed_lines,v2_file_count
+P01,commons.lang3,org.apache.commons.lang3.math.NumberUtils,1707,64,1
+P02,commons.io,org.apache.commons.io.input.CharSequenceInputStream,453,81,1
+P03,commons.io,org.apache.commons.io.input.ObservableInputStream,377,58,1
+P04,commons.lang3,org.apache.commons.lang3.text.StrBuilder,3086,7,1
+P05,commons.io,org.apache.commons.io.ByteOrderMark,283,36,1
+P06,commons.lang3,org.apache.commons.lang3.time.DurationFormatUtils,780,882,1
+P07,commons.io,org.apache.commons.io.output.ThresholdingOutputStream,284,51,1
+P08,commons.lang3,org.apache.commons.lang3.builder.EqualsBuilder,1172,237,1
+P09,commons.lang3,org.apache.commons.lang3.math.Fraction,992,254,1
+P10,commons.io,org.apache.commons.io.IOUtils,4008,254,1
+P11,commons.lang3,org.apache.commons.lang3.time.FastDateParser,1366,186,1
+P12,commons.io,org.apache.commons.io.input.WindowsLineEndingInputStream,94,32,1

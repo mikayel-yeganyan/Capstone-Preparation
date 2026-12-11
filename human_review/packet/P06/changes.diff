@@ -1,0 +1,1028 @@
+--- V1_legacy/DurationFormatUtils.java
++++ V2_refactored/DurationFormatUtils.java
+@@ -19,7 +19,7 @@
+ import java.text.SimpleDateFormat;
+ import java.util.ArrayList;
+ import java.util.Calendar;
+-import java.util.Date;
++import java.util.List;
+ import java.util.Objects;
+ import java.util.TimeZone;
+ import java.util.stream.Stream;
+@@ -92,9 +92,34 @@
+ public class DurationFormatUtils {
+ 
+     /**
++     * Pattern used with {@link FastDateFormat} and {@link SimpleDateFormat} for the ISO 8601 period format used in durations.
++     *
++     * @see org.apache.commons.lang3.time.FastDateFormat
++     * @see java.text.SimpleDateFormat
++     */
++    public static final String ISO_EXTENDED_FORMAT_PATTERN = "'P'yyyy'Y'M'M'd'DT'H'H'm'M's.SSS'S'";
++
++    private static final int MONTHS_PER_YEAR = 12;
++
++    private static final int HOURS_PER_DAY = 24;
++
++    private static final int MINUTES_PER_HOUR = 60;
++
++    private static final int SECONDS_PER_MINUTE = 60;
++
++    /** The pattern behind {@link #formatDurationWords(long, boolean, boolean)}; the zero/singular clean-up there relies on this exact wording. */
++    private static final String WORDS_PATTERN = "d' days 'H' hours 'm' minutes 's' seconds'";
++
++    /** Unit names, singular, in the order the plural clean-up visits them. */
++    private static final String[] WORDS_UNITS = {"second", "minute", "hour", "day"};
++
++    /**
+      * Element that is parsed from the format pattern.
+      */
+     static final class Token {
++
++        /** Optional index of a token that is not inside an optional block. */
++        private static final int NOT_OPTIONAL = -1;
+ 
+         /** Empty array. */
+         private static final Token[] EMPTY_ARRAY = {};
+@@ -110,10 +135,15 @@
+             return Stream.of(tokens).anyMatch(token -> token.getValue() == value);
+         }
+ 
++        /** The duration unit, or {@code null} for a literal token. */
+         private final Unit value;
++
++        /** The literal text, or {@code null} for a unit token. Mutable because the parser keeps appending to an open literal. */
+         private final StringBuilder literal;
+-        private int count;
++
+         private final int optionalIndex;
++
++        private int count = 1;
+ 
+         /**
+          * Wraps a token around literal text.
+@@ -123,10 +153,7 @@
+          * @param optionalIndex The index of the optional token within the pattern.
+          */
+         Token(final StringBuilder literal, final boolean optional, final int optionalIndex) {
+-            this.value = null;
+-            this.literal = Objects.requireNonNull(literal, "literal");
+-            this.count = 1;
+-            this.optionalIndex = optional ? optionalIndex : -1;
++            this(null, Objects.requireNonNull(literal, "literal"), optional, optionalIndex);
+         }
+ 
+         /**
+@@ -137,10 +164,13 @@
+          * @param optionalIndex The index of the optional token within the pattern.
+          */
+         Token(final Unit value, final boolean optional, final int optionalIndex) {
+-            this.value = Objects.requireNonNull(value, "value");
+-            this.literal = null;
+-            this.count = 1;
+-            this.optionalIndex = optional ? optionalIndex : -1;
++            this(Objects.requireNonNull(value, "value"), null, optional, optionalIndex);
++        }
++
++        private Token(final Unit value, final StringBuilder literal, final boolean optional, final int optionalIndex) {
++            this.value = value;
++            this.literal = literal;
++            this.optionalIndex = optional ? optionalIndex : NOT_OPTIONAL;
+         }
+ 
+         /**
+@@ -153,8 +183,7 @@
+         public boolean equals(final Object obj2) {
+             if (obj2 instanceof Token) {
+                 final Token tok2 = (Token) obj2;
+-                return value == tok2.value && count == tok2.count
+-                        && Objects.equals(literal == null ? null : literal.toString(), tok2.literal == null ? null : tok2.literal.toString());
++                return value == tok2.value && count == tok2.count && Objects.equals(literalText(), tok2.literalText());
+             }
+             return false;
+         }
+@@ -169,6 +198,24 @@
+         }
+ 
+         /**
++         * Gets the literal text this token represents.
++         *
++         * @return the literal text, or null for a unit token.
++         */
++        CharSequence getLiteral() {
++            return literal;
++        }
++
++        /**
++         * Gets the index of the optional block this token belongs to.
++         *
++         * @return the block index, or a negative number if the token is not optional.
++         */
++        int getOptionalIndex() {
++            return optionalIndex;
++        }
++
++        /**
+          * Gets the duration unit this token represents.
+          *
+          * @return the duration unit, or null for a literal token.
+@@ -184,7 +231,7 @@
+          */
+         @Override
+         public int hashCode() {
+-            return value != null ? value.hashCode() : literal.toString().hashCode();
++            return value != null ? value.hashCode() : literalText().hashCode();
+         }
+ 
+         /**
+@@ -195,13 +242,26 @@
+         }
+ 
+         /**
++         * Tests whether this token is literal text rather than a duration unit.
++         *
++         * @return {@code true} for a literal token.
++         */
++        boolean isLiteral() {
++            return literal != null;
++        }
++
++        private String literalText() {
++            return literal == null ? null : literal.toString();
++        }
++
++        /**
+          * Represents this token as a String.
+          *
+          * @return String representation of the token.
+          */
+         @Override
+         public String toString() {
+-            return StringUtils.repeat(value != null ? value.toString() : literal.toString(), count);
++            return StringUtils.repeat(value != null ? value.toString() : literalText(), count);
+         }
+     }
+ 
+@@ -209,33 +269,418 @@
+      * Duration units recognized in format patterns.
+      */
+     enum Unit {
+-        YEAR("y"), MONTH("M"), DAY("d"), HOUR("H"), MINUTE("m"), SECOND("s"), MILLISECOND("S");
+-
+-        private final String symbol;
+-
+-        Unit(final String symbol) {
++        YEAR('y'), MONTH('M'), DAY('d'), HOUR('H'), MINUTE('m'), SECOND('s'), MILLISECOND('S');
++
++        private static final Unit[] VALUES = values();
++
++        /**
++         * Finds the unit written as a given pattern character.
++         *
++         * @param symbol the pattern character.
++         * @return the unit, or {@code null} if the character is not a unit symbol.
++         */
++        static Unit fromSymbol(final char symbol) {
++            for (final Unit unit : VALUES) {
++                if (unit.symbol == symbol) {
++                    return unit;
++                }
++            }
++            return null;
++        }
++
++        private final char symbol;
++
++        Unit(final char symbol) {
+             this.symbol = symbol;
+         }
+ 
+         @Override
+         public String toString() {
+-            return symbol;
+-        }
+-    }
+-
+-    private static final int MINUTES_PER_HOUR = 60;
+-
+-    private static final int SECONDS_PER_MINUTES = 60;
+-
+-    private static final int HOURS_PER_DAY = 24;
+-
+-    /**
+-     * Pattern used with {@link FastDateFormat} and {@link SimpleDateFormat} for the ISO 8601 period format used in durations.
+-     *
+-     * @see org.apache.commons.lang3.time.FastDateFormat
+-     * @see java.text.SimpleDateFormat
+-     */
+-    public static final String ISO_EXTENDED_FORMAT_PATTERN = "'P'yyyy'Y'M'M'd'DT'H'H'm'M's.SSS'S'";
++            return String.valueOf(symbol);
++        }
++    }
++
++    /**
++     * Mutable values of a duration or period, broken down from years to milliseconds.
++     * <p>
++     * Instances are created by one of the factories, adjusted by the stages used by
++     * {@link DurationFormatUtils#formatPeriod(long, long, String, boolean, TimeZone)}, and then read by a {@link Renderer}.
++     * </p>
++     */
++    private static final class DurationFields {
++
++        /**
++         * Splits a duration over the days-and-lower units that the tokens ask for; anything not asked for is folded into the next lower unit.
++         *
++         * @param durationMillis the non-negative duration.
++         * @param tokens         the parsed pattern.
++         * @return the fields; years and months are always 0.
++         */
++        static DurationFields ofDuration(final long durationMillis, final Token[] tokens) {
++            final DurationFields fields = new DurationFields();
++            long remaining = durationMillis;
++            fields.days = wholeUnits(tokens, Unit.DAY, DateUtils.MILLIS_PER_DAY, remaining);
++            remaining -= fields.days * DateUtils.MILLIS_PER_DAY;
++            fields.hours = wholeUnits(tokens, Unit.HOUR, DateUtils.MILLIS_PER_HOUR, remaining);
++            remaining -= fields.hours * DateUtils.MILLIS_PER_HOUR;
++            fields.minutes = wholeUnits(tokens, Unit.MINUTE, DateUtils.MILLIS_PER_MINUTE, remaining);
++            remaining -= fields.minutes * DateUtils.MILLIS_PER_MINUTE;
++            fields.seconds = wholeUnits(tokens, Unit.SECOND, DateUtils.MILLIS_PER_SECOND, remaining);
++            remaining -= fields.seconds * DateUtils.MILLIS_PER_SECOND;
++            fields.milliseconds = remaining;
++            return fields;
++        }
++
++        /**
++         * Computes the field-by-field difference between two calendars. The result may contain negative fields, see the {@code borrow...} methods.
++         *
++         * @param start         the start of the period.
++         * @param end           the end of the period.
++         * @param calendarUnits whether years or months are requested; if not, days are counted directly.
++         * @return the initial estimates.
++         */
++        static DurationFields between(final Calendar start, final Calendar end, final boolean calendarUnits) {
++            final DurationFields fields = new DurationFields();
++            fields.milliseconds = end.get(Calendar.MILLISECOND) - start.get(Calendar.MILLISECOND);
++            fields.seconds = end.get(Calendar.SECOND) - start.get(Calendar.SECOND);
++            fields.minutes = end.get(Calendar.MINUTE) - start.get(Calendar.MINUTE);
++            fields.hours = end.get(Calendar.HOUR_OF_DAY) - start.get(Calendar.HOUR_OF_DAY);
++            if (calendarUnits) {
++                fields.days = end.get(Calendar.DAY_OF_MONTH) - start.get(Calendar.DAY_OF_MONTH);
++                fields.months = end.get(Calendar.MONTH) - start.get(Calendar.MONTH);
++                fields.years = end.get(Calendar.YEAR) - start.get(Calendar.YEAR);
++            } else {
++                // Without years or months, count local dates directly instead of visiting every intervening month.
++                fields.days = localEpochDay(end) - localEpochDay(start);
++            }
++            return fields;
++        }
++
++        private static long wholeUnits(final Token[] tokens, final Unit unit, final long unitMillis, final long remainingMillis) {
++            return Token.containsTokenWithValue(tokens, unit) ? remainingMillis / unitMillis : 0;
++        }
++
++        long years;
++        long months;
++        long days;
++        long hours;
++        long minutes;
++        long seconds;
++        long milliseconds;
++
++        /**
++         * Gets the value of one unit.
++         *
++         * @param unit the unit.
++         * @return its value.
++         */
++        long get(final Unit unit) {
++            switch (unit) {
++            case YEAR:
++                return years;
++            case MONTH:
++                return months;
++            case DAY:
++                return days;
++            case HOUR:
++                return hours;
++            case MINUTE:
++                return minutes;
++            case SECOND:
++                return seconds;
++            case MILLISECOND:
++                return milliseconds;
++            default:
++                throw new IllegalStateException("Unexpected duration unit: " + unit);
++            }
++        }
++
++        /**
++         * Turns negative milliseconds, seconds, minutes and hours into non-negative ones by borrowing from the next higher unit.
++         */
++        void borrowNegativeTimeFields() {
++            while (milliseconds < 0) {
++                milliseconds += DateUtils.MILLIS_PER_SECOND;
++                seconds -= 1;
++            }
++            while (seconds < 0) {
++                seconds += SECONDS_PER_MINUTE;
++                minutes -= 1;
++            }
++            while (minutes < 0) {
++                minutes += MINUTES_PER_HOUR;
++                hours -= 1;
++            }
++            while (hours < 0) {
++                hours += HOURS_PER_DAY;
++                days -= 1;
++            }
++        }
++
++        /**
++         * Resolves negative days and months using the real month lengths, and folds years and months into lower units when the tokens do not ask for them.
++         * <p>
++         * Borrows the length of the month in which the period starts, so this walks {@code start} forward month by month.
++         * </p>
++         *
++         * @param start  the start of the period; advanced as months are consumed.
++         * @param tokens the parsed pattern.
++         */
++        void borrowNegativeCalendarFields(final Calendar start, final Token[] tokens) {
++            while (days < 0) {
++                days += start.getActualMaximum(Calendar.DAY_OF_MONTH);
++                months -= 1;
++                start.add(Calendar.MONTH, 1);
++            }
++            while (months < 0) {
++                months += MONTHS_PER_YEAR;
++                years -= 1;
++            }
++            if (!Token.containsTokenWithValue(tokens, Unit.YEAR) && years != 0) {
++                months += MONTHS_PER_YEAR * years;
++                years = 0;
++            }
++            if (!Token.containsTokenWithValue(tokens, Unit.MONTH)) {
++                while (months > 0) {
++                    days += start.getActualMaximum(Calendar.DAY_OF_MONTH);
++                    months -= 1;
++                    start.add(Calendar.MONTH, 1);
++                }
++            }
++        }
++
++        /**
++         * Adds values of units that are not requested into the next lower unit. This allows the user to ask for the number of months and get the real count and
++         * not just 0-11.
++         *
++         * @param tokens the parsed pattern.
++         */
++        void rollUpUnrequestedUnits(final Token[] tokens) {
++            if (!Token.containsTokenWithValue(tokens, Unit.DAY)) {
++                hours += HOURS_PER_DAY * days;
++                days = 0;
++            }
++            if (!Token.containsTokenWithValue(tokens, Unit.HOUR)) {
++                minutes += MINUTES_PER_HOUR * hours;
++                hours = 0;
++            }
++            if (!Token.containsTokenWithValue(tokens, Unit.MINUTE)) {
++                seconds += SECONDS_PER_MINUTE * minutes;
++                minutes = 0;
++            }
++            if (!Token.containsTokenWithValue(tokens, Unit.SECOND)) {
++                milliseconds += DateUtils.MILLIS_PER_SECOND * seconds;
++                seconds = 0;
++            }
++        }
++    }
++
++    /**
++     * Single-use parser that turns a format pattern into {@link Token}s.
++     * <p>
++     * The tokens are only used internally, so the literal buffers shared between this parser and its tokens cannot be reached by other threads.
++     * </p>
++     */
++    private static final class PatternParser {
++
++        private final String format;
++        private final List<Token> tokens;
++        /** The literal text still being extended, or {@code null}. Square brackets deliberately do not end it. */
++        private StringBuilder literal;
++        /** The unit token that a directly following repeat of the same character extends, or {@code null}. */
++        private Token previousUnit;
++        private boolean inQuotes;
++        private boolean inOptional;
++        private int optionalIndex = Token.NOT_OPTIONAL;
++        private int position;
++
++        PatternParser(final String format) {
++            this.format = format;
++            this.tokens = new ArrayList<>(format.length());
++        }
++
++        Token[] parse() {
++            for (position = 0; position < format.length(); position++) {
++                parseChar(format.charAt(position));
++            }
++            if (inQuotes) { // The quoted literal is not closed.
++                throw new IllegalArgumentException("Unmatched quote in format: " + format);
++            }
++            if (inOptional) { // The optional block is not closed.
++                throw new IllegalArgumentException("Unmatched optional in format: " + format);
++            }
++            return tokens.toArray(Token.EMPTY_ARRAY);
++        }
++
++        private void parseChar(final char ch) {
++            if (inQuotes && ch != '\'') {
++                literal.append(ch);
++                return;
++            }
++            switch (ch) {
++            case '[':
++                openOptionalBlock();
++                break;
++            case ']':
++                closeOptionalBlock();
++                break;
++            case '\'':
++                parseQuote();
++                break;
++            default:
++                final Unit unit = Unit.fromSymbol(ch);
++                if (unit != null) {
++                    addUnit(unit);
++                } else {
++                    appendLiteralChar(ch);
++                }
++            }
++        }
++
++        private void openOptionalBlock() {
++            if (inOptional) {
++                throw new IllegalArgumentException("Nested optional block at index: " + position);
++            }
++            optionalIndex++;
++            inOptional = true;
++            previousUnit = null;
++        }
++
++        private void closeOptionalBlock() {
++            if (!inOptional) {
++                throw new IllegalArgumentException("Attempting to close unopened optional block at index: " + position);
++            }
++            inOptional = false;
++            previousUnit = null;
++        }
++
++        private void parseQuote() {
++            final boolean escaped = position + 1 < format.length() && format.charAt(position + 1) == '\'';
++            if (inQuotes) {
++                if (escaped) {
++                    // escaped quote '' -> append literal apostrophe, stay in literal
++                    literal.append('\'');
++                    position++;
++                } else {
++                    // end of literal
++                    literal = null;
++                    inQuotes = false;
++                }
++            } else if (escaped) {
++                // standalone '' outside a literal -> emit a single apostrophe
++                addLiteralToken(new StringBuilder("'"));
++                literal = null;
++                position++;
++            } else {
++                literal = addLiteralToken(new StringBuilder());
++                inQuotes = true;
++            }
++            previousUnit = null;
++        }
++
++        private void appendLiteralChar(final char ch) {
++            if (literal == null) {
++                literal = addLiteralToken(new StringBuilder());
++            }
++            literal.append(ch);
++            previousUnit = null;
++        }
++
++        private void addUnit(final Unit unit) {
++            if (previousUnit != null && previousUnit.getValue() == unit) {
++                previousUnit.increment();
++            } else {
++                previousUnit = new Token(unit, inOptional, optionalIndex);
++                tokens.add(previousUnit);
++            }
++            literal = null;
++        }
++
++        private StringBuilder addLiteralToken(final StringBuilder text) {
++            tokens.add(new Token(text, inOptional, optionalIndex));
++            return text;
++        }
++    }
++
++    /**
++     * Renders tokens using the values in {@link DurationFields}, applying the rules for optional blocks.
++     */
++    private static final class Renderer {
++
++        private final DurationFields fields;
++        private final boolean padWithZeros;
++        private final StringBuilder buffer = new StringBuilder();
++        private boolean lastOutputSeconds;
++        private boolean lastOutputZero;
++        private int optionalStart = -1;
++        private boolean firstOptionalNonLiteral;
++        private int optionalIndex = Token.NOT_OPTIONAL;
++
++        Renderer(final DurationFields fields, final boolean padWithZeros) {
++            this.fields = fields;
++            this.padWithZeros = padWithZeros;
++        }
++
++        String render(final Token[] tokens) {
++            for (final Token token : tokens) {
++                render(token);
++            }
++            return buffer.toString();
++        }
++
++        private boolean inOptional() {
++            return optionalIndex > Token.NOT_OPTIONAL;
++        }
++
++        private void updateOptionalBlock(final Token token) {
++            if (optionalIndex == token.getOptionalIndex()) {
++                return;
++            }
++            optionalIndex = token.getOptionalIndex();
++            if (inOptional()) {
++                // entering new optional block
++                optionalStart = buffer.length();
++                lastOutputZero = false;
++                firstOptionalNonLiteral = false;
++            }
++        }
++
++        private void render(final Token token) {
++            updateOptionalBlock(token);
++            if (token.isLiteral()) {
++                if (!inOptional() || !lastOutputZero) {
++                    buffer.append(token.getLiteral());
++                }
++                return;
++            }
++            renderValue(token);
++            // as soon as we hit first nonliteral in optional, check for literal prefix
++            if (inOptional() && !firstOptionalNonLiteral) {
++                firstOptionalNonLiteral = true;
++                if (lastOutputZero) {
++                    buffer.delete(optionalStart, buffer.length());
++                }
++            }
++        }
++
++        private void renderValue(final Token token) {
++            final Unit unit = token.getValue();
++            final long value = fields.get(unit);
++            lastOutputZero = value == 0;
++            if (!inOptional() || !lastOutputZero) {
++                buffer.append(valueText(unit, value, token.getCount()));
++            }
++            lastOutputSeconds = unit == Unit.SECOND;
++        }
++
++        private String valueText(final Unit unit, final long value, final int count) {
++            if (unit == Unit.MILLISECOND && lastOutputSeconds) {
++                // ensure at least 3 digits are displayed even if padding is not selected
++                return paddedValue(value, true, padWithZeros ? Math.max(3, count) : 3);
++            }
++            return paddedValue(value, padWithZeros, count);
++        }
++    }
+ 
+     /**
+      * The internal method to do the formatting.
+@@ -254,82 +699,19 @@
+     static String format(final Token[] tokens, final long years, final long months, final long days, final long hours, final long minutes,
+             final long seconds,
+             final long milliseconds, final boolean padWithZeros) {
+-        final StringBuilder buffer = new StringBuilder();
+-        boolean lastOutputSeconds = false;
+-        boolean lastOutputZero = false;
+-        int optionalStart = -1;
+-        boolean firstOptionalNonLiteral = false;
+-        int optionalIndex = -1;
+-        boolean inOptional = false;
+-        for (final Token token : tokens) {
+-            final Unit unit = token.getValue();
+-            final boolean isLiteral = token.literal != null;
+-            final int count = token.getCount();
+-            if (optionalIndex != token.optionalIndex) {
+-              optionalIndex = token.optionalIndex;
+-              if (optionalIndex > -1) {
+-                //entering new optional block
+-                optionalStart = buffer.length();
+-                lastOutputZero = false;
+-                inOptional = true;
+-                firstOptionalNonLiteral = false;
+-              } else {
+-                //leaving optional block
+-                inOptional = false;
+-              }
+-            }
+-            if (isLiteral) {
+-                if (!inOptional || !lastOutputZero) {
+-                    buffer.append(token.literal);
+-                }
+-            } else {
+-                final long value;
+-                switch (unit) {
+-                case YEAR:
+-                    value = years;
+-                    break;
+-                case MONTH:
+-                    value = months;
+-                    break;
+-                case DAY:
+-                    value = days;
+-                    break;
+-                case HOUR:
+-                    value = hours;
+-                    break;
+-                case MINUTE:
+-                    value = minutes;
+-                    break;
+-                case SECOND:
+-                    value = seconds;
+-                    break;
+-                case MILLISECOND:
+-                    value = milliseconds;
+-                    break;
+-                default:
+-                    throw new IllegalStateException("Unexpected duration unit: " + unit);
+-                }
+-                lastOutputZero = value == 0;
+-                if (!inOptional || !lastOutputZero) {
+-                    if (unit == Unit.MILLISECOND && lastOutputSeconds) {
+-                        // ensure at least 3 digits are displayed even if padding is not selected
+-                        final int width = padWithZeros ? Math.max(3, count) : 3;
+-                        buffer.append(paddedValue(value, true, width));
+-                    } else {
+-                        buffer.append(paddedValue(value, padWithZeros, count));
+-                    }
+-                }
+-                lastOutputSeconds = unit == Unit.SECOND;
+-            }
+-            // as soon as we hit first nonliteral in optional, check for literal prefix
+-            if (inOptional && !isLiteral && !firstOptionalNonLiteral) {
+-                firstOptionalNonLiteral = true;
+-                if (lastOutputZero) {
+-                    buffer.delete(optionalStart, buffer.length());
+-                }
+-            }
+-        }
+-        return buffer.toString();
++        final DurationFields fields = new DurationFields();
++        fields.years = years;
++        fields.months = months;
++        fields.days = days;
++        fields.hours = hours;
++        fields.minutes = minutes;
++        fields.seconds = seconds;
++        fields.milliseconds = milliseconds;
++        return format(tokens, fields, padWithZeros);
++    }
++
++    private static String format(final Token[] tokens, final DurationFields fields, final boolean padWithZeros) {
++        return new Renderer(fields, padWithZeros).render(tokens);
+     }
+ 
+     /**
+@@ -362,28 +744,7 @@
+     public static String formatDuration(final long durationMillis, final String format, final boolean padWithZeros) {
+         Validate.inclusiveBetween(0, Long.MAX_VALUE, durationMillis, "durationMillis must not be negative");
+         final Token[] tokens = lexx(format);
+-        long days = 0;
+-        long hours = 0;
+-        long minutes = 0;
+-        long seconds = 0;
+-        long milliseconds = durationMillis;
+-        if (Token.containsTokenWithValue(tokens, Unit.DAY)) {
+-            days = milliseconds / DateUtils.MILLIS_PER_DAY;
+-            milliseconds -= days * DateUtils.MILLIS_PER_DAY;
+-        }
+-        if (Token.containsTokenWithValue(tokens, Unit.HOUR)) {
+-            hours = milliseconds / DateUtils.MILLIS_PER_HOUR;
+-            milliseconds -= hours * DateUtils.MILLIS_PER_HOUR;
+-        }
+-        if (Token.containsTokenWithValue(tokens, Unit.MINUTE)) {
+-            minutes = milliseconds / DateUtils.MILLIS_PER_MINUTE;
+-            milliseconds -= minutes * DateUtils.MILLIS_PER_MINUTE;
+-        }
+-        if (Token.containsTokenWithValue(tokens, Unit.SECOND)) {
+-            seconds = milliseconds / DateUtils.MILLIS_PER_SECOND;
+-            milliseconds -= seconds * DateUtils.MILLIS_PER_SECOND;
+-        }
+-        return format(tokens, 0, 0, days, hours, minutes, seconds, milliseconds, padWithZeros);
++        return format(tokens, DurationFields.ofDuration(durationMillis, tokens), padWithZeros);
+     }
+ 
+     /**
+@@ -433,56 +794,23 @@
+         // This method is generally replaceable by the format method, but
+         // there are a series of tweaks and special cases that require
+         // trickery to replicate.
+-        String duration = formatDuration(durationMillis, "d' days 'H' hours 'm' minutes 's' seconds'");
++        String duration = formatDuration(durationMillis, WORDS_PATTERN);
+         if (suppressLeadingZeroElements) {
+-            // this is a temporary marker on the front. Like ^ in regexp.
+-            duration = " " + duration;
+-            final String text = duration;
+-            String tmp = Strings.CS.replaceOnce(text, " 0 days", StringUtils.EMPTY);
+-            if (tmp.length() != duration.length()) {
+-                duration = tmp;
+-                final String text1 = duration;
+-                tmp = Strings.CS.replaceOnce(text1, " 0 hours", StringUtils.EMPTY);
+-                if (tmp.length() != duration.length()) {
+-                    duration = tmp;
+-                    final String text2 = duration;
+-                    tmp = Strings.CS.replaceOnce(text2, " 0 minutes", StringUtils.EMPTY);
+-                    duration = tmp;
+-                }
+-            }
++            // the added space is a temporary marker on the front. Like ^ in regexp.
++            duration = removeSuccessively(" " + duration, " 0 days", " 0 hours", " 0 minutes");
+             if (!duration.isEmpty()) {
+                 // strip the space off again
+                 duration = duration.substring(1);
+             }
+         }
+         if (suppressTrailingZeroElements) {
+-            final String text = duration;
+-            String tmp = Strings.CS.replaceOnce(text, " 0 seconds", StringUtils.EMPTY);
+-            if (tmp.length() != duration.length()) {
+-                duration = tmp;
+-                final String text1 = duration;
+-                tmp = Strings.CS.replaceOnce(text1, " 0 minutes", StringUtils.EMPTY);
+-                if (tmp.length() != duration.length()) {
+-                    duration = tmp;
+-                    final String text2 = duration;
+-                    tmp = Strings.CS.replaceOnce(text2, " 0 hours", StringUtils.EMPTY);
+-                    if (tmp.length() != duration.length()) {
+-                        final String text3 = tmp;
+-                        duration = Strings.CS.replaceOnce(text3, " 0 days", StringUtils.EMPTY);
+-                    }
+-                }
+-            }
++            duration = removeSuccessively(duration, " 0 seconds", " 0 minutes", " 0 hours", " 0 days");
+         }
+         // handle plurals
+         duration = " " + duration;
+-        final String text = duration;
+-        duration = Strings.CS.replaceOnce(text, " 1 seconds", " 1 second");
+-        final String text1 = duration;
+-        duration = Strings.CS.replaceOnce(text1, " 1 minutes", " 1 minute");
+-        final String text2 = duration;
+-        duration = Strings.CS.replaceOnce(text2, " 1 hours", " 1 hour");
+-        final String text3 = duration;
+-        duration = Strings.CS.replaceOnce(text3, " 1 days", " 1 day");
++        for (final String unit : WORDS_UNITS) {
++            duration = Strings.CS.replaceOnce(duration, " 1 " + unit + "s", " 1 " + unit);
++        }
+         return duration.trim();
+     }
+ 
+@@ -530,86 +858,20 @@
+         // TODO: Compare performance to see if anything was lost by
+         // losing this optimization.
+         final Token[] tokens = lexx(format);
+-        // time zones get funky around 0, so normalizing everything to GMT
+-        // stops the hours being off
++        // fields are compared in the caller's time zone, so that e.g. the hours are not off around midnight
+         final Calendar start = Calendar.getInstance(timezone);
+-        start.setTime(new Date(startMillis));
++        start.setTimeInMillis(startMillis);
+         final Calendar end = Calendar.getInstance(timezone);
+-        end.setTime(new Date(endMillis));
+-        // initial estimates
+-        long milliseconds = end.get(Calendar.MILLISECOND) - start.get(Calendar.MILLISECOND);
+-        long seconds = end.get(Calendar.SECOND) - start.get(Calendar.SECOND);
+-        long minutes = end.get(Calendar.MINUTE) - start.get(Calendar.MINUTE);
+-        long hours = end.get(Calendar.HOUR_OF_DAY) - start.get(Calendar.HOUR_OF_DAY);
++        end.setTimeInMillis(endMillis);
+         final boolean calendarUnits = Token.containsTokenWithValue(tokens, Unit.YEAR) || Token.containsTokenWithValue(tokens, Unit.MONTH);
+-        // Without years or months, count local dates directly instead of visiting every intervening month.
+-        long days = calendarUnits ? end.get(Calendar.DAY_OF_MONTH) - start.get(Calendar.DAY_OF_MONTH) : localEpochDay(end) - localEpochDay(start);
+-        long months = end.get(Calendar.MONTH) - start.get(Calendar.MONTH);
+-        long years = end.get(Calendar.YEAR) - start.get(Calendar.YEAR);
++        final DurationFields fields = DurationFields.between(start, end, calendarUnits);
+         // each initial estimate is adjusted in case it is under 0
+-        while (milliseconds < 0) {
+-            milliseconds += DateUtils.MILLIS_PER_SECOND;
+-            seconds -= 1;
+-        }
+-        while (seconds < 0) {
+-            seconds += SECONDS_PER_MINUTES;
+-            minutes -= 1;
+-        }
+-        while (minutes < 0) {
+-            minutes += MINUTES_PER_HOUR;
+-            hours -= 1;
+-        }
+-        while (hours < 0) {
+-            hours += HOURS_PER_DAY;
+-            days -= 1;
+-        }
++        fields.borrowNegativeTimeFields();
+         if (calendarUnits) {
+-            while (days < 0) {
+-                days += start.getActualMaximum(Calendar.DAY_OF_MONTH);
+-                months -= 1;
+-                start.add(Calendar.MONTH, 1);
+-            }
+-            while (months < 0) {
+-                months += 12;
+-                years -= 1;
+-            }
+-            if (!Token.containsTokenWithValue(tokens, Unit.YEAR) && years != 0) {
+-                while (years != 0) {
+-                    months += 12 * years;
+-                    years = 0;
+-                }
+-            }
+-            if (!Token.containsTokenWithValue(tokens, Unit.MONTH)) {
+-                while (months > 0) {
+-                    days += start.getActualMaximum(Calendar.DAY_OF_MONTH);
+-                    months -= 1;
+-                    start.add(Calendar.MONTH, 1);
+-                }
+-            }
+-        } else {
+-            months = 0;
+-            years = 0;
+-        }
+-        // The rest of this code adds in values that
+-        // aren't requested. This allows the user to ask for the
+-        // number of months and get the real count and not just 0->11.
+-        if (!Token.containsTokenWithValue(tokens, Unit.DAY)) {
+-            hours += HOURS_PER_DAY * days;
+-            days = 0;
+-        }
+-        if (!Token.containsTokenWithValue(tokens, Unit.HOUR)) {
+-            minutes += MINUTES_PER_HOUR * hours;
+-            hours = 0;
+-        }
+-        if (!Token.containsTokenWithValue(tokens, Unit.MINUTE)) {
+-            seconds += SECONDS_PER_MINUTES * minutes;
+-            minutes = 0;
+-        }
+-        if (!Token.containsTokenWithValue(tokens, Unit.SECOND)) {
+-            milliseconds += DateUtils.MILLIS_PER_SECOND * seconds;
+-            seconds = 0;
+-        }
+-        return format(tokens, years, months, days, hours, minutes, seconds, milliseconds, padWithZeros);
++            fields.borrowNegativeCalendarFields(start, tokens);
++        }
++        fields.rollUpUnrequestedUnits(tokens);
++        return format(tokens, fields, padWithZeros);
+     }
+ 
+     /**
+@@ -634,108 +896,7 @@
+      * @return array of Token[].
+      */
+     static Token[] lexx(final String format) {
+-        final ArrayList<Token> list = new ArrayList<>(format.length());
+-        boolean inLiteral = false;
+-        // Although the buffer is stored in a Token, the Tokens are only
+-        // used internally, so cannot be accessed by other threads
+-        StringBuilder buffer = null;
+-        Token previous = null;
+-        boolean inOptional = false;
+-        int optionalIndex = -1;
+-        for (int i = 0; i < format.length(); i++) {
+-            final char ch = format.charAt(i);
+-            if (inLiteral && ch != '\'') {
+-                buffer.append(ch); // buffer can't be null if inLiteral is true
+-                continue;
+-            }
+-            Unit value = null;
+-            switch (ch) {
+-            case '[':
+-                if (inOptional) {
+-                    throw new IllegalArgumentException("Nested optional block at index: " + i);
+-                }
+-                optionalIndex++;
+-                inOptional = true;
+-                previous = null;
+-                break;
+-            case ']':
+-                if (!inOptional) {
+-                    throw new IllegalArgumentException("Attempting to close unopened optional block at index: " + i);
+-                }
+-                inOptional = false;
+-                previous = null;
+-                break;
+-            case '\'':
+-                if (inLiteral) {
+-                    if (i + 1 < format.length() && format.charAt(i + 1) == '\'') {
+-                        // escaped quote '' ? append literal apostrophe, stay in literal
+-                        buffer.append('\'');
+-                        i++;
+-                    } else {
+-                        // end of literal
+-                        buffer = null;
+-                        inLiteral = false;
+-                    }
+-                } else if (i + 1 < format.length() && format.charAt(i + 1) == '\'') {
+-                    // standalone '' outside a literal ? emit a single apostrophe
+-                    buffer = new StringBuilder("'");
+-                    list.add(new Token(buffer, inOptional, optionalIndex));
+-                    buffer = null;
+-                    i++;
+-                } else {
+-                    buffer = new StringBuilder();
+-                    list.add(new Token(buffer, inOptional, optionalIndex));
+-                    inLiteral = true;
+-                }
+-                previous = null;
+-                break;
+-            case 'y':
+-                value = Unit.YEAR;
+-                break;
+-            case 'M':
+-                value = Unit.MONTH;
+-                break;
+-            case 'd':
+-                value = Unit.DAY;
+-                break;
+-            case 'H':
+-                value = Unit.HOUR;
+-                break;
+-            case 'm':
+-                value = Unit.MINUTE;
+-                break;
+-            case 's':
+-                value = Unit.SECOND;
+-                break;
+-            case 'S':
+-                value = Unit.MILLISECOND;
+-                break;
+-            default:
+-                if (buffer == null) {
+-                    buffer = new StringBuilder();
+-                    list.add(new Token(buffer, inOptional, optionalIndex));
+-                }
+-                buffer.append(ch);
+-                previous = null;
+-            }
+-            if (value != null) {
+-                if (previous != null && previous.getValue() == value) {
+-                    previous.increment();
+-                } else {
+-                    final Token token = new Token(value, inOptional, optionalIndex);
+-                    list.add(token);
+-                    previous = token;
+-                }
+-                buffer = null;
+-            }
+-        }
+-        if (inLiteral) { // The quoted literal is not closed.
+-            throw new IllegalArgumentException("Unmatched quote in format: " + format);
+-        }
+-        if (inOptional) { // The optional block is not closed.
+-            throw new IllegalArgumentException("Unmatched optional in format: " + format);
+-        }
+-        return list.toArray(Token.EMPTY_ARRAY);
++        return new PatternParser(format).parse();
+     }
+ 
+     /**
+@@ -765,6 +926,25 @@
+     }
+ 
+     /**
++     * Removes each element once, in the order given, and stops at the first element that is not found.
++     *
++     * @param text     the text to remove from.
++     * @param elements the elements to remove, in order.
++     * @return the text without the removed elements.
++     */
++    private static String removeSuccessively(final String text, final String... elements) {
++        String result = text;
++        for (final String element : elements) {
++            final String removed = Strings.CS.replaceOnce(result, element, StringUtils.EMPTY);
++            if (removed.length() == result.length()) {
++                break;
++            }
++            result = removed;
++        }
++        return result;
++    }
++
++    /**
+      * DurationFormatUtils instances should NOT be constructed in standard programming.
+      * <p>
+      * This constructor is public to permit tools that require a JavaBean instance to operate.

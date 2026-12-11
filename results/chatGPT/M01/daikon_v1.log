@@ -1,0 +1,1459 @@
+Daikon version 5.9.0, released September 1, 2026; http://plse.cs.washington.edu/daikon.
+Reading declaration files Processing trace data; reading 1 dtrace file:
+
+No return from procedure observed 4 times.  Unmatched entries are ignored!
+Unterminated calls:
+  org.apache.commons.io.ByteOrderMark.ByteOrderMark(java.lang.String, int[]) : 3 invocations
+  org.apache.commons.io.ByteOrderMark.get(int) : 1 invocation
+End of report for procedures not returned from.  Unmatched entries are ignored!
+
+===========================================================================
+org.apache.commons.io.ByteOrderMark:::CLASS
+org.apache.commons.io.ByteOrderMark.serialVersionUID == size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])-1
+org.apache.commons.io.ByteOrderMark.serialVersionUID == size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])-1 == size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])-1 == size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_BOM == 65279
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName != null
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == "UTF-8"
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes != null
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == [239, 187, 191]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements one of { 187, 191, 239 }
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName != null
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString == "UTF-16BE"
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes != null
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] == [254, 255]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements one of { 254, 255 }
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] sorted by <
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName != null
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString == "UTF-16LE"
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes != null
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] == [255, 254]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements one of { 254, 255 }
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] sorted by >
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName != null
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString == "UTF-32BE"
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes != null
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] == [0, 0, 254, 255]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] elements one of { 0, 254, 255 }
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] sorted by <=
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName != null
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == "UTF-32LE"
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes != null
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == [255, 254, 0, 0]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] elements one of { 0, 254, 255 }
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] sorted by >=
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == 3
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == 2
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]) == 2
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == 4
+size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]) == 4
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == 187
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == 239
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == 255
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == 254
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == 254
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == 255
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == 0
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == 254
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == 255
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements > org.apache.commons.io.ByteOrderMark.serialVersionUID
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > org.apache.commons.io.ByteOrderMark.serialVersionUID
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > org.apache.commons.io.ByteOrderMark.serialVersionUID
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_BOM
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_BOM
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_BOM
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_BOM
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_BOM
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString > org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString > org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString > org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString > org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements > org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString < org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString < org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString < org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] is the reverse of org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString < org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString < org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString < org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] is the reverse of org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+===========================================================================
+org.apache.commons.io.ByteOrderMark:::OBJECT
+this.charsetName != null
+this.bytes != null
+size(this.bytes[]) >= 2
+this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] >= 0
+org.apache.commons.io.ByteOrderMark.serialVersionUID <= size(this.bytes[])-1
+org.apache.commons.io.ByteOrderMark.serialVersionUID != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.serialVersionUID != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+this.bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_BOM
+org.apache.commons.io.ByteOrderMark.UTF_BOM > size(this.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_BOM > this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_BOM > this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements > size(this.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > size(this.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > size(this.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString != this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] >= this.bytes[] (lexically)
+this.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+this.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+this.bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])-1 <= size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) <= size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])-1 <= size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]) <= size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])-1 <= size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(this.bytes[]) < org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(this.bytes[]) < org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(this.bytes[]) < org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(this.bytes[]) < org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(this.bytes[]) < org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(this.bytes[]) < org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(this.bytes[]) < org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(this.bytes[]) < org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(this.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(this.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(this.bytes[])-1 > org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(this.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(this.bytes[])-1 != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] >= this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] >= this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] >= this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] >= this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] <= this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] >= this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] >= this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.ByteOrderMark(java.lang.String, int[]):::ENTER
+charsetName != null
+bytes != null
+size(bytes[]) >= 2
+===========================================================================
+org.apache.commons.io.ByteOrderMark.ByteOrderMark(java.lang.String, int[]):::EXIT
+this.charsetName == orig(charsetName)
+this.charsetName.toString == charsetName.toString
+this.bytes[] == bytes[]
+charsetName.toString == orig(charsetName.toString)
+bytes[] == orig(bytes[])
+bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] >= 0
+org.apache.commons.io.ByteOrderMark.serialVersionUID <= size(bytes[])-1
+org.apache.commons.io.ByteOrderMark.serialVersionUID != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.serialVersionUID != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_BOM
+org.apache.commons.io.ByteOrderMark.UTF_BOM > bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_BOM > bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString != charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString != charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements >= bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString != charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements >= bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString != charsetName.toString
+bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString != charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] > bytes[] (lexically)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] >= bytes[] (lexically)
+bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] elements >= bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+bytes[] elements <= size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+bytes[] elements <= org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in bytes[]
+bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+bytes[] elements < org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])-1 != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])-1 != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])-1 <= size(bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])-1 != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])-1 != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]) <= size(bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]) != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]) != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])-1 != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])-1 != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])-1 <= size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])-1 != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])-1 != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]) != size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]) >= bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])-1 <= size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])-1 != size(bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])-1 != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])-1 > bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(this.bytes[]) != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(this.bytes[]) != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+size(bytes[])-1 > org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(bytes[])-1 != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(bytes[])-1 != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] > bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] >= bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] >= bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] >= bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] != bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] > bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] >= bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] <= bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] > bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] > bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] > bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] > bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::ENTER
+this.bytes[] elements >= 0
+this.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) >= size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] <= this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::EXIT159
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(this.bytes[]))-1
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+this.charsetName has only one value
+this.charsetName.toString == "OE"
+this.bytes has only one value
+this.bytes[] == [0, 0, 0, 0, 0]
+this.bytes[] elements == 0
+return == false
+orig(this) has only one value
+orig(obj) has only one value
+orig(obj.getClass().getName()) == java.lang.String.class
+size(this.bytes[]) == 5
+this.bytes[] elements == org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::EXIT159;condition="not(return == true)"
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::EXIT163
+this.charsetName.toString one of { "UTF-32LE", "UTF-8" }
+this.bytes[] one of { [239, 187, 191], [255, 254, 0, 0] }
+return == false
+orig(obj.getClass().getName()) == org.apache.commons.io.ByteOrderMark.class
+size(this.bytes[]) one of { 3, 4 }
+this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] one of { 187, 254 }
+this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] one of { 239, 255 }
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::EXIT163;condition="not(return == true)"
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::EXIT167
+return == false
+orig(obj.getClass().getName()) == org.apache.commons.io.ByteOrderMark.class
+size(this.bytes[]) one of { 2, 3 }
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::EXIT167;condition="not(return == true)"
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::EXIT170
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(this)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(obj)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == this.charsetName
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(this.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(this.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == this.bytes
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(this.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == this.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(this.bytes[])
+orig(this) == orig(obj)
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(this.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(this.bytes[]))
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+return == true
+orig(this) has only one value
+orig(obj) has only one value
+orig(obj.getClass().getName()) == org.apache.commons.io.ByteOrderMark.class
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::EXIT170;condition="return == true"
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::EXIT
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(org.apache.commons.io.ByteOrderMark.UTF_8)
+org.apache.commons.io.ByteOrderMark.UTF_16BE == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE)
+org.apache.commons.io.ByteOrderMark.UTF_16LE == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE)
+org.apache.commons.io.ByteOrderMark.UTF_32BE == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE)
+org.apache.commons.io.ByteOrderMark.UTF_BOM == orig(org.apache.commons.io.ByteOrderMark.UTF_BOM)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+this.charsetName == orig(this.charsetName)
+this.charsetName.toString == orig(this.charsetName.toString)
+this.bytes == orig(this.bytes)
+this.bytes[] == orig(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1])
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID])
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] is the reverse of this.bytes[])
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in this.bytes[])
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(obj))
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(this))
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == this.bytes)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == this.bytes[])
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == this.charsetName)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == this.charsetName.toString)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_8 has only one value)
+(return == true)  ==>  (org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value)
+(return == true)  ==>  (orig(obj) has only one value)
+(return == true)  ==>  (orig(obj.getClass().getName()) == org.apache.commons.io.ByteOrderMark.class)
+(return == true)  ==>  (orig(this) == orig(obj))
+(return == true)  ==>  (orig(this) has only one value)
+(return == true)  ==>  (size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(this.bytes[]))
+(return == true)  ==>  (size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[])-1)
+(return == true)  ==>  (size(this.bytes[]) == 4)
+(return == true)  ==>  (this.bytes has only one value)
+(return == true)  ==>  (this.bytes[] == [255, 254, 0, 0])
+(return == true)  ==>  (this.bytes[] elements one of { 0, 254, 255 })
+(return == true)  ==>  (this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == 255)
+(return == true)  ==>  (this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] in org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+(return == true)  ==>  (this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == 254)
+(return == true)  ==>  (this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+(return == true)  ==>  (this.charsetName has only one value)
+(return == true)  ==>  (this.charsetName.toString == "UTF-32LE")
+this.bytes[] elements >= 0
+this.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) >= size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] <= this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::EXIT;condition="return == true"
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(this)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(obj)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == this.charsetName
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(this.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(this.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == this.bytes
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(this.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == this.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(this.bytes[])
+orig(this) == orig(obj)
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(this.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(this.bytes[]))
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+return == true
+orig(this) has only one value
+orig(obj) has only one value
+orig(obj.getClass().getName()) == org.apache.commons.io.ByteOrderMark.class
+===========================================================================
+org.apache.commons.io.ByteOrderMark.equals(java.lang.Object):::EXIT;condition="not(return == true)"
+return == false
+===========================================================================
+org.apache.commons.io.ByteOrderMark.get(int):::ENTER
+pos >= 0
+org.apache.commons.io.ByteOrderMark.serialVersionUID != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.serialVersionUID != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.serialVersionUID != this.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_BOM > pos
+org.apache.commons.io.ByteOrderMark.UTF_BOM > org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_BOM > org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_BOM > this.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements > pos
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > pos
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > pos
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos] in org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos] in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+pos <= size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+pos <= size(this.bytes[])-1
+pos < org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+pos < org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+pos < org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+pos < org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+pos >= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+pos != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) != this.bytes[pos]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != this.bytes[pos]
+size(this.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos]
+size(this.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+size(this.bytes[]) != this.bytes[pos]
+size(this.bytes[])-1 != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos]
+size(this.bytes[])-1 != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+size(this.bytes[])-1 != this.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] != this.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] >= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] >= org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] >= this.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] <= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] <= org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[pos] != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[pos]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.get(int):::EXIT
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(org.apache.commons.io.ByteOrderMark.UTF_8)
+org.apache.commons.io.ByteOrderMark.UTF_16BE == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE)
+org.apache.commons.io.ByteOrderMark.UTF_16LE == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE)
+org.apache.commons.io.ByteOrderMark.UTF_32BE == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE)
+org.apache.commons.io.ByteOrderMark.UTF_BOM == orig(org.apache.commons.io.ByteOrderMark.UTF_BOM)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+this.charsetName == orig(this.charsetName)
+this.charsetName.toString == orig(this.charsetName.toString)
+this.bytes == orig(this.bytes)
+this.bytes[] == orig(this.bytes[])
+return == this.bytes[orig(pos)]
+return == orig(this.bytes[post(pos)])
+return == orig(this.bytes[pos])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.serialVersionUID != return
+org.apache.commons.io.ByteOrderMark.serialVersionUID != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.serialVersionUID != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_BOM > return
+org.apache.commons.io.ByteOrderMark.UTF_BOM > orig(pos)
+org.apache.commons.io.ByteOrderMark.UTF_BOM > org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_BOM > org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements > orig(pos)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > orig(pos)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > orig(pos)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)] in org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)] in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+return != size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+return != size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+return != size(this.bytes[])
+return != size(this.bytes[])-1
+return != org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+return <= org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+orig(pos) <= size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+orig(pos) <= size(this.bytes[])-1
+orig(pos) < org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+orig(pos) < org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+orig(pos) < org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+orig(pos) < org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+orig(pos) >= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+orig(pos) != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+size(this.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)]
+size(this.bytes[]) != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+size(this.bytes[])-1 != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)]
+size(this.bytes[])-1 != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] != org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] >= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] >= org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] <= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] <= org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[orig(pos)] != org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[orig(pos)]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.getBytes():::ENTER
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(this.bytes[])-1
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+this has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+this.charsetName has only one value
+this.charsetName.toString == "OE"
+this.bytes has only one value
+this.bytes[] == [0, 0, 0, 0, 0]
+this.bytes[] elements == 0
+size(this.bytes[]) == 5
+this.bytes[] elements == org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.getBytes():::EXIT
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(org.apache.commons.io.ByteOrderMark.UTF_8)
+org.apache.commons.io.ByteOrderMark.UTF_16BE == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE)
+org.apache.commons.io.ByteOrderMark.UTF_16LE == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE)
+org.apache.commons.io.ByteOrderMark.UTF_32BE == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE)
+org.apache.commons.io.ByteOrderMark.UTF_BOM == orig(org.apache.commons.io.ByteOrderMark.UTF_BOM)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+this.charsetName == orig(this.charsetName)
+this.charsetName.toString == orig(this.charsetName.toString)
+this.bytes == orig(this.bytes)
+this.bytes[] == return[]
+return[] == orig(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(return[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(this.bytes[]))-1
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == return[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == return[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == return[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+return[org.apache.commons.io.ByteOrderMark.serialVersionUID] == return[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+return[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+return[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+return[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+this.charsetName has only one value
+this.charsetName.toString == "OE"
+this.bytes has only one value
+return has only one value
+return[] == [0, 0, 0, 0, 0]
+return[] elements == 0
+size(return[]) == 5
+return[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+return[] elements == return[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.getCharsetName():::ENTER
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+this has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+this.charsetName has only one value
+this.charsetName.toString == "6"
+this.bytes has only one value
+this.bytes[] == [0, 0, 0, 0, 0, 0]
+this.bytes[] elements == 0
+size(this.bytes[]) == 6
+this.bytes[] elements == org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.getCharsetName():::EXIT
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(org.apache.commons.io.ByteOrderMark.UTF_8)
+org.apache.commons.io.ByteOrderMark.UTF_16BE == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE)
+org.apache.commons.io.ByteOrderMark.UTF_16LE == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE)
+org.apache.commons.io.ByteOrderMark.UTF_32BE == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE)
+org.apache.commons.io.ByteOrderMark.UTF_BOM == orig(org.apache.commons.io.ByteOrderMark.UTF_BOM)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+this.charsetName == return
+this.charsetName.toString == return.toString
+this.bytes == orig(this.bytes)
+this.bytes[] == orig(this.bytes[])
+return == orig(this.charsetName)
+return.toString == orig(this.charsetName.toString)
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+this.bytes has only one value
+this.bytes[] == [0, 0, 0, 0, 0, 0]
+this.bytes[] elements == 0
+return has only one value
+return.toString == "6"
+size(this.bytes[]) == 6
+this.bytes[] elements == org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.getRawBytes():::ENTER
+this == org.apache.commons.io.ByteOrderMark.UTF_8
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == this.charsetName
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == this.bytes
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == this.bytes[]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(this.bytes[])-1
+this has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+===========================================================================
+org.apache.commons.io.ByteOrderMark.getRawBytes():::EXIT
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(this)
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(org.apache.commons.io.ByteOrderMark.UTF_8)
+org.apache.commons.io.ByteOrderMark.UTF_16BE == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE)
+org.apache.commons.io.ByteOrderMark.UTF_16LE == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE)
+org.apache.commons.io.ByteOrderMark.UTF_32BE == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE)
+org.apache.commons.io.ByteOrderMark.UTF_BOM == orig(org.apache.commons.io.ByteOrderMark.UTF_BOM)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == this.charsetName
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(this.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(this.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == return
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == return[]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+this.bytes == return
+this.bytes[] == return[]
+return == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes)
+return == orig(this.bytes)
+return[] == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+return[] == orig(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(return[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(this.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])-1 == size(return[])
+size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])-1 == size(return[])
+size(return[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]))-1
+size(return[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))-1
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+return has only one value
+return[] == [239, 187, 191]
+return[] elements one of { 187, 191, 239 }
+return[org.apache.commons.io.ByteOrderMark.serialVersionUID] == 187
+return[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == 239
+===========================================================================
+org.apache.commons.io.ByteOrderMark.hashCode():::ENTER
+this == org.apache.commons.io.ByteOrderMark.UTF_32LE
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == this.charsetName
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == this.bytes
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == this.bytes[]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(this.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+this has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+===========================================================================
+org.apache.commons.io.ByteOrderMark.hashCode():::EXIT
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(org.apache.commons.io.ByteOrderMark.UTF_8)
+org.apache.commons.io.ByteOrderMark.UTF_16BE == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE)
+org.apache.commons.io.ByteOrderMark.UTF_16LE == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE)
+org.apache.commons.io.ByteOrderMark.UTF_32BE == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(this)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE)
+org.apache.commons.io.ByteOrderMark.UTF_BOM == orig(org.apache.commons.io.ByteOrderMark.UTF_BOM)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == this.charsetName
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(this.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(this.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == this.bytes
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(this.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == this.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(this.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(this.bytes[]))
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+return == 2100157936
+===========================================================================
+org.apache.commons.io.ByteOrderMark.length():::ENTER
+this.bytes[] elements >= 0
+this.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) >= size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] <= this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.length():::EXIT
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(org.apache.commons.io.ByteOrderMark.UTF_8)
+org.apache.commons.io.ByteOrderMark.UTF_16BE == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE)
+org.apache.commons.io.ByteOrderMark.UTF_16LE == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE)
+org.apache.commons.io.ByteOrderMark.UTF_32BE == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE)
+org.apache.commons.io.ByteOrderMark.UTF_BOM == orig(org.apache.commons.io.ByteOrderMark.UTF_BOM)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+this.charsetName == orig(this.charsetName)
+this.charsetName.toString == orig(this.charsetName.toString)
+this.bytes == orig(this.bytes)
+this.bytes[] == orig(this.bytes[])
+return == size(this.bytes[])
+return == orig(size(this.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+this.bytes[] elements >= 0
+org.apache.commons.io.ByteOrderMark.serialVersionUID != this.bytes[return-1]
+org.apache.commons.io.ByteOrderMark.UTF_BOM > return
+org.apache.commons.io.ByteOrderMark.UTF_BOM > this.bytes[return-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] elements > return
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] elements > return
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] elements > return
+this.bytes[] elements >= org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+return >= size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+return < org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+return < org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+return < org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+return < org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+return != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+return != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+return != this.bytes[return-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) != this.bytes[return-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) != this.bytes[return-1]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) >= size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) != this.bytes[return-1]
+size(this.bytes[])-1 != this.bytes[return-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] != this.bytes[return-1]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] != this.bytes[return-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] >= this.bytes[return-1]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] <= this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] <= this.bytes[return-1]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::ENTER
+this.charsetName.toString one of { ")G3M0}}WT&5VLzT", "UTF-32LE", "UTF-8" }
+this.bytes[] elements >= 0
+test[] elements >= 0
+size(this.bytes[]) one of { 3, 4 }
+this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] one of { 0, 239, 255 }
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT243
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(this)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == this.charsetName
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(this.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(this.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == this.bytes
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == orig(this.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == orig(test)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == test[]
+this.bytes[] == test[]
+test[] == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+test[] == orig(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(test[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(this.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(test[]))-1
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+test[] == [239, 187, 191]
+test[] elements one of { 187, 191, 239 }
+return == true
+orig(this) has only one value
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] == 187
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == 239
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT243;condition="return == true"
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT246
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(this)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == this.charsetName
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(this.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(this.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == this.bytes
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(this.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == this.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(this.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(this.bytes[]))
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+return == false
+orig(this) has only one value
+orig(test) == null
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT246;condition="not(return == true)"
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT250
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(this)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == this.charsetName
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(this.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(this.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == this.bytes
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == orig(this.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == this.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == orig(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(this.bytes[]))-1
+orig(size(test[])) == org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+orig(size(test[])) == org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+orig(size(test[])) == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+orig(size(test[])) == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+test[] == []
+return == false
+orig(this) has only one value
+orig(test) has only one value
+orig(size(test[])) in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT250;condition="not(return == true)"
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT254
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(this.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(this.bytes[]))-1
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == test[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == test[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+this.charsetName.toString one of { ")G3M0}}WT&5VLzT", "UTF-8" }
+this.bytes[] one of { [0, 4, 0], [239, 187, 191] }
+test[] elements one of { 0, 65279 }
+test[] one of { [0, 0, 0, 0, 0], [65279, 0, 0, 0, 0, 0, 0, 0] }
+return == false
+orig(size(test[])) one of { 5, 8 }
+this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] one of { 4, 187 }
+this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] one of { 0, 239 }
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] == 0
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT254;condition="not(return == true)"
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT257
+this.bytes[] == test[]
+test[] == orig(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(this.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(test[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(test[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(this.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(test[]))-1
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == test[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == test[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] == test[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] == test[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(test[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+this.charsetName has only one value
+this.charsetName.toString == ")G3M0}}WT&5VLzT"
+this.bytes has only one value
+test[] == [0, 0, 0]
+test[] elements == 0
+return == true
+orig(this) has only one value
+orig(test) has only one value
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] in org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]
+test[] elements == test[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT257;condition="return == true"
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(org.apache.commons.io.ByteOrderMark.UTF_8)
+org.apache.commons.io.ByteOrderMark.UTF_16BE == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE)
+org.apache.commons.io.ByteOrderMark.UTF_16LE == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE)
+org.apache.commons.io.ByteOrderMark.UTF_32BE == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE)
+org.apache.commons.io.ByteOrderMark.UTF_BOM == orig(org.apache.commons.io.ByteOrderMark.UTF_BOM)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+this.charsetName == orig(this.charsetName)
+this.charsetName.toString == orig(this.charsetName.toString)
+this.bytes == orig(this.bytes)
+this.bytes[] == orig(this.bytes[])
+test[] == orig(test[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+(test[] one of { [0, 0, 0], [239, 187, 191] })  <==>  (return == true)
+(test[] one of { [0, 0, 0], [239, 187, 191] })  <==>  (size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(test[])-1)
+(test[] one of { [0, 0, 0], [239, 187, 191] })  <==>  (size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(test[])))
+(test[] one of { [0, 0, 0], [239, 187, 191] })  ==>  (orig(test[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1]) one of { 0, 239 })
+(test[] one of { [0, 0, 0], [239, 187, 191] })  ==>  (orig(test[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)]) one of { 0, 187 })
+(test[] one of { [0, 0, 0], [239, 187, 191] })  ==>  (size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(this.bytes[])-1)
+(test[] one of { [0, 0, 0], [239, 187, 191] })  ==>  (size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[]))
+(test[] one of { [0, 0, 0], [239, 187, 191] })  ==>  (test[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] one of { 0, 239 })
+(test[] one of { [0, 0, 0], [239, 187, 191] })  ==>  (test[org.apache.commons.io.ByteOrderMark.serialVersionUID] one of { 0, 187 })
+(test[] one of { [0, 0, 0], [239, 187, 191] })  ==>  (this.bytes[] == test[])
+(test[] one of { [0, 0, 0], [239, 187, 191] })  ==>  (this.bytes[] one of { [0, 0, 0], [239, 187, 191] })
+(test[] one of { [0, 0, 0], [239, 187, 191] })  ==>  (this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] one of { 0, 239 })
+(test[] one of { [0, 0, 0], [239, 187, 191] })  ==>  (this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] one of { 0, 187 })
+(test[] one of { [0, 0, 0], [239, 187, 191] })  ==>  (this.charsetName.toString one of { ")G3M0}}WT&5VLzT", "UTF-8" })
+(test[] one of { [], [0, 0, 0, 0, 0], [65279, 0, 0, 0, 0, 0, 0, 0] })  <==>  (orig(size(test[])) one of { 0, 5, 8 })
+(test[] one of { [], [0, 0, 0, 0, 0], [65279, 0, 0, 0, 0, 0, 0, 0] })  <==>  (return == false)
+(test[] one of { [], [0, 0, 0, 0, 0], [65279, 0, 0, 0, 0, 0, 0, 0] })  ==>  (size(this.bytes[]) one of { 3, 4 })
+(test[] one of { [], [0, 0, 0, 0, 0], [65279, 0, 0, 0, 0, 0, 0, 0] })  ==>  (test[] elements one of { 0, 65279 })
+(test[] one of { [], [0, 0, 0, 0, 0], [65279, 0, 0, 0, 0, 0, 0, 0] })  ==>  (this.bytes[] one of { [0, 4, 0], [239, 187, 191], [255, 254, 0, 0] })
+(test[] one of { [], [0, 0, 0, 0, 0], [65279, 0, 0, 0, 0, 0, 0, 0] })  ==>  (this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] one of { 0, 239, 255 })
+(test[] one of { [], [0, 0, 0, 0, 0], [65279, 0, 0, 0, 0, 0, 0, 0] })  ==>  (this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] one of { 4, 187, 254 })
+(test[] one of { [], [0, 0, 0, 0, 0], [65279, 0, 0, 0, 0, 0, 0, 0] })  ==>  (this.charsetName.toString one of { ")G3M0}}WT&5VLzT", "UTF-32LE", "UTF-8" })
+this.charsetName.toString one of { ")G3M0}}WT&5VLzT", "UTF-32LE", "UTF-8" }
+this.bytes[] elements >= 0
+test[] elements >= 0
+size(this.bytes[]) one of { 3, 4 }
+this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] one of { 0, 239, 255 }
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT;condition="return == true"
+this.bytes[] == test[]
+test[] == orig(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(this.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(test[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == size(test[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(this.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(test[]))-1
+this.charsetName.toString one of { ")G3M0}}WT&5VLzT", "UTF-8" }
+test[] one of { [0, 0, 0], [239, 187, 191] }
+return == true
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID] one of { 0, 187 }
+test[org.apache.commons.io.ByteOrderMark.serialVersionUID-1] one of { 0, 239 }
+===========================================================================
+org.apache.commons.io.ByteOrderMark.matches(int[]):::EXIT;condition="not(return == true)"
+this.bytes[] one of { [0, 4, 0], [239, 187, 191], [255, 254, 0, 0] }
+test[] elements one of { 0, 65279 }
+test[] one of { [], [0, 0, 0, 0, 0], [65279, 0, 0, 0, 0, 0, 0, 0] }
+return == false
+orig(size(test[])) one of { 0, 5, 8 }
+this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] one of { 4, 187, 254 }
+===========================================================================
+org.apache.commons.io.ByteOrderMark.toString():::ENTER
+this == org.apache.commons.io.ByteOrderMark.UTF_32LE
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == this.charsetName
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == this.bytes
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == this.bytes[]
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(this.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+this has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+===========================================================================
+org.apache.commons.io.ByteOrderMark.toString():::EXIT
+org.apache.commons.io.ByteOrderMark.UTF_8 == orig(org.apache.commons.io.ByteOrderMark.UTF_8)
+org.apache.commons.io.ByteOrderMark.UTF_16BE == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE)
+org.apache.commons.io.ByteOrderMark.UTF_16LE == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE)
+org.apache.commons.io.ByteOrderMark.UTF_32BE == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(this)
+org.apache.commons.io.ByteOrderMark.UTF_32LE == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE)
+org.apache.commons.io.ByteOrderMark.UTF_BOM == orig(org.apache.commons.io.ByteOrderMark.UTF_BOM)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_8.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == this.charsetName
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName == orig(this.charsetName)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == this.charsetName.toString
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.charsetName.toString == orig(this.charsetName.toString)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == this.bytes
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes == orig(this.bytes)
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == this.bytes[]
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[])
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[] == orig(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == size(this.bytes[])-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]) == orig(size(this.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_8.bytes[]))-1
+size(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == size(this.bytes[])
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[]))
+size(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[]) == orig(size(this.bytes[]))
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID-1]
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == this.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID]
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(this.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)])
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[org.apache.commons.io.ByteOrderMark.serialVersionUID] == orig(org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes[post(org.apache.commons.io.ByteOrderMark.serialVersionUID)-1])
+org.apache.commons.io.ByteOrderMark.UTF_8 has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE has only one value
+org.apache.commons.io.ByteOrderMark.UTF_8.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_16LE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32BE.bytes has only one value
+org.apache.commons.io.ByteOrderMark.UTF_32LE.bytes has only one value
+return has only one value
+return.toString == "ByteOrderMark[UTF-32LE: 0xFF,0xFE,0x0,0x0]"
+Exiting Daikon.

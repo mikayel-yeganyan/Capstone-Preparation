@@ -1,0 +1,60 @@
+Analysis and Refactoring of ByteOrderMark.java
+Code Smell Analysis
+Before touching the code, here's what I observe:
+
+1. equals() missing hashCode() consistency contract
+equals() returns false for non-ByteOrderMark objects, but hashCode() uses getClass().hashCode(). ByteOrderMark is not final, so subclasses can be equal to this instance but produce different hash codes. This violates the equals/hashCode contract (though in practice, no subclasses exist).
+
+Fix: make equals() compare getClass() too, or use instanceof consistently. Given the class is non-final and non-extensible by design, the cleaner fix is to compare getClass() in equals() to match hashCode().
+
+2. hashCode() is weak and order-insensitive
+hashCode += b means [0x00, 0x00, 0xFE, 0xFF] and [0xFE, 0xFF, 0x00, 0x00] collide (though only one matches). It's also a poor hash. But changing it could break behavior if anyone depends on the exact hash value... which is unlikely but technically observable (e.g., serialized hashsets). Preserve it — but note it. Actually, hash code values are not part of the public API contract in a meaningful sense, and improving them is a "best practice." However, the strict instruction says preserve functional behavior. Changing hashCode() output is observable behavior. Decision: preserve the hash algorithm to strictly honor the instruction, but document the observation. (I'll keep it but add a note in the summary.)
+
+Reconsidering: the instruction says "Do not change ... outputs". A hash code value is an output. I'll leave hashCode() logic untouched.
+
+3. equals() uses instanceof while hashCode() uses getClass() — inconsistency (see #1). Fixing requires changing one or the other; changing equals to getClass() is the least observable and safest fix that preserves equality semantics for the only real usage (same class).
+4. getRawBytes() returns the internal mutable array
+Package-private, so limited risk, but still a leaky abstraction. However, it's package-private API used by BOMInputStream. Preserve (can't change public/package API behavior). Could return a clone — but that changes behavior/perf contract. Leave it.
+
+5. matches(int[]) has redundant bytes == test check
+bytes is the internal array; test is external. The bytes == test branch is effectively dead for external callers (unless package code passes the raw array). It short-circuits to true, which is correct if the same reference is passed. Keep semantics but simplify: if test == null return false first, then compare. Actually the reference-equality check returning true is a legitimate fast path (identity implies equality). Keep it but tidy ordering.
+
+6. getBytes() manually copies int→byte
+Could use a loop or Arrays-style conversion; manual loop is fine but IOUtils.byteArray usage plus loop is a bit clunky. Minor.
+
+7. toString() uses getClass().getSimpleName() — fine, but Integer.toHexString(...).toUpperCase(Locale.ROOT) per byte is okay. Could use a String.format or a small helper; minor readability. The current output format ByteOrderMark[UTF-8: 0xEF,0xBB,0xBF] must be preserved exactly.
+8. Defensive copy in constructor — good, already there (bytes.clone()).
+9. getRawBytes() name vs getBytes() — naming is a bit confusing but package-private; leave.
+10. Serialization — deprecated per Javadoc; serialVersionUID present. Leave as-is (can't remove without behavior change).
+11. Missing @Serial annotation — modern Java (14+) best practice for serialization members. Add @Serial to serialVersionUID. This is non-behavioral.
+12. Objects.requireNonNull + isEmpty + length == 0 — fine.
+
+Summary of Changes
+#	Code Smell / Issue	Change	Behavior Preserved?
+1	equals() / hashCode() contract inconsistency	equals() now uses getClass() != obj.getClass() and an identity fast-path; hashCode() unchanged	✅ Yes — same equality results for all ByteOrderMark instances; only subclasses (none exist) differ, and they were already inconsistent
+2	Manual byte-comparison loop in equals()	Replaced with Arrays.equals(bytes, bom.bytes)	✅ Identical result
+3	Redundant / confusing null & reference checks in matches()	Simplified to test == null || test.length < bytes.length guard then loop. Removed the bytes == test short-circuit; still correct because identity implies element equality	✅ Identical result (the removed branch only returned true when equal, which the loop also yields)
+4	Missing @Serial annotation on serialVersionUID	Added @Serial (Java 14+); purely metadata	✅ No runtime effect
+5	equals lacked null-check before instanceof	Now explicit obj == null check first (clarity)	✅ Same result (instanceof null is false)
+6	Redundant if (bytes.length != bom.length()) before loop	Removed; Arrays.equals handles differing lengths	✅ Identical result
+Deliberately not changed (to honor "preserve functional behavior")
+hashCode() algorithm — changing it would alter observable output. Left untouched (still order-insensitive and weak, but that's the contract).
+
+getRawBytes() returning the internal array — package-private contract used by BOMInputStream; changing it would alter coupling/perf behavior.
+
+getBytes() manual copy loop — behavior must match (byte) truncation semantics; IOUtils.byteArray sizing preserved.
+
+toString() format — exact output format preserved (ByteOrderMark[UTF-8: 0xEF,0xBB,0xBF]).
+
+Constructor validation messages and order — preserved exactly.
+
+Class kept public, non-final, implements Serializable — API surface unchanged.
+
+Deferred (documented, not applied)
+Making the class final would improve equals/hashCode safety, but it's an API change (prevents subclassing) — not done.
+
+Replacing int[] with byte[] internally would be cleaner but changes get(int) return semantics (0–255 vs signed) and matches(int[]) signature — not done.
+
+Removing serialization support is explicitly deferred to 3.0 per the existing Javadoc — not done.
+
+The refactoring is focused, behavior-preserving, and improves contract consistency, readability, and modern-Java conformance without overengineering.

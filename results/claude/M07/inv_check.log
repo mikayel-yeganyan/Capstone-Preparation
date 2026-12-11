@@ -1,0 +1,67 @@
+                                                                               [2026-12-11T02:05:25.521589466]:                                               Looking for postvar, can't find var org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES in exit of ppt org.apache.commons.lang3.time.DurationFormatUtils.format(org.apache.commons.lang3.time.DurationFormatUtils$Token[], long, long, long, long, long, long, long, boolean):::EXIT710
+  entry var = org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR
+  entry var = org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES
+  entry var = org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY
+  entry var = org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN
+  entry var = org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString
+  entry var = tokens
+  entry var = tokens.getClass().getName()
+  entry var = tokens[..]
+  entry var = years
+  entry var = months
+  entry var = days
+  entry var = hours
+  entry var = minutes
+  entry var = seconds
+  entry var = milliseconds
+  entry var = padWithZeros
+  entry var = size(tokens[..])
+  entry var = size(tokens[..])-1
+  entry var = tokens[org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR]
+  entry var = tokens[org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR-1]
+  entry var = tokens[org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES]
+  entry var = tokens[org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES-1]
+  entry var = tokens[org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY]
+  entry var = tokens[org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY-1]
+  entry var = tokens[years]
+  entry var = tokens[years-1]
+  entry var = tokens[months]
+  entry var = tokens[months-1]
+  entry var = tokens[days]
+  entry var = tokens[days-1]
+  entry var = tokens[hours]
+  entry var = tokens[hours-1]
+  entry var = tokens[minutes]
+  entry var = tokens[minutes-1]
+  entry var = tokens[seconds]
+  entry var = tokens[seconds-1]
+  entry var = tokens[milliseconds]
+  entry var = tokens[milliseconds-1]
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.MONTHS_PER_YEAR
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTE
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.WORDS_PATTERN
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.WORDS_PATTERN.toString
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.WORDS_UNITS
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.WORDS_UNITS.getClass().getName()
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.WORDS_UNITS[..]
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.WORDS_UNITS[..].getClass().getName()
+  exit var = org.apache.commons.lang3.time.DurationFormatUtils.WORDS_UNITS[..].toString
+  exit var = tokens
+  exit var = tokens.getClass().getName()
+  exit var = tokens[..]
+  exit var = years
+  exit var = months
+  exit var = days
+  exit var = hours
+  exit var = minutes
+  exit var = seconds
+  exit var = milliseconds
+  exit var = padWithZeros
+  exit var = return
+  exit var = return.toString
+
+this can't happen: postvar is null at line 359 in file /mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/results/claude/M07/v2.dtrace.gz

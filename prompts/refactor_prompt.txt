@@ -1,0 +1,15 @@
+Act as an experienced Java software engineer specializing in legacy code modernization and refactoring.
+
+Analyze and refactor the provided Java module to modernize it according to current Java best practices. Focus on:
+
+- Improving readability and code structure.
+- Reducing code smells, complexity, and unnecessary duplication.
+- Reducing coupling and improving cohesion.
+- Applying appropriate modern Java features and design principles.
+- Improving maintainability and testability.
+
+**Strictly preserve the original functional behavior.** Do not change business logic, public APIs, outputs, exception behavior, or edge-case behavior. Do not introduce new functionality or unnecessary dependencies.
+
+Before refactoring, analyze the code and identify its main code smells and proposed improvements. Then implement the refactoring, keeping changes focused and avoiding overengineering.
+
+Finally, provide a brief summary of the changes and the code smells addressed.

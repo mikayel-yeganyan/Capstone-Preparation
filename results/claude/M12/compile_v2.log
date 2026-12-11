@@ -1,0 +1,18 @@
+/mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/refactored/claude/commons.lang3/StrBuilder.java:1318: error: cannot find symbol
+        return new StrBuilderReader(this);
+                   ^
+  symbol:   class StrBuilderReader
+  location: class StrBuilder
+/mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/refactored/claude/commons.lang3/StrBuilder.java:1359: error: cannot find symbol
+        return new StrBuilderTokenizer(this);
+                   ^
+  symbol:   class StrBuilderTokenizer
+  location: class StrBuilder
+/mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/refactored/claude/commons.lang3/StrBuilder.java:1387: error: cannot find symbol
+        return new StrBuilderWriter(this);
+                   ^
+  symbol:   class StrBuilderWriter
+  location: class StrBuilder
+Note: /mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/refactored/claude/commons.lang3/StrBuilder.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+3 errors

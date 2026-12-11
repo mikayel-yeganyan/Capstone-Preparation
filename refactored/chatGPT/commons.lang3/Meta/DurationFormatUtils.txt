@@ -1,0 +1,53 @@
+1. Code analysis
+The uploaded DurationFormatUtils.java is a utility class from Apache Commons Lang. It provides duration and period formatting, including custom format patterns, optional tokens, literal text, and ISO 8601 formatting.
+
+The implementation is functionally comprehensive, but several areas could benefit from modernization without changing its public API or formatting behavior.
+Main code smells and proposed improvements
+Code smell	Location	Proposed improvement
+Complex conditional logic	format()	Extract duration-unit value resolution into a dedicated method.
+Repeated token lookups	formatDuration() and formatPeriod()	Improve the readability of token-presence checks.
+Long method with multiple responsibilities	formatPeriod()	Extract logically independent calculations where safe.
+Deeply nested conditionals	formatDurationWords()	Simplify the replacement sequence while preserving its exact order.
+Repeated string manipulation	formatDurationWords()	Introduce a small helper for repeated replacements.
+Imperative parsing logic	lexx()	Improve naming and readability while retaining the existing parsing state machine.
+Inconsistent formatting and indentation	Throughout the class	Apply consistent Java formatting and structure.
+
+Important preservation constraints
+Some implementation details must remain unchanged:
+- Calendar-based calculations and timezone handling.
+- Month and day borrowing behavior.
+- Optional-token evaluation and literal placement.
+- Quoted text and escaped apostrophe parsing.
+- Zero-padding rules, particularly milliseconds.
+- Existing validation and exception messages.
+- Public method signatures and deprecated constructor.
+I will retain the existing Java compatibility style rather than introduce newer language features that could unnecessarily increase the minimum Java version.
+
+2. Implemented refactoring
+Refactored file created
+The refactoring introduces the following changes:
+1. Extracted getUnitValue() – separates duration-unit resolution from the main formatting loop.
+2. Simplified token lookup – replaced the Stream-based lookup with a straightforward loop.
+3. Reduced repeated calculations – caches token-presence checks in formatPeriod().
+4. Simplified string manipulation – removed unnecessary temporary variables in formatDurationWords(), retaining the original replacement order and conditions.
+5. Preserved the parsing algorithm – kept lexx() and its state transitions intact.
+DurationFormatUtilsRefactored.java
+
+Complete refactored Java source file
+
+Download the refactored Java file⁠
+
+3. Behavior preservation
+The refactoring intentionally retains:
+- All public methods and signatures.
+- Existing formatting patterns and outputs.
+- Optional-token and literal parsing behavior.
+- Calendar and timezone calculations.
+- Exception types, validation conditions, and messages.
+- Existing dependencies and Java compatibility style.
+4. Verification status
+The refactored source file was created successfully. However, compilation and automated regression tests have not been performed.
+
+The final diff inspection also remains unfinished because data analysis is temporarily unavailable. It may become available again in approximately 24 hours.
+
+Recommendation: Before integrating this version, run the existing Apache Commons Lang test suite, particularly tests covering formatPeriod(), formatDurationWords(), optional tokens, and ISO formatting. These are the most important areas for detecting accidental behavioral changes.

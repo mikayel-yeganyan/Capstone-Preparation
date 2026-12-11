@@ -1,0 +1,144 @@
+1. Code analysis
+The provided WindowsLineEndingInputStream is a relatively small class that implements a stateful input-stream filter. Its primary responsibility is to convert line endings into Windows-style CRLF (\r\n) sequences and optionally ensure that the stream ends with a line feed.
+
+The implementation is already reasonably straightforward. However, a few improvements can make it easier to understand and maintain without unnecessarily redesigning it.
+Identified code smells and proposed improvements
+Code smell / issue	Proposed improvement
+Unclear variable naming	Rename injectSlashLf to injectLineFeed and prevWasSlashR to previousWasCarriageReturn.
+State management readability	Make the handling of pending characters and end-of-stream conditions easier to follow.
+Limited separation of responsibilities	Keep end-of-stream handling separate from normal character reading.
+Potential over-refactoring	Preserve the existing state-machine design rather than introducing unnecessary classes or abstractions.
+
+Important observation: The two atEos checks in read() serve different purposes: one handles an already-reached end of stream, while the other handles EOF discovered during the current read. They should not simply be removed as duplicate conditions.
+Refactoring approach
+I will:
+- Preserve the existing public constructor and read() method.
+- Preserve synchronization.
+- Preserve the original character-processing order.
+- Preserve the EOF behavior and exception propagation.
+- Improve private variable naming and code readability.
+- Avoid introducing dependencies or unnecessary abstractions.
+
+2. Refactored implementation
+Refactored
+ Behavior-preserving changes
+
+WindowsLineEndingInputStreamRefactored.java
+
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements. See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License. You may obtain a copy of the License at
+ *
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+package org.apache.commons.io.input;
+
+import static org.apache.commons.io.IOUtils.CR;
+import static org.apache.commons.io.IOUtils.EOF;
+import static org.apache.commons.io.IOUtils.LF;
+
+import java.io.IOException;
+import java.io.InputStream;
+
+/**
+ * A filtering input stream that ensures the content will have Windows line endings, CRLF.
+ *
+ * @since 2.5
+ */
+public class WindowsLineEndingInputStream extends AbstractLineEndingInputStream {
+
+    private boolean injectLineFeed;
+
+    public WindowsLineEndingInputStream(final InputStream in, final boolean lineFeedAtEos) {
+        super(in, lineFeedAtEos);
+    }
+
+    /**
+     * Handles the end of stream condition.
+     *
+     * @return The next char to output to the stream.
+     */
+    private int handleEos() {
+        if (!lineFeedAtEos) {
+            return EOF;
+        }
+        if (!atSlashLf && !atSlashCr) {
+            atSlashCr = true;
+            return CR;
+        }
+        if (!atSlashLf) {
+            atSlashCr = false;
+            atSlashLf = true;
+            return LF;
+        }
+        return EOF;
+    }
+
+    @Override
+    public synchronized int read() throws IOException {
+        if (atEos) {
+            return handleEos();
+        }
+
+        if (injectLineFeed) {
+            injectLineFeed = false;
+            return LF;
+        }
+
+        final boolean previousWasCarriageReturn = atSlashCr;
+        final int character = in.read();
+        atEos = character == EOF;
+
+        if (!atEos) {
+            atSlashCr = character == CR;
+            atSlashLf = character == LF;
+        }
+
+        if (atEos) {
+            return handleEos();
+        }
+
+        if (character == LF && !previousWasCarriageReturn) {
+            injectLineFeed = true;
+            return CR;
+        }
+
+        return character;
+    }
+}
+
+
+
+Download the refactored Java file⁠
+3. Summary of changes
+Original	Refactored	Benefit
+injectSlashLf	injectLineFeed	Clearer naming
+prevWasSlashR	previousWasCarriageReturn	Improved readability
+target	character	More descriptive
+Implicit state-machine intent	More descriptive state names	Easier maintenance
+
+What was deliberately preserved
+- Public API and constructor signature.
+- Inheritance from AbstractLineEndingInputStream.
+- synchronized behavior of read().
+- CRLF conversion logic.
+- Handling of existing CRLF sequences.
+- Optional CRLF insertion at EOF.
+- Exception propagation and return values.
+4. Final assessment
+This module does not have significant architectural problems or excessive complexity. Its state-machine implementation is appropriate for its responsibility.
+
+The main improvement is readability through clearer naming, rather than introducing structural changes that would add complexity without providing meaningful benefits.
+
+Refactoring impact:
+- Readability: Improved.
+- Maintainability: Slightly improved.
+- Coupling: Unchanged.
+- Cohesion: Already appropriate.
+- Complexity: Essentially unchanged.
+- Functional behavior: Intended to remain identical.
+Testing recommendation: Run the original project's existing test suite, particularly tests covering empty streams, LF-only input, CRLF input, standalone CR characters, and both values of lineFeedAtEos. The superclass was not included in the supplied file, so full behavioral equivalence has not been independently verified.

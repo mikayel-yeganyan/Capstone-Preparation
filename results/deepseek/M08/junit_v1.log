@@ -1,0 +1,108 @@
+NOTE: Picked up JDK_JAVA_OPTIONS: --add-opens=java.desktop/java.awt=ALL-UNNAMED --add-opens=java.desktop/javax.swing=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.nio.file=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED --add-opens=java.base/sun.nio.fs=ALL-UNNAMED --add-opens=java.base/sun.security.util=ALL-UNNAMED --add-opens=java.logging/java.util.logging=ALL-UNNAMED -Djdk.attach.allowAttachSelf=true -Djava.security.manager=allow
+NOTE: Picked up JDK_JAVA_OPTIONS: --add-opens=java.desktop/java.awt=ALL-UNNAMED --add-opens=java.desktop/javax.swing=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.nio.file=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED --add-opens=java.base/sun.nio.fs=ALL-UNNAMED --add-opens=java.base/sun.security.util=ALL-UNNAMED --add-opens=java.logging/java.util.logging=ALL-UNNAMED -Djdk.attach.allowAttachSelf=true -Djava.security.manager=allow
+JUnit version 4.13.2-Daikon
+Chicory warning: ClassFile: org.slf4j.LoggerFactory - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.ILoggerFactory - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.event.LoggingEvent - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.helpers.SubstituteLoggerFactory - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.Logger - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.helpers.NOPLoggerFactory - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.helpers.Util - classfile version (49) is out of date and may not be processed correctly.
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Chicory warning: ClassFile: org.slf4j.helpers.NOPLogger - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.helpers.MarkerIgnoringBase - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.helpers.NamedLoggerBase - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.ClassWriter - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.ClassVisitor - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.ClassNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AgentProvider - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$ProcessProvider - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentTypeEvaluator$InstallationAction - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentTypeEvaluator - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentTypeEvaluator$Disabled - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$Compound - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$Accessor - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$ForModularizedVm - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$ForJ9Vm - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$ForStandardToolsJarVm - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$ForUserDefinedToolsJar - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$ForEmulatedAttachment - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AgentProvider$ForExistingAgent - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$Accessor$Simple - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$Accessor$Simple$WithExternalAttachment - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.Attacher - classfile version (49) is out of date and may not be processed correctly.
+WARNING: A terminally deprecated method in java.lang.System has been called
+WARNING: System::setSecurityManager has been called by org.evosuite.runtime.sandbox.MSecurityManager (file:/mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/lib/evosuite-standalone-runtime-1.2.0.jar)
+WARNING: Please consider reporting this to the maintainers of org.evosuite.runtime.sandbox.MSecurityManager
+WARNING: System::setSecurityManager will be removed in a future release
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.ClassReader - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.RecordComponentVisitor - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.RecordComponentNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.ModuleVisitor - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.ModuleNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.AnnotationVisitor - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.TypeAnnotationNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.AnnotationNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.MethodVisitor - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.MethodNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.FieldVisitor - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.FieldNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.UnsupportedClassVersionException - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.Attribute - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.Context - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.Util - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.InnerClassNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.AbstractInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.LineNumberNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.LocalVariableAnnotationNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.MultiANewArrayInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.LookupSwitchInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.TableSwitchInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.IincInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.LabelNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.JumpInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.InvokeDynamicInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.LdcInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.IntInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.TypeInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.MethodInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.VarInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.InsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.FieldInsnNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.FrameNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.InsnList - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.MethodWriter - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.RecordComponentWriter - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.ModuleWriter - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.AnnotationWriter - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.FieldWriter - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.ClassTooLargeException - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.SymbolTable - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.Symbol - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.SymbolTable$Entry - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.ByteVector - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.commons.AdviceAdapter - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.Opcodes - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.commons.GeneratorAdapter - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.commons.LocalVariablesSorter - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.Label - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.LocalVariableNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.commons.JSRInlinerAdapter - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.MethodTooLargeException - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.Frame - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.CurrentFrame - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.Type - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.commons.Method - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.Handler - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.TryCatchBlockNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.Handle - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.Edge - classfile version (49) is out of date and may not be processed correctly.
+............II.......................II..............................................................................................
+Time: 5.006
+
+OK (129 tests)
+

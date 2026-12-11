@@ -1,0 +1,23 @@
+Analysis & Code Smells
+Fraction is an immutable, serializable Number implementation in Apache Commons Lang with strict binary/serialization compatibility (serialVersionUID = 65382027393090L), intentional unreduced fraction semantics (equals vs. compareTo), and specific ArithmeticException / NumberFormatException contracts. Refactoring should stay focused on eliminating duplication and clarifying complex numerical/parsing code without altering public APIs or edge-case behavior:
+
+Duplicated ArithmeticException-to-NumberFormatException Wrapping (getFraction(String)): Three separate format branches (double, X Y/Z, and Y/Z) repeat the same try { return getFraction(...); } catch (final ArithmeticException e) { throw toNumberFormatException(str, e); } block, while reusing a single mutable int pos variable across unrelated string searches. Extracting a small parseWithArithmeticWrap helper and using dedicated index variables (decimalPos, spacePos, slashPos) clarifies each parsing branch.
+
+Duplicated Sign-Normalization Overflow Guard (getFraction(int, int) and getReducedFraction(int, int)): Both factory methods repeat the negative-denominator normalization and Integer.MIN_VALUE overflow check. Consolidating this into a normalizeSignAndCreate helper removes the duplication while preserving getReducedFraction's pre-normalization power-of-two reduction.
+
+Over-Broad Variable Scope in Continued-Fraction Loop (getFraction(double)): Seven loop-intermediate variables (a2, x2, y2, numer2, denom2, fraction, delta1) are declared uninitialized before the do-while loop. Declaring single-iteration intermediates (a2, x2, y2, numer2, fraction) as final inside the loop body makes data flow across convergents explicit.
+
+Inline Euclidean GCD & Minor Legacy Idioms (divideBy, equals, getFraction(int, int, int), toProperString):
+
+divideBy embeds a long Euclidean GCD loop inline; extracting greatestCommonDivisor(long, long) improves readability and cohesion.
+
+equals uses a pre-Java 16 instanceof check with an explicit cast instead of pattern matching.
+
+getFraction(int, int, int) uses a verbose if/else block for signed whole-number accumulation where a ternary expression is clearer, and toProperString writes -1 * denominator instead of -denominator.
+
+Summary of Changes
+Deduplicated String-Parsing Exception Wrapping (parseWithArithmeticWrap): Consolidated the repeated ArithmeticException catch-and-wrap blocks in getFraction(String) and replaced the reused pos variable with distinct spacePos and slashPos locals while preserving exact exception types, causes, and messages.
+
+Extracted Sign Normalization & long GCD Helpers (createNormalized, greatestCommonDivisor(long, long)): Unified negative-denominator sign normalization and Integer.MIN_VALUE overflow checks between getFraction(int, int) and getReducedFraction(int, int), and extracted the Euclidean long GCD loop from divideBy.
+
+Narrowed Loop Scope & Modernized Idioms (getFraction(double), equals, abs, getFraction(int, int, int), toProperString): Scoped single-iteration variables as final inside getFraction(double)'s convergent loop, adopted Java 16+ pattern-matching instanceof in equals, and simplified abs, getFraction(int, int, int), and toProperString without altering any public APIs, serialization layout, or edge-case behavior.

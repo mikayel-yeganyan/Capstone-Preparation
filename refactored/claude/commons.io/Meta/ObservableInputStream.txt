@@ -1,0 +1,36 @@
+Analysis
+
+The class is already small and well-behaved, so the refactoring is deliberately modest.
+
+#	Smell	Proposed improvement
+1	The three read overloads each repeat the same result = 0; IOException ioe = null; try/catch; if (ioe != null) { noteError; throw } boilerplate.	Extract one private helper that runs a read, notifies observers on error, and rethrows.
+2	Dummy initializations (int result = 0, IOException ioe = null) exist only to work around the try/catch structure.	Eliminated by the helper.
+3	close() uses a nullable ioe flag and an if/else after the try block.	Use a catch block with an early return, keeping noteClosed() outside the try so exceptions from observers behave exactly as before.
+4	The private notify(...) shadows the name of Object#notify(), which is confusing. It also mixes error handling with data dispatch.	Rename it to notifyBytesRead and keep it responsible only for dispatching EOF or data.
+5	Javadoc errors: noteClosed() says it invokes finished(), and there is a "subclassses" typo. The private constructor's doc is a copy of the public one.	Fix the docs.
+
+Left unchanged on purpose, because changing them would alter behavior or the public API:
+
+Arrays.asList is still used, so add() on a varargs-constructed stream still throws UnsupportedOperationException.
+A null observer list from the builder is still not guarded.
+setObservers still returns void.
+All protected and public signatures are untouched.
+I kept the code Java 8 compatible, since commons-io targets it, so there is no var or records.
+Summary
+
+Changes
+
+Read error handling: A private observeRead(IOIntSupplier) helper now holds the "try the read, call noteError, rethrow" logic. The three read overloads drop their duplicated try/catch and placeholder variables. They still notify observers in the same order and rethrow the original exception if no observer throws.
+close(): It is now a straightforward try/catch with an early return. noteClosed() stays outside the try, so an observer exception there propagates exactly as before, and a swallowed error still does not rethrow.
+Naming and responsibility: notify(...) is now notifyBytesRead(...). It no longer shadows Object#notify or takes an IOException, and it only dispatches the EOF or data notification.
+Documentation: Corrected the noteClosed() Javadoc, which referred to finished(). Fixed the "subclassses" typo and clarified the private constructor's doc.
+
+Smells addressed: duplicated code, dummy-initialized variables, nullable-flag control flow, a method name that shadows an inherited one, and misleading Javadoc.
+
+Behavior preserved
+
+The public and protected APIs are unchanged.
+Edge cases are untouched: Arrays.asList fixed-size semantics, no null check on the builder's observers, and zero-length reads notifying nothing.
+No new dependencies. The only new type is a private functional interface, and the code stays Java 8 compatible.
+
+I haven't compiled this or run the Commons IO test suite here, so run ObservableInputStreamTest before merging

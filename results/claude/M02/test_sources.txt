@@ -1,0 +1,2 @@
+"/mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/evosuite_tests/M02/org/apache/commons/io/input/CharSequenceInputStream_ESTest.java"
+"/mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/evosuite_tests/M02/org/apache/commons/io/input/CharSequenceInputStream_ESTest_scaffolding.java"

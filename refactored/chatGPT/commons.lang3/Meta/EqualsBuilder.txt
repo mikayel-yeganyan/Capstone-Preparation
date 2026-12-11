@@ -1,0 +1,67 @@
+EqualsBuilder.java. Code analysis and refactoring
+The uploaded EqualsBuilder.java is an Apache Commons Lang-style implementation of a fluent equality builder. It supports primitive comparisons, array comparisons, object comparisons, recursive reflection-based equality, and cyclic-reference protection.
+
+The implementation is generally well structured and preserves important equality semantics, but several areas can be improved without changing its public API or behavior.
+1. Code smell analysis
+Code smell	Observation	Proposed improvement
+Code duplication	Primitive array methods repeat the same null, length, and iteration checks.	Extract a common internal comparison method where type safety and behavior permit.
+Repetitive conditional logic	Primitive comparison methods repeat the same equality-state checks.	Simplify implementations while preserving short-circuit behavior.
+Complex conditional branches	append(Object, Object) and reflectionAppend(Object, Object) contain nested conditions.	Improve branch organization and extract focused helper methods.
+Magic implementation details	Reflection filtering combines several conditions in one expression.	Extract a clearly named field-eligibility method.
+Maintainability	Reflection class selection and superclass traversal are embedded in one method.	Separate class-resolution and traversal responsibilities where appropriate.
+Mutable configuration	Reflection configuration fields are assigned directly.	Preserve existing mutability and API behavior, while improving internal consistency.
+Unnecessary verbosity	Several methods contain redundant control-flow statements.	Simplify return paths and conditionals without changing semantics.
+
+Important compatibility considerations:
+- Preserve floating-point comparison through Double.doubleToLongBits and Float.floatToIntBits.
+- Preserve array type checking and multidimensional array handling.
+- Preserve the thread-local cyclic-reference registry.
+- Preserve reflection exclusion rules, superclass traversal, and accessibility behavior.
+- Preserve exception handling, including the existing IllegalArgumentException handling.
+- Do not replace reflection behavior with records, streams, or other abstractions that could change execution semantics.
+2. Implemented refactoring
+The refactoring focuses on three areas.
+
+A. Simplified conditional logic
+- Replaced the dangling else if structure in append(Object, Object) with a conventional conditional chain.
+- Improved readability of array dispatch.
+- Preserved short-circuit evaluation.
+B. Extracted reflection-related responsibilities
+
+Introduced two private helper methods:
+- isFieldIncluded(Field field): centralizes reflection field filtering, including static, transient, excluded, synthetic-style ($) and annotated fields.
+- shouldBypassReflection(Class<?> lhsClass, Class<?> rhsClass): encapsulates the configured reflection-bypass condition.
+C. Improved reflection readability
+- Simplified the field-processing loop.
+- Reduced nested conditional statements.
+- Improved comments and method documentation.
+- Preserved the original accessibility and field-comparison sequence.
+3. Refactored source code
+EqualsBuilder-refactored.java
+Complete refactored Java source file
+Ready
+
+Download refactored EqualsBuilder.java
+4. Behavior preservation
+The following behaviors were deliberately retained:
+Area	Preservation
+Public API	No changes
+Primitive comparisons	Unchanged
+Floating-point comparisons	Original bit-based comparison
+Primitive and object arrays	Unchanged
+Recursive equality	Unchanged
+Cyclic-reference protection	Unchanged
+Reflection exclusions	Unchanged
+Superclass traversal	Unchanged
+Exception handling	Unchanged
+Builder configuration	Unchanged
+
+5. Final assessment
+Refactoring completed
+The refactoring addresses conditional complexity, duplicated reflection filtering logic, excessive nesting, and readability issues.
+
+Scope: Focused refactoring without introducing dependencies or changing public APIs.
+
+Testing status: Automated tests and compilation have not been executed. The refactoring has been checked against the original implementation through a source-level diff, but behavioral equivalence should still be verified with the existing project test suite.
+
+Recommendation: Run the existing EqualsBuilder unit tests, particularly tests covering recursive comparisons, cyclic references, reflection exclusions, arrays, and floating-point edge cases.

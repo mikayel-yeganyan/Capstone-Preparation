@@ -1,0 +1,41 @@
+Analysis
+
+ByteOrderMark is already small and fairly clean, so the opportunities are modest. I treated its constraints as binding:
+
+The class is public, non-final and Serializable, so I can't make it a record or final, or rename or retype its fields. Doing so would change the serialized form, the public API, or subclassing.
+Apache Commons IO 2.x targets Java 8, so I kept Java 8 source compatibility. I used streams and collectors rather than pattern matching for instanceof (Java 16+). I note below where Java 16+ would allow more.
+#	Smell	Location	Improvement
+1	Imperative StringBuilder chain with 8 append calls, plus inline hex formatting	toString()	Declarative stream and Collectors.joining, with the hex formatting in a named helper
+2	Misleading or inaccurate documentation: toString() says it returns "the length of the BOM's bytes", equals has a bare true/false, the class doc says "the follow BOM constants", and a comment says "Our test are never null" right above a null check	Javadoc and comments	Corrected wording, {@code} markup, and a comment that explains the actual contract
+3	Missing documentation on the package-private accessor that exposes the internal array	getRawBytes()	Javadoc stating that callers must not modify the array
+4	Nested logic in matches that mixes the identity, null and length guards	matches()	Guards labelled and ordered clearly, logic unchanged
+5	Magic literal charset names repeated inline for UTF-32	constants	Left as is. Extracting them adds indirection without a real gain
+
+Observations I deliberately did not change, because they would alter behavior:
+
+equals calls the overridable length() and get(int), so replacing it with Arrays.equals would change behavior for subclasses.
+equals and hashCode ignore charsetName.
+Deserialization doesn't re-validate the fields.
+Summary
+
+I changed only toString() and the documentation in ByteOrderMark.java. Everything else is as it was, because the rest was already close to minimal.
+
+Changes
+
+toString(): the eight append calls became a stream with Collectors.joining(",", prefix, "]"). The hex formatting moved into a private helper, toHexByte. The output format is identical, for example ByteOrderMark[UTF-8: 0xEF,0xBB,0xBF]. It still uses getClass().getSimpleName(), the same 0xFF mask, and Locale.ROOT.
+Javadoc: I fixed the wrong @return on toString(), the "follow" typo, and the bare true/false in equals. I also documented getRawBytes(), whose caller must not modify the returned array.
+Comments: the misleading "tests are never null" comment now says what the code does. I added a note that equals deliberately uses length() and get(int), and a note that the field names are part of the serialized form.
+
+Preserved
+
+The public and package-private API and the class's non-final, Serializable status.
+serialVersionUID, the field names and types, and the order of the constructor's null and empty checks.
+The equals, hashCode, matches and getBytes logic.
+
+Left alone
+
+equals and matches: collapsing them into Arrays.equals would change behavior for subclasses that override get or length.
+The UTF-32 charset name literals: extracting constants would add indirection without a real gain.
+The Java 8 source level: Commons IO 2.x targets it. If you can move to Java 16 or later, instanceof pattern matching in equals is a safe next step. Converting to a record is still not safe, because of subclassing, serialization and the equals semantics.
+
+I didn't compile it, because IOUtils isn't available in this environment. The changes are confined to standard-library code.

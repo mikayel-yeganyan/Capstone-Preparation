@@ -1,0 +1,40 @@
+I'll start with the analysis, then write the refactored file.
+
+Analysis
+
+The superclass AbstractLineEndingInputStream isn't in the upload, so I'm assuming it provides in, atEos, atSlashCr, atSlashLf and lineFeedAtEos. Those are inherited, so I can't rename them or change how they're used.
+
+Smell	Proposed fix
+Misleading names: injectSlashLf and prevWasSlashR say "slash" for what are CR/LF bytes, and the latter says "R" for CR	Rename the private field and local to pendingLineFeed and previousWasCr
+read() checks atEos twice and nests the end-of-stream state update inside a !atEos guard	Use an early return on EOS, then update the state linearly
+The bare-LF condition target == LF && !prevWasSlashR is cryptic	Extract it into a named local, isBareLf
+handleEos() is an undocumented state machine	Name its three phases (CR, LF, done) and document them
+Constructor Javadoc has misaligned @param tags	Tidy it
+No documentation of the injection mechanism	Add Javadoc to the private field and read()
+
+Modern Java features like records, var and switch expressions don't apply here. This is a small stream filter, and Commons IO targets Java 8, so using them would be overengineering or would break compatibility.
+
+The refactored WindowsLineEndingInputStream.java is ready. Its behavior is unchanged, and I checked this by tracing the logic rather than by running tests.
+
+Changes made
+
+Clearer naming. The private field injectSlashLf is now pendingLineFeed, and the local prevWasSlashR is now previousWasCr. Both now name what they hold.
+Flatter read(). The duplicated atEos check and the nested if (!atEos) are replaced by one early return. When EOS is hit, atSlashCr and atSlashLf are still left untouched before handleEos() runs, exactly as before.
+Named condition. target == LF && !prevWasSlashR is now isBareLf, which says why the CR is injected.
+Documented state machine. handleEos() keeps identical logic, with Javadoc and inline comments for its three phases.
+Housekeeping. I fixed the misaligned constructor @param tags and added Javadoc on the private field.
+
+What I deliberately left alone
+
+The public API, the synchronized modifier on read(), and the class's non-final status.
+The inherited protected fields (atEos, atSlashCr, atSlashLf, lineFeedAtEos, in), because their definitions are in the superclass, which wasn't provided.
+Language level. Records, var and similar features don't fit a small Java 8-compatible stream filter.
+
+Behavior check
+
+A bare LF still becomes CR then LF.
+An existing CRLF passes through unchanged.
+A lone CR is passed through unchanged, and the next byte decides what follows.
+The EOS handling with lineFeedAtEos is the same.
+
+If you share AbstractLineEndingInputStream and the existing test suite, I can look at whether the state flags could be consolidated across the line-ending stream classes

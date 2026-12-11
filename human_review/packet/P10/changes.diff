@@ -1,0 +1,282 @@
+--- V1_legacy/IOUtils.java
++++ V2_refactored/IOUtils.java
+@@ -123,139 +123,116 @@
+     // Writer. Each method should take at least one of these as a parameter,
+     // or return one of them.
+ 
+-    /**
+-     * Holder for per-thread internal scratch buffer.
+-     * <p>
+-     * Buffers are created lazily and reused within the same thread to reduce allocation overhead. In the rare case of reentrant access, a temporary buffer is
+-     * allocated to avoid data corruption.
+-     * </p>
+-     * <p>
+-     * Typical usage:
+-     * </p>
+-     *
+-     * <pre>{@code
+-     * try (ScratchBytes scratch = ScratchBytes.get()) {
+-     *     // use the buffer
+-     *     byte[] bytes = scratch.array();
+-     *     // ...
+-     * }
+-     * }</pre>
+-     */
+-    static final class ScratchBytes implements AutoCloseable {
+-
+         /**
+-         * Wraps an internal byte array. [0] boolean in use. [1] byte[] buffer.
+-         */
+-        private static final ThreadLocal<Object[]> LOCAL = ThreadLocal.withInitial(() -> new Object[] { false, byteArray() });
+-
+-        private static final ScratchBytes INSTANCE = new ScratchBytes(null);
+-
+-        /**
+-         * Gets the internal byte array buffer.
+-         *
+-         * @return The internal byte array buffer.
+-         */
++     * Base class for per-thread scratch buffers. Buffers are created lazily and reused
++     * within the same thread to reduce allocation overhead. In the rare case of reentrant
++     * access, a temporary (non-thread-local) buffer is allocated to avoid data corruption.
++     *
++     * <p>This abstraction exists solely to remove duplication between {@link ScratchBytes}
++     * and {@link ScratchChars}. It is package-private and not part of the public API.</p>
++     *
++     * @param <A> the array type (e.g. {@code byte[]} or {@code char[]})
++     */
++    abstract static class AbstractScratch<A> implements AutoCloseable {
++
++        /** Per-thread state: whether the scratch is in use, plus the buffer itself. */
++        static final class Holder<A> {
++            boolean inUse;
++            A buffer;
++            Holder(final A buffer) { this.buffer = buffer; }
++        }
++
++        private final ThreadLocal<Holder<A>> local;
++        private final A dedicatedBuffer; // non-null iff this instance is a reentrant temp
++        private final java.util.function.IntFunction<A> allocator;
++        private final java.util.function.Consumer<A> clearer;
++
++        AbstractScratch(final ThreadLocal<Holder<A>> local, final A dedicatedBuffer,
++                        final java.util.function.IntFunction<A> allocator,
++                        final java.util.function.Consumer<A> clearer) {
++            this.local = local;
++            this.dedicatedBuffer = dedicatedBuffer;
++            this.allocator = allocator;
++            this.clearer = clearer;
++        }
++
++        /** Gets the current buffer (thread-local unless this is a reentrant temp). */
++        final A array() {
++            return dedicatedBuffer != null ? dedicatedBuffer : local.get().buffer;
++        }
++
++        /** Clears and releases the thread-local buffer for reuse. No-op for temps. */
++        @Override
++        public final void close() {
++            if (dedicatedBuffer == null) {
++                final Holder<A> holder = local.get();
++                clearer.accept(holder.buffer);
++                holder.inUse = false;
++            }
++        }
++
++        /** Acquires a scratch instance for the current thread. */
++        final AbstractScratch<A> acquire() {
++            final Holder<A> holder = local.get();
++            if (holder.inUse) {
++                // Reentrant access: hand out a fresh, non-recycled buffer.
++                return newTemp(allocator.apply(DEFAULT_BUFFER_SIZE));
++            }
++            holder.inUse = true;
++            return this; // singleton-like thread-local instance
++        }
++
++        /** Creates a reentrant temp instance (must override in concrete subclasses). */
++        abstract AbstractScratch<A> newTemp(A buffer);
++    }
++
++    /** Byte-array specialization. */
++    static final class ScratchBytes extends AbstractScratch<byte[]> {
++
++        private static final ThreadLocal<Holder<byte[]>> LOCAL =
++                ThreadLocal.withInitial(() -> new Holder<>(byteArray()));
++
++        private static final ScratchBytes INSTANCE =
++                new ScratchBytes(null, LOCAL, IOUtils::byteArray, b -> Arrays.fill(b, (byte) 0));
++
++        private ScratchBytes(final byte[] buffer, final ThreadLocal<Holder<byte[]>> local,
++                             final java.util.function.IntFunction<byte[]> allocator,
++                             final java.util.function.Consumer<byte[]> clearer) {
++            super(local, buffer, allocator, clearer);
++        }
++
+         static ScratchBytes get() {
+-            final Object[] holder = LOCAL.get();
+-            // If already in use, return a new array
+-            if ((boolean) holder[0]) {
+-                return new ScratchBytes(byteArray());
+-            }
+-            holder[0] = true;
+-            return INSTANCE;
+-        }
+-
+-        /**
+-         * The buffer, or null if using the thread-local buffer.
+-         */
+-        private final byte[] buffer;
+-
+-        private ScratchBytes(final byte[] buffer) {
+-            this.buffer = buffer;
+-        }
+-
+-        byte[] array() {
+-            return buffer != null ? buffer : (byte[]) LOCAL.get()[1];
+-        }
+-
+-        /**
+-         * If the buffer is the internal array, clear and release it for reuse.
+-         */
++            return (ScratchBytes) INSTANCE.acquire();
++        }
++
+         @Override
+-        public void close() {
+-            if (buffer == null) {
+-                final Object[] holder = LOCAL.get();
+-                Arrays.fill((byte[]) holder[1], (byte) 0);
+-                holder[0] = false;
+-            }
+-        }
+-    }
+-
+-    /**
+-     * Holder for per-thread internal scratch buffer.
+-     * <p>
+-     * Buffers are created lazily and reused within the same thread to reduce allocation overhead. In the rare case of reentrant access, a temporary buffer is
+-     * allocated to avoid data corruption.
+-     * </p>
+-     * <p>
+-     * Typical usage:
+-     * </p>
+-     *
+-     * <pre>{@code
+-     * try (ScratchChars scratch = ScratchChars.get()) {
+-     *     // use the buffer
+-     *     char[] bytes = scratch.array();
+-     *     // ...
+-     * }
+-     * }</pre>
+-     */
+-    static final class ScratchChars implements AutoCloseable {
+-
+-        /**
+-         * Wraps an internal char array. [0] boolean in use. [1] char[] buffer.
+-         */
+-        private static final ThreadLocal<Object[]> LOCAL = ThreadLocal.withInitial(() -> new Object[] { false, charArray() });
+-
+-        private static final ScratchChars INSTANCE = new ScratchChars(null);
+-
+-        /**
+-         * Gets the internal char array buffer.
+-         *
+-         * @return The internal char array buffer.
+-         */
++        ScratchBytes newTemp(final byte[] buffer) {
++            return new ScratchBytes(buffer, LOCAL, IOUtils::byteArray, b -> Arrays.fill(b, (byte) 0));
++        }
++    }
++
++    /** Char-array specialization. */
++    static final class ScratchChars extends AbstractScratch<char[]> {
++
++        private static final ThreadLocal<Holder<char[]>> LOCAL =
++                ThreadLocal.withInitial(() -> new Holder<>(charArray()));
++
++        private static final ScratchChars INSTANCE =
++                new ScratchChars(null, LOCAL, IOUtils::charArray, c -> Arrays.fill(c, (char) 0));
++
++        private ScratchChars(final char[] buffer, final ThreadLocal<Holder<char[]>> local,
++                             final java.util.function.IntFunction<char[]> allocator,
++                             final java.util.function.Consumer<char[]> clearer) {
++            super(local, buffer, allocator, clearer);
++        }
++
+         static ScratchChars get() {
+-            final Object[] holder = LOCAL.get();
+-            // If already in use, return a new array
+-            if ((boolean) holder[0]) {
+-                return new ScratchChars(charArray());
+-            }
+-            holder[0] = true;
+-            return INSTANCE;
+-        }
+-
+-        /**
+-         * The buffer, or null if using the thread-local buffer.
+-         */
+-        private final char[] buffer;
+-
+-        private ScratchChars(final char[] buffer) {
+-            this.buffer = buffer;
+-        }
+-
+-        char[] array() {
+-            return buffer != null ? buffer : (char[]) LOCAL.get()[1];
+-        }
+-
+-        /**
+-         * If the buffer is the internal array, clear and release it for reuse.
+-         */
++            return (ScratchChars) INSTANCE.acquire();
++        }
++
+         @Override
+-        public void close() {
+-            if (buffer == null) {
+-                final Object[] holder = LOCAL.get();
+-                Arrays.fill((char[]) holder[1], (char) 0);
+-                holder[0] = false;
+-            }
++        ScratchChars newTemp(final char[] buffer) {
++            return new ScratchChars(buffer, LOCAL, IOUtils::charArray, c -> Arrays.fill(c, (char) 0));
+         }
+     }
+ 
+@@ -687,8 +664,10 @@
+      * @since 2.21.0
+      */
+     public static void checkFromToIndex(final CharSequence seq, final int fromIndex, final int toIndex) {
+-        checkFromToIndex(fromIndex, toIndex, seq != null ? seq.length() : 4);
+-    }
++    // A null CharSequence is treated as the literal string "null" (length 4),
++    // matching Appendable's documented null handling.
++    checkFromToIndex(fromIndex, toIndex, seq != null ? seq.length() : "null".length());
++}
+ 
+     static void checkFromToIndex(final int fromIndex, final int toIndex, final int length) {
+         if (fromIndex < 0 || toIndex < fromIndex || length < toIndex) {
+@@ -2537,10 +2516,17 @@
+      * @since 2.0
+      */
+     public static long skip(final InputStream input, final long skip) throws IOException {
+-        try (ScratchBytes scratch = ScratchBytes.get()) {
+-            return skip(input, skip, scratch::array);
+-        }
+-    }
++        return skip(input, skip, SCRATCH_BYTE_SUPPLIER);
++    }
++
++    private static final java.util.function.Supplier<byte[]> SCRATCH_BYTE_SUPPLIER =
++        () -> {
++            // Reuse the thread-local scratch buffer without triggering its clear-on-close,
++            // because skip() does not need zeroed data.
++            try (ScratchBytes scratch = ScratchBytes.get()) {
++                return scratch.array();
++            }
++        };
+ 
+     /**
+      * Skips bytes from an input byte stream.

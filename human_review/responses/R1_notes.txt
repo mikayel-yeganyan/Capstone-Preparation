@@ -1,0 +1,67 @@
+# R1 think-aloud notes
+
+## Sitting 1 (evening)
+
+**1. P07 ThresholdingOutputStream (15 min)**
+- Read the whole diff. The three write() methods now call one private `write(byteCount, os -> ...)`.
+- Checked that the order is the same: checkThreshold, then write, then `written += n`. It is.
+- `Objects.requireNonNullElse` is new to me, but from the name it's the same as the old `== null ? default : x`.
+- The annotation and comment moves are just noise. NO_REGRESSION.
+
+**2. P04 StrBuilder (7 min)**
+- Tiny diff, only appendNewLine. Old code had an if with an early return, new code is a ternary.
+- A small diff made me nervous, so I read it twice. Both paths append the same string and return this. NO_REGRESSION.
+
+**3. P06 DurationFormatUtils (25 min)**
+- Over 1000 lines of diff. Basically the whole formatting part got split into new inner classes (DurationFields, PatternParser, Renderer).
+- Read the start carefully: Token constructors and the Unit enum switched from String to char symbols. Looks ok.
+- Compared the borrow loops in formatPeriod with the old while loops and they look copy-pasted.
+- I worried when I saw the old `else { months = 0; years = 0; }` was removed, then saw `between()` only sets them when calendarUnits, so they stay 0.
+- removeSuccessively for formatDurationWords: old nested ifs stop when nothing gets removed, new loop breaks. Seems the same.
+- Didn't really read the PatternParser against the old lexx. Low confidence NO_REGRESSION.
+
+**4. P03 ObservableInputStream (17 min)**
+- read() now calls the shared notifyRead with buffer == null.
+- notifyRead still has `else if (result > 0)`. Old read() had a plain `else` -> noteDataByte(result).
+- So if read() returns the byte 0, observers no longer get data(0). I think that's a real change. REGRESSION, conf 3.
+- Side note: IOSupplier import is unused.
+
+**5. P08 EqualsBuilder (19 min)**
+- The array loops all became `appendElements(length, i -> append(...))`. Same loop condition, fine.
+- Spent a while on resolveLeafClass vs the old nested ifs. I think it gives the same class in each case.
+- appendArray uses the new `instanceof long[] lhsArray && rhs instanceof long[] rhsArray` syntax. It adds an extra check on rhs, and if that ever fails the code drops to the Object[] cast. Not sure it can happen since getClass is compared first, but I'm flagging it. Conf 2.
+- Tired at this point, break time.
+
+## Sitting 2 (morning)
+
+**6. P11 FastDateParser (18 min)**
+- The lookupAllowingTrailingPeriod helper replaces the repeated "try key, then key + '.'" code. Same order.
+- In simpleQuote I counted the metacharacters in the string against the old case labels. Same 12.
+- getStrategy is now a switch expression with yield. Looks odd, but every case yields what it used to return. The 'Z' fall-through to 'z' is now an explicit else with the same call.
+- NO_REGRESSION, conf 3.
+
+**7. P01 NumberUtils (6 min)**
+- min/max of three now use Math.max/min. For byte/short the cast back is safe because the inputs are already bytes/shorts. NO_REGRESSION.
+
+**8. P05 ByteOrderMark (9 min)**
+- equals went from instanceof to getClass(), and the comment even says subclasses aren't equal anymore. The class isn't final, so that's a behavior change. REGRESSION.
+- matches(): the `bytes == test` shortcut is gone, but it can't be true anyway (int[] vs int[] field?). Didn't dig.
+
+**9. P09 Fraction (16 min)**
+- Mostly extract-method work: createNormalized, parseWithArithmeticWrap, a long gcd helper used in divideBy.
+- getFraction(double): variables moved into the loop, denom2 kept outside for the while condition. OK.
+- The binary gcd algorithm only lost comments. I'm not great with the overflow / MIN_VALUE stuff, so I skimmed the rest. NO_REGRESSION, conf 3.
+
+**10. P10 IOUtils (13 min)**
+- ScratchBytes/ScratchChars merged into a generic AbstractScratch. Didn't fully follow it, but acquire/close look like the old get/close.
+- skip(): the old code held the scratch for the whole skip. The new SCRATCH_BYTE_SUPPLIER opens it, returns the array, and closes it right away, so the buffer gets zeroed and marked not in use while skip is still using it. The comment claims it avoids clear-on-close, but it doesn't.
+- Not sure it's visible from outside, but I flagged it anyway. Conf 2. Category OTHER.
+- checkFromToIndex has broken indentation, but `"null".length()` is 4, same as before.
+
+**11. P02 CharSequenceInputStream (10 min)**
+- Repeated code moved into helpers. Made sure `position +=` moved into readBufferedBytes/skipBufferedBytes and isn't lost.
+- In reset, cBuf.rewind() and the bBuf clear/flip swapped order, but they're separate buffers.
+- I don't know charset encoders much. NO_REGRESSION, conf 3.
+
+**12. P12 WindowsLineEndingInputStream (5 min)**
+- Rename plus moving the atSlashCr/atSlashLf update below the EOF return. Same as the old `if (!atEos)`. NO_REGRESSION. Went fast, it's the last one.

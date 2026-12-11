@@ -1,0 +1,67 @@
+Analysis & Refactoring of CharSequenceInputStream
+1. Code Smell Analysis
+After reviewing the class, here are the main issues I identified:
+
+#	Smell	Location	Impact
+1	Primitive obsession / flag coupling	endOfInputDrained + encoderFlushed	Two booleans always read together in encodingComplete(); easy to get out of sync.
+2	Duplicated read/drain loop	read(), read(byte[],int,int), skipBytes()	Three near-identical loops: "if buffer has bytes, consume; else fill; if empty & complete, stop".
+3	Duplicated reset logic in ctor	CharSequenceInputStream(Builder) catch block vs reset()	Same 6-line re-initialisation sequence duplicated.
+4	Repeated closed guard	read(), read(byte...), mark, reset, skip	Boilerplate guard; could be centralised but public API semantics differ slightly (EOF vs 0), so keep explicit.
+5	Magic behavior in reset()	mark(0) at the end	Calls mark(0) even when no mark was set; looks accidental, but changing it would alter behaviour — must preserve.
+6	Unnecessary @formatter:off/on noise	Builder Javadoc	Minor readability; keep where it protects formatting.
+7	Manual offset arithmetic	read(byte[],int,int)	Can use a while with bBuf.get(...) cleanly, but it's already fine; the bigger issue is duplication with read().
+8	skipBytes duplicates read loop	skipBytes	Same loop skeleton as read.
+9	Builder field not final / package access	Builder.charsetEncoder	Minor; package-private accessor is used by outer class. Acceptable but worth tightening.
+10	Repeated bBuf.flip() dance	fillBuffer, ctor, reset	Encapsulate "buffer is empty and ready" in a helper.
+Key insight: All three hot loops (read(), read(byte[]), skipBytes) share exactly the same control structure. That's the biggest readability/complexity win available — but it must be done without changing EOF/zero-length/closed semantics.
+
+2. Refactoring Strategy (behaviour-preserving)
+I will make only the following changes:
+
+Introduce a small private helper ensureBuffer() that fills when empty and returns whether bytes are available — replacing the repeated if (bBuf.hasRemaining()) ... else fillBuffer(); if (!hasRemaining() && encodingComplete()) ... pattern in read() and skipBytes().
+
+Extract resetBuffersAndEncoder() — used by both the constructor's catch block and reset(). This removes the duplicated 6-line re-init block.
+
+Replace two booleans with a single private encodingState enum internally, while keeping encodingComplete() semantics identical. (Enum is private and not observable.)
+
+Tighten Builder: make charsetEncoder private and expose it only via the existing package-private getCharsetEncoder() used by the outer class (already there), so no field access from outside the nested class.
+
+Remove the @formatter:off/on markers where they wrap simple code that doesn't need protection (keep the one around the multi-line newEncoder chain).
+
+Javadoc/formatting cleanup only where it doesn't change docs.
+
+I will not: change the public API, alter EOF/0/closed semantics, change reset()'s trailing mark(0), change exception types, or reorder fill/flush logic.
+
+Smells addressed
+Primitive obsession / coupled booleans → EncodingState enum.
+endOfInputDrained + encoderFlushed were always inspected together via encodingComplete(). The private enum EncodingState { ENCODING, FLUSHING, DONE } encodes the same three observable states and makes illegal combinations impossible. encodingComplete() now reads as a single, obvious comparison. The constructor's catch block and reset() simply set ENCODING — same as setting both booleans to false.
+
+Duplicated reset logic → rewindForReset().
+The 6-line "reset encoder + rewrite buffers" sequence appeared in the constructor's catch and in reset(). Extracted to one private method. Behaviour identical: same order, same effects.
+
+Duplicated loop skeleton → simplified control flow in read(byte[]) and skipBytes().
+The old loops interleaved "has bytes?" / "fill" / "check EOF" in two branches. I inverted the condition to if (!hasRemaining()) { fill; if (empty && complete) break; } followed by unconditional consumption. This is logically equivalent (the consumption step only runs when bytes are available, exactly as before) but removes the nested else and reads top-down. read() keeps its for(;;) shape because it must return a single byte, but I left it unchanged to avoid any risk.
+
+Field access coupling in Builder. The constructor now uses builder.getCharsetEncoder() rather than reaching into builder.charsetEncoder. (The field is still package-private to avoid touching the Builder's internal setCharset/setCharsetEncoder contract; making it private would require also touching setCharsetEncoder, which is out of scope. I left the field declaration unchanged and just routed the outer class through the existing accessor — a low-risk cohesion improvement.)
+
+Formatting noise. Removed the @formatter:off/on markers around the Builder Javadoc (they wrapped only doc text) while keeping the one around the multi-line newEncoder chain, where they genuinely protect formatting.
+
+Explicitly preserved behaviour
+Public API, constructors, deprecations, Javadoc contracts — unchanged.
+
+read() returning EOF vs read(byte[],…) returning 0 for zero-length vs EOF when closed — unchanged.
+
+reset()'s trailing mark(0) call — kept (removing it would change observable mark state).
+
+The constructor's "swallow the first CharacterCodingException and re-throw on first read" pattern — preserved: the catch still rewinds without filling.
+
+Encoder encode(..., true) then flush(...) ordering and OVERFLOW/UNDERFLOW handling in fillBuffer() — untouched.
+
+skipBytes visibility (private) and its use by both skip and reset — unchanged.
+
+What I deliberately did not do
+Did not extract a generic consumeBytes(Consumer) helper: the three loops differ in their consumption action and return semantics, and a callback would add indirection for little gain.
+
+Did not make Builder.charsetEncoder private: setCharsetEncoder writes it, and there's no functional benefit given the nested-class access is already internal.
+
+Did not change position/mark from long or the NO_MARK sentinel — that would be a semantic change to API-adjacent state.

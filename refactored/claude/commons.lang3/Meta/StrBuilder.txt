@@ -1,0 +1,19 @@
+Analysis
+
+This is Apache Commons Lang's StrBuilder — a large (3,086-line), already-deprecated, production-grade legacy class. Two constraints shaped how far I went:
+
+It's an intentional API mirror. Most of the apparent "duplication" (parallel append/appendln overloads for char[], CharBuffer, StringBuffer, StringBuilder, etc.) exists to match StringBuilder's public contract method-for-method. Collapsing those overloads would break the public API, which you asked me not to touch.
+Exception messages are part of behavior. Several overloads throw StringIndexOutOfBoundsException with different wording for the same kind of error (e.g. "Invalid startIndex: " + startIndex vs. "startIndex must be valid"). Unifying that into one shared validator would silently change exception messages callers or tests may depend on, so I left it alone rather than risk a behavior change for cosmetic gain.
+
+Given that, the real, safely-fixable code smell here is a God Class / low cohesion problem: StrBuilder was simultaneously a string buffer, a Reader factory, a Writer factory, and a StrTokenizer factory, with three full inner classes (StrBuilderReader, StrBuilderTokenizer, StrBuilderWriter) nested inside it purely to get implicit access to the outer instance.
+
+Refactoring done
+Extracted the three inner classes (StrBuilderReader, StrBuilderTokenizer, StrBuilderWriter) into standalone, package-private top-level classes, each holding an explicit reference to the StrBuilder instead of an implicit StrBuilder.this link. Logic inside each method is byte-for-byte identical — only the access path (sb.foo() instead of StrBuilder.this.foo()) changed. This:
+Shrinks StrBuilder.java by ~180 lines.
+Gives each view type (reading, tokenizing, writing) its own cohesive file.
+Keeps the exact same package-private access to StrBuilder's protected buffer/size fields (protected access already covers same-package classes, so no visibility changes were needed).
+asReader(), asTokenizer(), asWriter() now simply pass this to the extracted classes — public API and returned types (Reader, StrTokenizer, Writer) are unchanged.
+Removed the now-unused java.util.List import from StrBuilder.java (it was only needed for the tokenizer's tokenize(...) return type, which moved out).
+Replaced a manual char-fill loop with Arrays.fill in appendPadding: the old code incremented size one char at a time inside a loop; the new version fills the identical range in one call and bumps size once — same bounds, same output, clearer intent, uses an already-imported utility.
+
+I deliberately stopped short of restructuring the overload families, renaming methods, or changing validation/exception messages, since those changes would be either overengineering for a deprecated legacy class or carry real risk of altering observable behavior.

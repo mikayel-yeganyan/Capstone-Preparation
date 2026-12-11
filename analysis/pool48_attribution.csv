@@ -1,0 +1,5 @@
+module_id,model,attributed,note
+M04,deepseek,no,verdict 0: generated tests never write a zero byte (panel P03)
+M05,deepseek,no,flag is the 46 lambda-class-name invariants that every M05 model gets; no generated test fails
+M07,deepseek,yes,StringIndexOutOfBoundsException in OptionalBlockTracker.checkOptionalPrefix; same crash as the upstream failures
+M12,claude,yes,COMPILE_FAIL: the pipeline reports the non-compiling V2 as verdict 2

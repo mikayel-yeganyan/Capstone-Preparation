@@ -1,0 +1,19 @@
+Analysis
+
+This is Apache Commons Lang3's EqualsBuilder — a mature, heavily-used, performance-sensitive utility class. Given the required "strictly preserve behavior" constraint and its wide usage as a dependency, I scoped the refactor conservatively: real smells fixed where safe, and a couple of tempting-but-risky changes deliberately left alone (explained below).
+
+Smells addressed:
+
+Long, hard-to-scan dispatch method (appendArray) — an 8-branch instanceof + manual-cast chain. Replaced with pattern-matching instanceof (lhs instanceof long[] lhsLongs && rhs instanceof long[] rhsLongs), eliminating 16 redundant casts while keeping identical branch order and semantics.
+Oversized method doing two jobs (reflectionAppend(Object, Object)) — it mixed "which class should we reflect on?" logic with the try/catch orchestration. Extracted the leaf-class resolution into a well-named, testable private helper, determineTestClass(lhs, rhs), returning null for unrelated classes instead of an early return this. This shrinks the caller and gives the non-trivial subclass/superclass logic a name and its own Javadoc.
+Manual index-juggling with a compound loop guard — for (int i = 0; i < fields.length && isEquals; i++) plus a nested if. Replaced with an enhanced for loop and an early break, and folded the nested if (setAccessible(field)) into the outer boolean condition — same short-circuit order, fewer nesting levels.
+
+Smells identified but intentionally not changed (to honor "preserve behavior" and "avoid overengineering"):
+
+Duplication across the 8 primitive-array append methods (boolean[], byte[], …): genuinely repetitive, but Java has no generics over primitives, so de-duplicating would require java.lang.reflect.Array.getLength/Array.get, adding reflection overhead to a hot path used by countless equals() implementations. Not worth the performance/risk trade-off for a cosmetic win.
+Exception-as-control-flow in reflectionAppend (catching IllegalArgumentException to mean "not equal") — a real smell, but changing it risks altering observable exception behavior, which was explicitly off-limits.
+God-class responsibilities (accumulation + reflection + cycle detection all in one class) — splitting this would change the public API/package structure of a library class; out of scope.
+
+All edits preserve method signatures, field layout, exception behavior, and control-flow order exactly — I traced each rewritten branch against the original to confirm equivalent outcomes for every input combination.
+
+The refactored EqualsBuilder.java is ready above. Note: I only had this single file, so I couldn't compile it against the rest of org.apache.commons.lang3 — I verified brace/paren balance and manually traced the logic, but you'll want to run the existing test suite before merging.

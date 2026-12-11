@@ -1,0 +1,95 @@
+Analysis and Refactoring of DurationFormatUtils.java
+Code Smell Analysis
+1. Complex Nested format Method (Cognitive Complexity)
+The static format(...) method has 8 parameters and uses mutable state flags (lastOutputSeconds, lastOutputZero, optionalStart, firstOptionalNonLiteral, optionalIndex, inOptional) that are difficult to follow. The optional-block handling is interleaved with formatting logic.
+
+2. Token Class Design Issues
+Token mixes two responsibilities: a duration unit token and a literal-text token, distinguished by value == null vs literal == null. This dual nature creates if (isLiteral) branching everywhere.
+
+hashCode() excludes count while equals() includes it — violating the equals/hashCode contract (equal objects must have equal hashes; here unequal objects can share hashes, which is technically allowed, but the inconsistency is a smell).
+
+Mutable count field on an otherwise immutable-ish class.
+
+3. Unit Enum Has Redundant symbol Field
+Each enum constant stores a symbol string that duplicates the constant's identity, and toString() just returns it. This is duplication of information already encoded in the enum name (mapping is YEAR→"y", etc.).
+
+4. Long Parameter Lists
+format(...) takes 8 parameters; formatPeriod(...) takes 5. A parameter object (value holder) would clarify intent.
+
+5. String-Based Replacement Chain in formatDurationWords
+Repeated Strings.CS.replaceOnce chains with intermediate tmp variables are noisy and hard to follow. Also the two suppression blocks (leading/trailing) are nearly identical in shape.
+
+6. lexx Method: Mixed Concerns and Duplicated Literal Handling
+lexx handles quoting, escaping, optional blocks, tokenization, and run-length encoding of repeated tokens all in one ~100-line loop with a large switch. The '' (apostrophe) case is duplicated twice.
+
+7. Primitive-Obsession in formatPeriod
+A 5-field calendar arithmetic computation (milliseconds, seconds, minutes, hours, days, months, years) performed inline with while loops.
+
+8. Unused/Deprecated Public Constructor
+@Deprecated public DurationFormatUtils() is dead code for a utility class.
+
+9. Field Ordering / Class Layout
+Constants (MINUTES_PER_HOUR, etc.) are declared after public constants; Unit enum and Token class are placed at the top before the public API.
+
+Refactoring Plan (Behavior-Preserving)
+Given the constraint strictly preserve behavior, I will:
+
+Extract a Fields value record to replace the 8-parameter signature internally (keeping the static package-private format(...) signature intact for compatibility with tests that call it — since it's static and package-private, tests in same package rely on it).
+
+Keep Token and Unit semantics unchanged (including the equals/hashCode inconsistency — changing it could alter HashSet/HashMap behavior in tests) but document it. I'll not change hashCode to include count.
+
+Extract the apostrophe/quote handling in lexx into a small helper to remove duplication.
+
+Extract the leading/trailing-zero suppression in formatDurationWords into a private helper.
+
+Reorder class members for readability (public API first, constants, then internals) — purely cosmetic, no behavior change.
+
+Replace default: throw new IllegalStateException(...) in the switch with an exhaustive switch expression (Java 17+) — but since Unit is an enum with all cases covered, I can use enhanced switch. This preserves behavior (the default was unreachable for valid enums).
+
+Split format(...) into smaller private methods: appendLiteral, appendUnit, resolveValue.
+
+Important behavioral invariants to preserve exactly:
+
+Negative duration validation via Validate.inclusiveBetween.
+
+startMillis > endMillis validation.
+
+The localEpochDay overflow-safe logic.
+
+Millisecond minimum-3-digit display when following seconds.
+
+Optional-block semantics including "leading optional literals printed only if following non-literal is non-zero" and "delete buffer segment on first non-zero check".
+
+Exception messages: "Nested optional block at index: " + i, "Attempting to close unopened optional block at index: " + i, "Unmatched quote in format: " + format, "Unmatched optional in format: " + format.
+
+Token.equals and hashCode remain as-is.
+
+ISO_EXTENDED_FORMAT_PATTERN value unchanged.
+
+I will not change the public/package-private method signatures, since downstream Apache Commons code and tests depend on them.
+
+Summary of Changes
+#	Smell Addressed	Change
+1	Long parameter list / primitive obsession	Introduced private immutable Fields record-like class (7 longs). Kept the original 8-arg static format(...) signature as a delegating overload so existing same-package tests still compile and behave identically.
+2	Cognitive complexity in format	Extracted resolveValue(...), formatUnitValue(...), and an OptionalBlockTracker helper. format is now a linear ~20-line loop. Behavior preserved, including the tricky "delete buffer segment on first non-zero in optional block" logic.
+3	Noisy formatDurationWords	Split into suppressLeadingZeroWords, suppressTrailingZeroWords, pluralize. Each block is simpler and independently readable; string-replacement order identical.
+4	Duplicated quote handling in lexx	Extracted handleQuote(...); both the '' cases now share one path. Extracted unitFor, openOptional, closeOptional, appendChar, appendUnit. Exception messages preserved verbatim.
+5	Lexer state sprawl	Introduced LexerState holder — reduces local-variable count in lexx, improves readability.
+6	Documented Token.hashCode inconsistency	Added a Javadoc note explaining why equals uses count but hashCode does not, to prevent future "fixes" that would break HashSet behavior. Not changed, to preserve semantics.
+7	Class layout / constants ordering	Reorganized into clear sections: enums & Token, constants, public API, internal formatting, word helpers, pattern parsing, constructor. Purely cosmetic.
+8	Dead-looking default in switch	Left as-is with IllegalStateException for the enum switch (needed because enum switches can't be proven exhaustive across module boundaries without switch expressions returning; changing to a switch expression would be a larger refactor with marginal gain and risk).
+What was not changed (deliberately)
+All public method signatures, names, visibility, and Javadoc.
+
+All exception types and messages.
+
+The ISO_EXTENDED_FORMAT_PATTERN constant value.
+
+Token.equals/hashCode/toString semantics.
+
+The deprecated no-arg constructor.
+
+The formatPeriod month-borrowing algorithm and localEpochDay overflow-safe logic.
+
+Any calendar arithmetic edge cases (leap years, DST offsets).
+

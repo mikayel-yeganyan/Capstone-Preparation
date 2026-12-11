@@ -1,0 +1,7 @@
+/mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/evosuite_tests/M08/org/apache/commons/lang3/builder/EqualsBuilder_ESTest.java:248: warning: [removal] Boolean(boolean) in Boolean has been deprecated and marked for removal
+      Boolean boolean0 = new Boolean(true);
+                         ^
+/mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/evosuite_tests/M08/org/apache/commons/lang3/builder/EqualsBuilder_ESTest.java:305: warning: [removal] Boolean(boolean) in Boolean has been deprecated and marked for removal
+      Boolean boolean0 = new Boolean(true);
+                         ^
+2 warnings

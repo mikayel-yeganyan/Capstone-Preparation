@@ -1,0 +1,25 @@
+Analysis & Code Smells
+IOUtils is a foundational utility class in Apache Commons IO with strict backward-compatibility and performance constraints. Refactoring should remain surgical—eliminating structural duplication and legacy idioms without altering hot-path allocations or subtle edge-case contracts:
+
+Duplicated Thread-Local Scratch Buffer Lifecycle (ScratchBytes and ScratchChars): Both inner classes duplicate the exact same ThreadLocal<Object[]> reentrancy guard ([0] boolean inUse, [1] array) and AutoCloseable cleanup logic. Extracting a generic ScratchBuffer<T> helper consolidates the reentrancy and zero-fill lifecycle while keeping ScratchBytes and ScratchChars type-safe and zero-overhead.
+
+Duplicated Buffering & Redundant Casts (buffer(...) and toBufferedReader(...)): Eight buffer(...) overloads repeat x instanceof BufferedX ? (BufferedX) x : new BufferedX(...) with manual casts, and toBufferedReader(...) duplicates buffer(Reader, ...). Using Java 16+ pattern matching for instanceof and delegating toBufferedReader to buffer removes duplication.
+
+Duplicated EOFException Verification & Skip Validation (readFully(...), skipFully(...)): All four readFully methods repeat the actual != expected EOFException formatting, and the skipFully overloads repeat negative-count validation and skipped != toSkip checks. Extracting small private verification helpers (verifyReadFully, verifySkipped) eliminates repetition while preserving exact exception types and messages.
+
+Parameter Reassignment & Over-Broad Variable Scope (writeLines(...), writeChunked(...), contentEquals(Reader, Reader)): Reassigning method parameters (lineEnding, charset) in writeLines, tracking dual countdown variables (bytes and offset) in writeChunked, and declaring loop-local variables outside the while loop in contentEquals(Reader, Reader) obscure data flow.
+
+Legacy instanceof Casts (close(URLConnection), writer(Appendable)): Replacing pre-Java 16 instanceof checks and explicit casts with pattern matching improves readability.
+
+Behavioral Invariants Preserved:
+
+readLines(Reader) retains .collect(Collectors.toList()) rather than Stream.toList() because callers may mutate the returned List<String>.
+
+buffer(Reader) / buffer(Writer) preserve existing NullPointerException semantics (delegating to BufferedReader/BufferedWriter constructors rather than adding custom requireNonNull messages).
+
+skipFully overloads preserve their distinct IllegalArgumentException messages ("Skip count must be non-negative..." vs. "Bytes to skip must not be negative...").
+
+contentEquals(InputStream, InputStream) and write(String, OutputStream, Charset) keep their benchmarked NIO channel implementations untouched.
+
+
+Summary of Changes   Typed Thread-Local Scratch State (ScratchState<T>): Replaced raw Object[] indexing and casting in ScratchBytes and ScratchChars with a type-safe ScratchState<T> container while keeping ScratchBytes.LOCAL and ScratchChars.LOCAL compatible with clear().   Pattern Matching instanceof & Delegation: Modernized buffer(...), close(URLConnection), and writer(Appendable) with pattern-matching instanceof to remove redundant casts, and delegated toBufferedReader(...) directly to buffer(...).Deduplicated readFully and skipFully Checks: Extracted verifyReadFully, verifySkipped, and checkNonNegativeBytesToSkip to eliminate repeated EOFException and argument checks while preserving exact exception messages.Cleaner Loop & Parameter Discipline: Made parameters final in writeLines(...) via local effectiveLineEnding/effectiveCharset variables, simplified writeChunked(...) to single-variable for loops, standardized copy(Reader, Writer) to a ternary expression, and narrowed loop variable scope in contentEquals(Reader, Reader).

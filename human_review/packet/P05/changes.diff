@@ -1,0 +1,78 @@
+--- V1_legacy/ByteOrderMark.java
++++ V2_refactored/ByteOrderMark.java
+@@ -16,6 +16,7 @@
+  */
+ package org.apache.commons.io;
+ 
++import java.io.Serial;
+ import java.io.Serializable;
+ import java.nio.charset.StandardCharsets;
+ import java.util.Locale;
+@@ -46,6 +47,7 @@
+  */
+ public class ByteOrderMark implements Serializable {
+ 
++    @Serial
+     private static final long serialVersionUID = 1L;
+ 
+     /**
+@@ -150,24 +152,19 @@
+      * Indicates if this instance's bytes equals another.
+      *
+      * @param obj The object to compare to.
+-     * @return true if the bom's bytes are equal, otherwise
+-     * false.
++     * @return true if the bom's bytes are equal, otherwise false.
+      */
+     @Override
+     public boolean equals(final Object obj) {
+-        if (!(obj instanceof ByteOrderMark)) {
++        if (this == obj) {
++            return true;
++        }
++        // Use getClass() to stay consistent with hashCode(); subclasses are not equal to this class.
++        if (obj == null || getClass() != obj.getClass()) {
+             return false;
+         }
+         final ByteOrderMark bom = (ByteOrderMark) obj;
+-        if (bytes.length != bom.length()) {
+-            return false;
+-        }
+-        for (int i = 0; i < bytes.length; i++) {
+-            if (bytes[i] != bom.get(i)) {
+-                return false;
+-            }
+-        }
+-        return true;
++        return java.util.Arrays.equals(bytes, bom.bytes);
+     }
+ 
+     /**
+@@ -238,18 +235,10 @@
+      * @since 2.19.0
+      */
+     public boolean matches(final int[] test) {
+-        // Our test are never null.
+-        if (bytes == test) {
+-            return true;
+-        }
+-        if (test == null) {
++        if (test == null || test.length < bytes.length) {
+             return false;
+         }
+-        final int length = bytes.length;
+-        if (test.length < length) {
+-            return false;
+-        }
+-        for (int i = 0; i < length; i++) {
++        for (int i = 0; i < bytes.length; i++) {
+             if (bytes[i] != test[i]) {
+                 return false;
+             }
+@@ -279,5 +268,4 @@
+         builder.append(']');
+         return builder.toString();
+     }
+-
+-}
++}

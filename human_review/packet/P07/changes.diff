@@ -1,0 +1,152 @@
+--- V1_legacy/ThresholdingOutputStream.java
++++ V2_refactored/ThresholdingOutputStream.java
+@@ -18,6 +18,7 @@
+ 
+ import java.io.IOException;
+ import java.io.OutputStream;
++import java.util.Objects;
+ 
+ import org.apache.commons.io.IOUtils;
+ import org.apache.commons.io.function.IOConsumer;
+@@ -52,7 +53,7 @@
+     private static final IOFunction<ThresholdingOutputStream, OutputStream> NOOP_OS_GETTER = os -> NullOutputStream.INSTANCE;
+ 
+     /**
+-     * The number of bytes at which to trigger an event, a negative threshold is mapped to zero
++     * The number of bytes at which to trigger an event; a negative threshold is mapped to zero.
+      */
+     private final int threshold;
+ 
+@@ -72,7 +73,7 @@
+     private long written;
+ 
+     /**
+-     * Whether or not the configured threshold has been exceeded.
++     * Whether the configured threshold has been exceeded.
+      */
+     private boolean thresholdExceeded;
+ 
+@@ -97,8 +98,8 @@
+     public ThresholdingOutputStream(final int threshold, final IOConsumer<ThresholdingOutputStream> thresholdConsumer,
+         final IOFunction<ThresholdingOutputStream, OutputStream> outputStreamGetter) {
+         this.threshold = Math.max(0, threshold);
+-        this.thresholdConsumer = thresholdConsumer == null ? IOConsumer.noop() : thresholdConsumer;
+-        this.outputStreamGetter = outputStreamGetter == null ? NOOP_OS_GETTER : outputStreamGetter;
++        this.thresholdConsumer = Objects.requireNonNullElse(thresholdConsumer, IOConsumer.noop());
++        this.outputStreamGetter = Objects.requireNonNullElse(outputStreamGetter, NOOP_OS_GETTER);
+     }
+ 
+     /**
+@@ -125,6 +126,7 @@
+      *
+      * @throws IOException Thrown if an error occurs.
+      */
++    @SuppressWarnings({"deprecation", "resource"}) // TODO for 4.0: Replace getStream() with getOutputStream()
+     @Override
+     public void close() throws IOException {
+         try {
+@@ -132,7 +134,6 @@
+         } catch (final IOException ignored) {
+             // ignore
+         }
+-        // TODO for 4.0: Replace with getOutputStream()
+         getStream().close();
+     }
+ 
+@@ -141,10 +142,9 @@
+      *
+      * @throws IOException Thrown if an error occurs.
+      */
+-    @SuppressWarnings("resource") // the underlying stream is managed by a subclass.
++    @SuppressWarnings({"deprecation", "resource"}) // TODO for 4.0: Replace getStream() with getOutputStream()
+     @Override
+     public void flush() throws IOException {
+-        // TODO for 4.0: Replace with getOutputStream()
+         getStream().flush();
+     }
+ 
+@@ -192,7 +192,7 @@
+     }
+ 
+     /**
+-     * Tests whether or not the configured threshold has been exceeded for this output stream.
++     * Tests whether the configured threshold has been exceeded for this output stream.
+      *
+      * @return {@code true} if the threshold has been reached; {@code false} otherwise.
+      */
+@@ -205,8 +205,8 @@
+      * triggered again.
+      */
+     protected void resetByteCount() {
+-        this.thresholdExceeded = false;
+-        this.written = 0;
++        thresholdExceeded = false;
++        written = 0;
+     }
+ 
+     /**
+@@ -216,7 +216,7 @@
+      * @since 2.5
+      */
+     protected void setByteCount(final long count) {
+-        this.written = count;
++        written = count;
+     }
+ 
+     /**
+@@ -236,13 +236,9 @@
+      * @throws NullPointerException if the byte array is {@code null}.
+      * @throws IOException Thrown if an error occurs.
+      */
+-    @SuppressWarnings("resource") // the underlying stream is managed by a subclass.
+     @Override
+     public void write(final byte[] b) throws IOException {
+-        checkThreshold(b.length);
+-        // TODO for 4.0: Replace with getOutputStream()
+-        getStream().write(b);
+-        written += b.length;
++        write(b.length, os -> os.write(b));
+     }
+ 
+     /**
+@@ -255,16 +251,12 @@
+      * @throws IndexOutOfBoundsException if {@code off} or {@code len} are negative, or if {@code off + len} is greater than {@code b.length}.
+      * @throws IOException Thrown if an error occurs.
+      */
+-    @SuppressWarnings("resource") // the underlying stream is managed by a subclass.
+     @Override
+     public void write(final byte[] b, final int off, final int len) throws IOException {
+         IOUtils.checkFromIndexSize(b, off, len);
+         // TODO we could write the sub-array up the threshold, fire the event,
+         // and then write the rest so the event is always fired at the precise point.
+-        checkThreshold(len);
+-        // TODO for 4.0: Replace with getOutputStream()
+-        getStream().write(b, off, len);
+-        written += len;
++        write(len, os -> os.write(b, off, len));
+     }
+ 
+     /**
+@@ -273,12 +265,15 @@
+      * @param b The byte to be written.
+      * @throws IOException Thrown if an error occurs.
+      */
+-    @SuppressWarnings("resource") // the underlying stream is managed by a subclass.
+     @Override
+     public void write(final int b) throws IOException {
+-        checkThreshold(1);
+-        // TODO for 4.0: Replace with getOutputStream()
+-        getStream().write(b);
+-        written++;
+-    }
+-}
++        write(1, os -> os.write(b));
++    }
++
++    @SuppressWarnings({"deprecation", "resource"}) // TODO for 4.0: Replace getStream() with getOutputStream()
++    private void write(final int byteCount, final IOConsumer<OutputStream> writer) throws IOException {
++        checkThreshold(byteCount);
++        writer.accept(getStream());
++        written += byteCount;
++    }
++}

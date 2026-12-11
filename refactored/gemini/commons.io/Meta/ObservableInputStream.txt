@@ -1,0 +1,20 @@
+Analysis & Code Smells
+ObservableInputStream is a core decorator in Apache Commons IO with strict backward-compatibility requirements across its public and protected APIs. Refactoring should stay focused on eliminating structural duplication and fixing documentation inaccuracies without altering exception propagation or collection semantics:
+
+Duplicated try/catch & Notification Boilerplate (read(), read(byte[]), read(byte[], int, int)): All three read overloads repeat the same try { result = super.read(...); } catch (final IOException ex) { ioe = ex; } capture pattern, followed by identical ioe != null error notification/rethrow and result == EOF completion logic. Meanwhile, read() duplicates this handling inline while the bulk read methods delegate to notify(...). Consolidating all three read paths into a single private helper driven by a functional IntReader interface eliminates the repetition.
+
+Misleading & Typographical Javadocs: noteClosed() erroneously states that it invokes Observer#finished() instead of Observer#closed(), AbstractBuilder misspells "subclassses", and several sentences contain non-idiomatic comma splices.
+
+Critical Behavioral Invariants Preserved:
+
+Asymmetric Error Rethrow in close() vs. read(...): In close(), an IOException from super.close() is passed to noteError(ioe) without an unconditional throw ioe afterward—allowing a custom Observer.error(IOException) implementation to swallow the exception. Conversely, read(...) always rethrows ioe after calling noteError(ioe). Both behaviors are preserved verbatim.
+
+Zero-Byte Bulk Reads: When read(byte[], int, int) returns 0 (e.g., length == 0), observers are not notified (result > 0 check), whereas single-byte read() notifies observers for any non-EOF byte value (0..255).
+
+Observer List Backing & Null Handling: new ObservableInputStream(in) retains a mutable ArrayList, new ObservableInputStream(in, observers...) retains Arrays.asList(observers), and Builder retains nullable builder.observers (handled safely by IOConsumer.forAll).
+
+
+Summary of Changes
+Unified Read Execution & Observer Notification (read(IntReader, byte[], int)): Consolidated the three read overloads into a single private helper using a local @FunctionalInterface (IntReader), eliminating repeated try/catch blocks and merging single-byte and bulk notification paths without adding external dependencies.
+
+Corrected Javadocs: Fixed noteClosed() to reference {@link Observer#closed()} rather than {@link Observer#finished()} and corrected minor spelling and punctuation issues while keeping all public and protected signatures, exceptions, and edge-case behaviors intact.

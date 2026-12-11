@@ -1,0 +1,4 @@
+Daikon version 5.9.0, released September 1, 2026; http://plse.cs.washington.edu/daikon.
+Reading declaration files Processing trace data; reading 1 dtrace file:
+
+Error at line 1525064 in file /mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/results/deepseek/M12/v1.dtrace.gz: Bad modbit `# ppt-omit-pattern: _ESTest'

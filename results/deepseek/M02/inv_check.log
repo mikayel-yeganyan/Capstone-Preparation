@@ -1,0 +1,29 @@
+                                                                               [2026-12-11T01:24:38.497705109]:                                               Looking for postvar, can't find var this.endOfInputDrained in exit of ppt org.apache.commons.io.input.CharSequenceInputStream.available():::EXIT261
+  entry var = this
+  entry var = org.apache.commons.io.input.CharSequenceInputStream.NO_MARK
+  entry var = this.bBuf
+  entry var = this.bBuf.getClass().getName()
+  entry var = this.cBuf
+  entry var = this.cBuf.getClass().getName()
+  entry var = this.charsetEncoder
+  entry var = this.charsetEncoder.getClass().getName()
+  entry var = this.endOfInputDrained
+  entry var = this.encoderFlushed
+  entry var = this.closed
+  entry var = this.position
+  entry var = this.mark
+  exit var = this
+  exit var = org.apache.commons.io.input.CharSequenceInputStream.NO_MARK
+  exit var = this.bBuf
+  exit var = this.bBuf.getClass().getName()
+  exit var = this.cBuf
+  exit var = this.cBuf.getClass().getName()
+  exit var = this.charsetEncoder
+  exit var = this.charsetEncoder.getClass().getName()
+  exit var = this.encodingState
+  exit var = this.closed
+  exit var = this.position
+  exit var = this.mark
+  exit var = return
+
+this can't happen: postvar is null at line 1045 in file /mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/results/deepseek/M02/v2.dtrace.gz

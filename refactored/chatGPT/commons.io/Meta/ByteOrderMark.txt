@@ -1,0 +1,60 @@
+1. Initial analysis
+ByteOrderMark is a small utility class that is already relatively well structured. Its main responsibilities are clearly separated: construction and validation, byte access, equality and hashing, BOM matching, and string representation.
+
+The main opportunities for improvement are relatively minor:
+Area	Observation	Proposed improvement
+getBytes()	Uses an index-based loop when sequential iteration is sufficient.	Use an enhanced for loop.
+toString()	Uses several separate StringBuilder.append() calls and an index solely to manage separators.	Simplify the loop and chain related append operations.
+equals()	Uses an explicit element-by-element comparison.	Retain the comparison unless an alternative can preserve subclass behavior.
+Internal coupling	Uses IOUtils.byteArray() for array allocation.	Investigate whether replacing this dependency is safe before changing it.
+
+Important compatibility constraint: The class is not final, and its methods can be overridden by subclasses. Its existing equals() implementation calls the other object's length() and get() methods. Replacing that logic with direct array comparison could change behavior for subclasses, so I will preserve it.
+
+Likewise, I will preserve the existing hash-code algorithm, serialization identifier, public constructors, method signatures, validation messages, and string representation.
+2. Refactored implementation
+Completed
+Java source file
+
+Download ByteOrderMark-refactored.java
+3. Changes implemented
+getBytes()
+- Replaced index-based iteration with an enhanced for loop.
+- Preserved defensive copying and integer-to-byte conversion.
+toString()
+- Chained related StringBuilder operations.
+- Simplified separator handling.
+- Preserved hexadecimal formatting, uppercase conversion, and exact output structure.
+Documentation and comments
+- Corrected the inaccurate toString() return description.
+- Replaced a misleading comment in matches() with one that describes the identity check.
+4. Changes deliberately avoided
+The following were left unchanged to preserve compatibility:
+- equals() and its subclass-aware comparison behavior.
+- The existing hashCode() calculation.
+- Constructor validation order and exception messages.
+- The IOUtils.byteArray() allocation.
+- Serialization compatibility.
+- Package-private getRawBytes() behavior.
+- All public constants and method signatures.
+I also avoided introducing newer Java language features or dependencies that could unnecessarily restrict compatibility.
+5. Verification
+Passed
+ Compilation and behavioral comparison.
+
+I compiled both implementations using Java 21 and compared their outputs using representative tests covering:
+Test	Result
+BOM string representation	Identical
+Byte-array conversion	Identical
+Equality and hash code	Identical
+Prefix matching	Identical
+Null handling	Identical
+Constructor validation	Identical exceptions
+Subclass method overrides	Identical
+
+The compilation used a minimal IOUtils test stub because the full Apache Commons IO project was not provided. Full project integration tests have therefore not been performed.
+6. Final assessment
+The original implementation was already relatively maintainable. Its main issues were minor readability and documentation problems rather than significant architectural problems.
+
+The refactoring improves readability and removes small code-quality issues without introducing unnecessary abstractions, changing dependencies, or altering observable behavior.
+
+Overall: This is an intentionally conservative modernization rather than a redesign.

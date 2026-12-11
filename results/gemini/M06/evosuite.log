@@ -1,0 +1,69 @@
+* EvoSuite 1.2.0
+* Going to generate test cases for class: org.apache.commons.io.input.WindowsLineEndingInputStream
+* Starting Client-0
+* Connecting to master process on port 20771
+* Analyzing classpath: 
+  - /mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/build/M06/v1
+  - /mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/lib/commons-io-2.23.0-20261206.140940-238.jar
+  - /mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/lib/commons-lang3-3.20.0.jar
+* Finished analyzing classpath
+* Generating tests for class org.apache.commons.io.input.WindowsLineEndingInputStream
+* Test criteria:
+  - Line Coverage
+  - Branch Coverage
+  - Exception
+  - Mutation testing (weak)
+  - Method-Output Coverage
+  - Top-Level Method Coverage
+  - No-Exception Top-Level Method Coverage
+  - Context Branch Coverage
+[Progress:>                             0%] [Cov:>                                  0%]* Total number of test goals for DYNAMOSA: 225
+* Using seed 42
+* Starting evolution
+* Initial Number of Goals in DynaMOSA = 22 / 225
+[Progress:=>                            5%] [Cov:==========>                        31%][Progress:=>                            5%] [Cov:===============================>   89%][Progress:=>                            6%] [Cov:==============================>    88%][Progress:=>                            6%] [Cov:===============================>   90%][Progress:=>                            6%] [Cov:==============================>    88%][Progress:==>                           7%] [Cov:================================>  93%][Progress:==>                           7%] [Cov:================================>  93%][Progress:==>                           7%] [Cov:================================>  94%][Progress:==>                           7%] [Cov:================================>  94%][Progress:==>                           8%] [Cov:================================>  94%][Progress:==>                           8%] [Cov:================================>  94%][Progress:==>                           8%] [Cov:================================>  93%][Progress:===>                          13%] [Cov:================================>  93%][Progress:=====>                        17%] [Cov:================================>  93%][Progress:======>                       21%] [Cov:================================>  93%][Progress:======>                       21%] [Cov:================================>  93%][Progress:======>                       21%] [Cov:================================>  93%][Progress:======>                       21%] [Cov:================================>  93%][Progress:======>                       22%] [Cov:================================>  93%][Progress:======>                       22%] [Cov:================================>  93%][Progress:======>                       22%] [Cov:================================>  93%][Progress:======>                       22%] [Cov:================================>  93%][Progress:======>                       22%] [Cov:================================>  93%][Progress:======>                       22%] [Cov:================================>  93%][Progress:=======>                      26%] [Cov:================================>  93%][Progress:========>                     27%] [Cov:================================>  93%][Progress:========>                     27%] [Cov:================================>  93%][Progress:========>                     27%] [Cov:================================>  93%][Progress:========>                     27%] [Cov:================================>  93%][Progress:=========>                    31%] [Cov:================================>  93%][Progress:==========>                   35%] [Cov:================================>  93%][Progress:==========>                   35%] [Cov:================================>  93%][Progress:============>                 40%] [Cov:================================>  93%][Progress:============>                 40%] [Cov:================================>  93%][Progress:============>                 40%] [Cov:================================>  93%][Progress:============>                 40%] [Cov:================================>  93%][Progress:============>                 40%] [Cov:================================>  94%][Progress:============>                 40%] [Cov:================================>  94%][Progress:============>                 40%] [Cov:================================>  94%][Progress:============>                 40%] [Cov:================================>  94%][Progress:============>                 40%] [Cov:================================>  94%][Progress:=============>                45%] [Cov:================================>  94%][Progress:===============>              50%] [Cov:================================>  94%][Progress:================>             54%] [Cov:================================>  94%][Progress:================>             54%] [Cov:================================>  94%][Progress:=================>            58%] [Cov:================================>  94%][Progress:=================>            58%] [Cov:================================>  94%][Progress:=================>            59%] [Cov:================================>  94%][Progress:==================>           63%] [Cov:================================>  94%][Progress:=====================>        71%] [Cov:================================>  94%][Progress:=====================>        71%] [Cov:================================>  94%][Progress:=====================>        71%] [Cov:================================>  93%][Progress:=====================>        72%] [Cov:================================>  93%][Progress:=====================>        72%] [Cov:================================>  93%][Progress:======================>       76%] [Cov:================================>  93%][Progress:======================>       76%] [Cov:================================>  93%][Progress:========================>     80%] [Cov:================================>  93%][Progress:=========================>    85%] [Cov:================================>  93%][Progress:=========================>    85%] [Cov:================================>  93%][Progress:=========================>    85%] [Cov:================================>  93%][Progress:=========================>    85%] [Cov:================================>  93%][Progress:=========================>    85%] [Cov:================================>  93%][Progress:=========================>    85%] [Cov:================================>  93%][Progress:=========================>    85%] [Cov:================================>  93%][Progress:=========================>    85%] [Cov:================================>  93%][Progress:===========================>  90%] [Cov:================================>  93%][Progress:===========================>  90%] [Cov:================================>  93%][Progress:============================> 94%] [Cov:================================>  93%][Progress:============================> 94%] [Cov:================================>  93%][Progress:============================> 94%] [Cov:================================>  93%][Progress:============================> 94%] [Cov:================================>  93%][Progress:============================> 94%] [Cov:================================>  93%][Progress:============================> 94%] [Cov:================================>  93%][Progress:============================> 95%] [Cov:================================>  93%][Progress:============================> 95%] [Cov:================================>  93%][Progress:============================> 95%] [Cov:================================>  93%][Progress:==============================100%] [Cov:================================>  93%]
+* Search finished after 125s and 76 generations, 35704 statements, best individual has fitness: 4.0
+* Minimizing test suite
+* Going to analyze the coverage criteria
+* Coverage analysis for criterion LINE
+* Coverage of criterion LINE: 100%
+* Total number of goals: 29
+* Number of covered goals: 29
+* Coverage analysis for criterion BRANCH
+* Coverage of criterion BRANCH: 100%
+* Total number of goals: 27
+* Number of covered goals: 27
+* Coverage analysis for criterion EXCEPTION
+* Coverage of criterion EXCEPTION: 100%
+* Total number of goals: 3
+* Number of covered goals: 3
+* Coverage analysis for criterion WEAKMUTATION
+* Coverage of criterion WEAKMUTATION: 99%
+* Total number of goals: 135
+* Number of covered goals: 134
+* Coverage analysis for criterion OUTPUT
+* Coverage of criterion OUTPUT: 100%
+* Total number of goals: 3
+* Number of covered goals: 3
+* Coverage analysis for criterion METHOD
+* Coverage of criterion METHOD: 100%
+* Total number of goals: 2
+* Number of covered goals: 2
+* Coverage analysis for criterion METHODNOEXCEPTION
+* Coverage of criterion METHODNOEXCEPTION: 100%
+* Total number of goals: 2
+* Number of covered goals: 2
+* Coverage analysis for criterion CBRANCH
+* Coverage of criterion CBRANCH: 100%
+* Total number of goals: 27
+* Number of covered goals: 27
+* Generated 10 tests with total length 45
+* Resulting test suite's coverage: 94% (average coverage for all fitness functions)
+* Generating assertions
+* Resulting test suite's mutation score: 73%
+* Compiling and checking tests
+* Writing tests to file
+* Writing JUnit test case 'WindowsLineEndingInputStream_ESTest' to /mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/evosuite_tests/M06
+* Done!
+
+* Computation finished

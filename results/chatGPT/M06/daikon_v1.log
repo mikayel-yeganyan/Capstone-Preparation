@@ -1,0 +1,68 @@
+Daikon version 5.9.0, released September 1, 2026; http://plse.cs.washington.edu/daikon.
+Reading declaration files Processing trace data; reading 1 dtrace file:
+
+No return from procedure observed 3 times.  Unmatched entries are ignored!
+Unterminated calls:
+  org.apache.commons.io.input.WindowsLineEndingInputStream.read() : 3 invocations
+End of report for procedures not returned from.  Unmatched entries are ignored!
+
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream:::OBJECT
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.WindowsLineEndingInputStream(java.io.InputStream, boolean):::ENTER
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.WindowsLineEndingInputStream(java.io.InputStream, boolean):::EXIT
+this.injectSlashLf == false
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.handleEos():::ENTER
+this.injectSlashLf == false
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.handleEos():::EXIT52
+return == -1
+orig(this) has only one value
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.handleEos():::EXIT56
+return == 13
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.handleEos():::EXIT61
+return == 10
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.handleEos():::EXIT63
+return == -1
+orig(this) has only one value
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.handleEos():::EXIT
+this.injectSlashLf == orig(this.injectSlashLf)
+this.injectSlashLf == false
+return one of { -1, 10, 13 }
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.read():::ENTER
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.read():::EXIT72
+this.injectSlashLf == orig(this.injectSlashLf)
+this.injectSlashLf == false
+return == 10
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.read():::EXIT76
+this.injectSlashLf == false
+return == 10
+orig(this) has only one value
+orig(this.injectSlashLf) == true
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.read():::EXIT86
+this.injectSlashLf == orig(this.injectSlashLf)
+this.injectSlashLf == false
+return one of { -1, 13 }
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.read():::EXIT90
+this.injectSlashLf == true
+return == 13
+orig(this) has only one value
+orig(this.injectSlashLf) == false
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.read():::EXIT92
+this.injectSlashLf == orig(this.injectSlashLf)
+this.injectSlashLf == false
+===========================================================================
+org.apache.commons.io.input.WindowsLineEndingInputStream.read():::EXIT
+Exiting Daikon.

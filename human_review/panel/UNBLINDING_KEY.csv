@@ -1,0 +1,13 @@
+pair_id,module_id,project,target_class,model
+P01,M11,commons.lang3,org.apache.commons.lang3.math.NumberUtils,chatGPT
+P02,M02,commons.io,org.apache.commons.io.input.CharSequenceInputStream,chatGPT
+P03,M04,commons.io,org.apache.commons.io.input.ObservableInputStream,deepseek
+P04,M12,commons.lang3,org.apache.commons.lang3.text.StrBuilder,chatGPT
+P05,M01,commons.io,org.apache.commons.io.ByteOrderMark,deepseek
+P06,M07,commons.lang3,org.apache.commons.lang3.time.DurationFormatUtils,claude
+P07,M05,commons.io,org.apache.commons.io.output.ThresholdingOutputStream,gemini
+P08,M08,commons.lang3,org.apache.commons.lang3.builder.EqualsBuilder,gemini
+P09,M10,commons.lang3,org.apache.commons.lang3.math.Fraction,gemini
+P10,M03,commons.io,org.apache.commons.io.IOUtils,deepseek
+P11,M09,commons.lang3,org.apache.commons.lang3.time.FastDateParser,claude
+P12,M06,commons.io,org.apache.commons.io.input.WindowsLineEndingInputStream,claude

@@ -1,0 +1,450 @@
+--- V1_legacy/EqualsBuilder.java
++++ V2_refactored/EqualsBuilder.java
+@@ -23,6 +23,7 @@
+ import java.util.HashSet;
+ import java.util.List;
+ import java.util.Set;
++import java.util.function.IntConsumer;
+ 
+ import org.apache.commons.lang3.ArrayUtils;
+ import org.apache.commons.lang3.ClassUtils;
+@@ -110,7 +111,7 @@
+ public class EqualsBuilder extends AbstractReflection implements Builder<Boolean> {
+ 
+     /**
+-     * Builds instances of CompareToBuilder.
++     * Builds instances of {@link EqualsBuilder}.
+      */
+     public static class Builder extends AbstractBuilder<Builder> {
+ 
+@@ -246,6 +247,7 @@
+      * (and non primitive wrapper) field types will be compared by
+      * {@link EqualsBuilder} recursively instead of invoking their
+      * {@code equals()} method. Leading to a deep reflection equals test.
++     * </p>
+      *
+      * <p>
+      * Note on graph shape: the internal registry that prevents infinite recursion on
+@@ -340,7 +342,7 @@
+      * </p>
+      *
+      * <p>
+-     * Transient members will be not be tested, as they are likely derived
++     * Transient members will not be tested, as they are likely derived
+      * fields, and not part of the value of the Object.
+      * </p>
+      *
+@@ -371,7 +373,7 @@
+      * </p>
+      *
+      * <p>
+-     * Transient members will be not be tested, as they are likely derived
++     * Transient members will not be tested, as they are likely derived
+      * fields, and not part of the value of the Object.
+      * </p>
+      *
+@@ -401,6 +403,25 @@
+     }
+ 
+     /**
++     * Resolves the most-derived common class between two non-null objects, or {@code null} if their types are unrelated.
++     *
++     * @param lhs The left-hand side object.
++     * @param rhs The right-hand side object.
++     * @return The leaf class to reflect on, or {@code null} if the objects are incompatible.
++     */
++    private static Class<?> resolveLeafClass(final Object lhs, final Object rhs) {
++        final Class<?> lhsClass = lhs.getClass();
++        final Class<?> rhsClass = rhs.getClass();
++        if (lhsClass.isInstance(rhs)) {
++            return rhsClass;
++        }
++        if (rhsClass.isInstance(lhs)) {
++            return lhsClass;
++        }
++        return null;
++    }
++
++    /**
+      * Unregisters the given object pair.
+      *
+      * <p>
+@@ -443,7 +464,7 @@
+         super(builder());
+         // set up default classes to bypass reflection for
+         bypassReflectionClasses = new ArrayList<>(1);
+-        bypassReflectionClasses.add(String.class); //hashCode field being lazy but not transient
++        bypassReflectionClasses.add(String.class); // hashCode field being lazy but not transient
+     }
+ 
+     private EqualsBuilder(final Builder builder) {
+@@ -451,17 +472,16 @@
+     }
+ 
+     /**
+-     * Test if two {@code booleans}s are equal.
++     * Test if two {@code boolean}s are equal.
+      *
+      * @param lhs  The left-hand side {@code boolean}
+      * @param rhs  The right-hand side {@code boolean}
+      * @return {@code this} instance.
+-      */
++     */
+     public EqualsBuilder append(final boolean lhs, final boolean rhs) {
+-        if (!isEquals) {
+-            return this;
+-        }
+-        isEquals = lhs == rhs;
++        if (isEquals) {
++            isEquals = lhs == rhs;
++        }
+         return this;
+     }
+ 
+@@ -485,10 +505,7 @@
+             setEquals(false);
+             return this;
+         }
+-        for (int i = 0; i < lhs.length && isEquals; ++i) {
+-            append(lhs[i], rhs[i]);
+-        }
+-        return this;
++        return appendElements(lhs.length, i -> append(lhs[i], rhs[i]));
+     }
+ 
+     /**
+@@ -525,10 +542,7 @@
+             setEquals(false);
+             return this;
+         }
+-        for (int i = 0; i < lhs.length && isEquals; ++i) {
+-            append(lhs[i], rhs[i]);
+-        }
+-        return this;
++        return appendElements(lhs.length, i -> append(lhs[i], rhs[i]));
+     }
+ 
+     /**
+@@ -565,15 +579,12 @@
+             setEquals(false);
+             return this;
+         }
+-        for (int i = 0; i < lhs.length && isEquals; ++i) {
+-            append(lhs[i], rhs[i]);
+-        }
+-        return this;
++        return appendElements(lhs.length, i -> append(lhs[i], rhs[i]));
+     }
+ 
+     /**
+      * Test if two {@code double}s are equal by testing that the
+-     * pattern of bits returned by {@code doubleToLong} are equal.
++     * pattern of bits returned by {@code doubleToLongBits} are equal.
+      *
+      * <p>
+      * This handles NaNs, Infinities, and {@code -0.0}.
+@@ -615,15 +626,12 @@
+             setEquals(false);
+             return this;
+         }
+-        for (int i = 0; i < lhs.length && isEquals; ++i) {
+-            append(lhs[i], rhs[i]);
+-        }
+-        return this;
++        return appendElements(lhs.length, i -> append(lhs[i], rhs[i]));
+     }
+ 
+     /**
+      * Test if two {@code float}s are equal by testing that the
+-     * pattern of bits returned by doubleToLong are equal.
++     * pattern of bits returned by {@code floatToIntBits} are equal.
+      *
+      * <p>
+      * This handles NaNs, Infinities, and {@code -0.0}.
+@@ -665,10 +673,7 @@
+             setEquals(false);
+             return this;
+         }
+-        for (int i = 0; i < lhs.length && isEquals; ++i) {
+-            append(lhs[i], rhs[i]);
+-        }
+-        return this;
++        return appendElements(lhs.length, i -> append(lhs[i], rhs[i]));
+     }
+ 
+     /**
+@@ -705,19 +710,14 @@
+             setEquals(false);
+             return this;
+         }
+-        for (int i = 0; i < lhs.length && isEquals; ++i) {
+-            append(lhs[i], rhs[i]);
+-        }
+-        return this;
++        return appendElements(lhs.length, i -> append(lhs[i], rhs[i]));
+     }
+ 
+     /**
+      * Test if two {@code long}s are equal.
+      *
+-     * @param lhs
+-     *                  the left-hand side {@code long}
+-     * @param rhs
+-     *                  the right-hand side {@code long}
++     * @param lhs  the left-hand side {@code long}
++     * @param rhs  the right-hand side {@code long}
+      * @return {@code this} instance.
+      */
+     public EqualsBuilder append(final long lhs, final long rhs) {
+@@ -747,18 +747,14 @@
+             setEquals(false);
+             return this;
+         }
+-        for (int i = 0; i < lhs.length && isEquals; ++i) {
+-            append(lhs[i], rhs[i]);
+-        }
+-        return this;
++        return appendElements(lhs.length, i -> append(lhs[i], rhs[i]));
+     }
+ 
+     /**
+      * Test if two {@link Object}s are equal using either
+-     * #{@link #reflectionAppend(Object, Object)}, if object are non
+-     * primitives (or wrapper of primitives) or if field {@code testRecursive}
+-     * is set to {@code false}. Otherwise, using their
+-     * {@code equals} method.
++     * {@link #reflectionAppend(Object, Object)}, if objects are non-primitives
++     * (or wrappers of primitives) and {@code testRecursive} is set to
++     * {@code true}, or their {@code equals} method otherwise.
+      *
+      * @param lhs  The left-hand side object
+      * @param rhs  The right-hand side object
+@@ -774,11 +770,9 @@
+         }
+         final Class<?> lhsClass = lhs.getClass();
+         if (lhsClass.isArray()) {
+-            // factor out array case in order to keep method small enough
+-            // to be inlined
++            // factor out array case in order to keep method small enough to be inlined
+             appendArray(lhs, rhs);
+-        } else // The simple case, not an array, just test the element
+-        if (testRecursive && !ClassUtils.isPrimitiveOrWrapper(lhsClass)) {
++        } else if (testRecursive && !ClassUtils.isPrimitiveOrWrapper(lhsClass)) {
+             reflectionAppend(lhs, rhs);
+         } else {
+             isEquals = lhs.equals(rhs);
+@@ -816,10 +810,7 @@
+                 setEquals(false);
+                 return this;
+             }
+-            for (int i = 0; i < lhs.length && isEquals; ++i) {
+-                append(lhs[i], rhs[i]);
+-            }
+-            return this;
++            return appendElements(lhs.length, i -> append(lhs[i], rhs[i]));
+         } finally {
+             unregister(lhs, rhs);
+         }
+@@ -859,10 +850,7 @@
+             setEquals(false);
+             return this;
+         }
+-        for (int i = 0; i < lhs.length && isEquals; ++i) {
+-            append(lhs[i], rhs[i]);
+-        }
+-        return this;
++        return appendElements(lhs.length, i -> append(lhs[i], rhs[i]));
+     }
+ 
+     /**
+@@ -873,26 +861,26 @@
+      */
+     private void appendArray(final Object lhs, final Object rhs) {
+         // First we compare different dimensions, for example: a boolean[][] to a boolean[]
+-        // then we 'Switch' on type of array, to dispatch to the correct handler
+-        // This handles multidimensional arrays of the same depth
++        // then we dispatch on type of array to the correct handler.
++        // This handles multidimensional arrays of the same depth.
+         if (lhs.getClass() != rhs.getClass()) {
+             setEquals(false);
+-        } else if (lhs instanceof long[]) {
+-            append((long[]) lhs, (long[]) rhs);
+-        } else if (lhs instanceof int[]) {
+-            append((int[]) lhs, (int[]) rhs);
+-        } else if (lhs instanceof short[]) {
+-            append((short[]) lhs, (short[]) rhs);
+-        } else if (lhs instanceof char[]) {
+-            append((char[]) lhs, (char[]) rhs);
+-        } else if (lhs instanceof byte[]) {
+-            append((byte[]) lhs, (byte[]) rhs);
+-        } else if (lhs instanceof double[]) {
+-            append((double[]) lhs, (double[]) rhs);
+-        } else if (lhs instanceof float[]) {
+-            append((float[]) lhs, (float[]) rhs);
+-        } else if (lhs instanceof boolean[]) {
+-            append((boolean[]) lhs, (boolean[]) rhs);
++        } else if (lhs instanceof long[] lhsArray && rhs instanceof long[] rhsArray) {
++            append(lhsArray, rhsArray);
++        } else if (lhs instanceof int[] lhsArray && rhs instanceof int[] rhsArray) {
++            append(lhsArray, rhsArray);
++        } else if (lhs instanceof short[] lhsArray && rhs instanceof short[] rhsArray) {
++            append(lhsArray, rhsArray);
++        } else if (lhs instanceof char[] lhsArray && rhs instanceof char[] rhsArray) {
++            append(lhsArray, rhsArray);
++        } else if (lhs instanceof byte[] lhsArray && rhs instanceof byte[] rhsArray) {
++            append(lhsArray, rhsArray);
++        } else if (lhs instanceof double[] lhsArray && rhs instanceof double[] rhsArray) {
++            append(lhsArray, rhsArray);
++        } else if (lhs instanceof float[] lhsArray && rhs instanceof float[] rhsArray) {
++            append(lhsArray, rhsArray);
++        } else if (lhs instanceof boolean[] lhsArray && rhs instanceof boolean[] rhsArray) {
++            append(lhsArray, rhsArray);
+         } else {
+             // Not an array of primitives
+             append((Object[]) lhs, (Object[]) rhs);
+@@ -900,6 +888,20 @@
+     }
+ 
+     /**
++     * Appends array elements up to {@code length} while {@code isEquals} remains {@code true}.
++     *
++     * @param length          The number of elements to compare.
++     * @param elementAppender Consumer accepting the current element index.
++     * @return {@code this} instance.
++     */
++    private EqualsBuilder appendElements(final int length, final IntConsumer elementAppender) {
++        for (int i = 0; i < length && isEquals; ++i) {
++            elementAppender.accept(i);
++        }
++        return this;
++    }
++
++    /**
+      * Includes the result of the superclass's equality check.
+      * <p>
+      * Passing {@code false} makes {@link #isEquals()} return {@code false}. Passing {@code true} leaves the current result unchanged.
+@@ -918,10 +920,9 @@
+      * @since 2.0
+      */
+     public EqualsBuilder appendSuper(final boolean superEquals) {
+-        if (!isEquals) {
+-            return this;
+-        }
+-        isEquals = superEquals;
++        if (isEquals) {
++            isEquals = superEquals;
++        }
+         return this;
+     }
+ 
+@@ -936,7 +937,19 @@
+      */
+     @Override
+     public Boolean build() {
+-        return Boolean.valueOf(isEquals());
++        return isEquals();
++    }
++
++    /**
++     * Tests whether either of the given classes is configured to bypass reflection-based comparison.
++     *
++     * @param lhsClass The left-hand side class.
++     * @param rhsClass The right-hand side class.
++     * @return {@code true} if reflection should be bypassed.
++     */
++    private boolean isBypassed(final Class<?> lhsClass, final Class<?> rhsClass) {
++        return bypassReflectionClasses != null
++            && (bypassReflectionClasses.contains(lhsClass) || bypassReflectionClasses.contains(rhsClass));
+     }
+ 
+     /**
+@@ -949,7 +962,7 @@
+     }
+ 
+     /**
+-     * Tests if two {@code objects} by using reflection.
++     * Tests if two {@code objects} are equal by using reflection.
+      *
+      * <p>
+      * It uses {@code AccessibleObject.setAccessible} to gain access to private
+@@ -997,22 +1010,8 @@
+         // class or in classes between the leaf and root.
+         // If we are not testing transients or a subclass has no ivars,
+         // then a subclass can test equals to a superclass.
+-        final Class<?> lhsClass = lhs.getClass();
+-        final Class<?> rhsClass = rhs.getClass();
+-        Class<?> testClass;
+-        if (lhsClass.isInstance(rhs)) {
+-            testClass = lhsClass;
+-            if (!rhsClass.isInstance(lhs)) {
+-                // rhsClass is a subclass of lhsClass
+-                testClass = rhsClass;
+-            }
+-        } else if (rhsClass.isInstance(lhs)) {
+-            testClass = rhsClass;
+-            if (!lhsClass.isInstance(rhs)) {
+-                // lhsClass is a subclass of rhsClass
+-                testClass = lhsClass;
+-            }
+-        } else {
++        Class<?> testClass = resolveLeafClass(lhs, rhs);
++        if (testClass == null) {
+             // The two classes are not related.
+             isEquals = false;
+             return this;
+@@ -1020,8 +1019,8 @@
+         try {
+             if (testClass.isArray()) {
+                 append(lhs, rhs);
+-            } else // If either class is being excluded, call normal object equals method on lhsClass.
+-            if (bypassReflectionClasses != null && (bypassReflectionClasses.contains(lhsClass) || bypassReflectionClasses.contains(rhsClass))) {
++            } else if (isBypassed(lhs.getClass(), rhs.getClass())) {
++                // If either class is being excluded, call normal object equals method on lhsClass.
+                 isEquals = lhs.equals(rhs);
+             } else {
+                 reflectionAppend(lhs, rhs, testClass);
+@@ -1055,17 +1054,12 @@
+         }
+         try {
+             register(lhs, rhs);
+-            final Field[] fields = clazz.getDeclaredFields();
+-            for (int i = 0; i < fields.length && isEquals; i++) {
+-                final Field field = fields[i];
+-                if (!ArrayUtils.contains(excludeFields, field.getName())
+-                    && !field.getName().contains("$")
+-                    && (testTransients || !Modifier.isTransient(field.getModifiers()))
+-                    && !Modifier.isStatic(field.getModifiers())
+-                    && !field.isAnnotationPresent(EqualsExclude.class)) {
+-                    if (setAccessible(field)) {
+-                        append(Reflection.getUnchecked(field, lhs), Reflection.getUnchecked(field, rhs));
+-                    }
++            for (final Field field : clazz.getDeclaredFields()) {
++                if (!isEquals) {
++                    break;
++                }
++                if (shouldTestField(field) && setAccessible(field)) {
++                    append(Reflection.getUnchecked(field, lhs), Reflection.getUnchecked(field, rhs));
+                 }
+             }
+         } finally {
+@@ -1169,4 +1163,19 @@
+         this.testTransients = testTransients;
+         return this;
+     }
+-}
++
++    /**
++     * Tests whether the given field should be included in reflective equality comparison.
++     *
++     * @param field The field to evaluate.
++     * @return {@code true} if the field should be tested.
++     */
++    private boolean shouldTestField(final Field field) {
++        final int modifiers = field.getModifiers();
++        return !ArrayUtils.contains(excludeFields, field.getName())
++            && !field.getName().contains("$")
++            && (testTransients || !Modifier.isTransient(modifiers))
++            && !Modifier.isStatic(modifiers)
++            && !field.isAnnotationPresent(EqualsExclude.class);
++    }
++}

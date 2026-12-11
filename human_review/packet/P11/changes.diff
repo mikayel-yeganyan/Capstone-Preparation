@@ -1,0 +1,303 @@
+--- V1_legacy/FastDateParser.java
++++ V2_refactored/FastDateParser.java
+@@ -125,22 +125,13 @@
+          */
+         @Override
+         void setCalendar(final FastDateParser parser, final Calendar calendar, final String value) {
+-            String lowerCase = value.toLowerCase(locale);
+-            Integer iVal = lKeyValues.get(lowerCase);
+-            if (iVal == null) {
+-                // match missing the optional trailing period
+-                iVal = lKeyValues.get(lowerCase + '.');
+-            }
++            Integer iVal = lookupAllowingTrailingPeriod(lKeyValues, value.toLowerCase(locale));
+             if (iVal == null) {
+                 // The regex matches case-insensitively via Unicode case folding ("(?iu)"), which is a
+                 // wider equivalence than the toLowerCase(locale) fold used to build the key map; retry
+                 // with the root-locale fold so that, for example, ASCII input under locales with
+                 // special casing rules still resolves to the same key.
+-                lowerCase = value.toLowerCase(Locale.ROOT);
+-                iVal = lKeyValues.get(lowerCase);
+-                if (iVal == null) {
+-                    iVal = lKeyValues.get(lowerCase + '.');
+-                }
++                iVal = lookupAllowingTrailingPeriod(lKeyValues, value.toLowerCase(Locale.ROOT));
+             }
+             if (iVal == null) {
+                 // Converted to a parse failure by PatternStrategy.parse instead of surfacing as an
+@@ -667,17 +658,13 @@
+             if (tz != null) {
+                 calendar.setTimeZone(tz);
+             } else {
+-                TzInfo tzInfo = tzNames.get(timeZone);
++                final TzInfo tzInfo = lookupAllowingTrailingPeriod(tzNames, timeZone);
+                 if (tzInfo == null) {
+-                    // match missing the optional trailing period
+-                    tzInfo = tzNames.get(timeZone + '.');
+-                    if (tzInfo == null) {
+-                        // Converted to a parse failure by PatternStrategy.parse instead of surfacing as an
+-                        // undeclared IllegalStateException; the message is bounded by the matched input
+-                        // (no dump of the entire time zone name table).
+-                        throw new IllegalArgumentException(
+-                                String.format("Can't find time zone '%s' (%d chars)", timeZone, timeZone.length()));
+-                    }
++                    // Converted to a parse failure by PatternStrategy.parse instead of surfacing as an
++                    // undeclared IllegalStateException; the message is bounded by the matched input
++                    // (no dump of the entire time zone name table).
++                    throw new IllegalArgumentException(
++                            String.format("Can't find time zone '%s' (%d chars)", timeZone, timeZone.length()));
+                 }
+                 calendar.set(Calendar.DST_OFFSET, tzInfo.dstOffset);
+                 calendar.set(Calendar.ZONE_OFFSET, tzInfo.zone.getRawOffset());
+@@ -928,33 +915,40 @@
+         return dayOfWeek >= Calendar.SUNDAY && dayOfWeek <= Calendar.SATURDAY;
+     }
+ 
++    /**
++     * Characters that must be backslash-escaped to appear literally in a regex alternative built from a locale
++     * display name.
++     */
++    private static final String REGEX_METACHARACTERS = "\\^$.|?*+()[{";
++
+     private static StringBuilder simpleQuote(final StringBuilder sb, final String value) {
+         for (int i = 0; i < value.length(); ++i) {
+             final char c = value.charAt(i);
+-            switch (c) {
+-            case '\\':
+-            case '^':
+-            case '$':
+-            case '.':
+-            case '|':
+-            case '?':
+-            case '*':
+-            case '+':
+-            case '(':
+-            case ')':
+-            case '[':
+-            case '{':
++            if (REGEX_METACHARACTERS.indexOf(c) >= 0) {
+                 sb.append('\\');
+-                // falls-through
+-            default:
+-                sb.append(c);
+-            }
++            }
++            sb.append(c);
+         }
+         if (sb.charAt(sb.length() - 1) == '.') {
+             // trailing '.' is optional
+             sb.append('?');
+         }
+         return sb;
++    }
++
++    /**
++     * Looks up {@code key} in {@code map}, retrying with an optional trailing period if the exact key is absent.
++     * Several locale-driven lookups (month/day/AM-PM display names, time zone names) accept a matched display
++     * name with its trailing period stripped, so this lookup is shared by every strategy that builds its regex
++     * from {@link #simpleQuote(StringBuilder, String)}.
++     *
++     * @param map The map to search.
++     * @param key The key as matched, without any added trailing period.
++     * @return The mapped value, or {@code null} if neither {@code key} nor {@code key + '.'} is present.
++     */
++    private static <V> V lookupAllowingTrailingPeriod(final Map<String, V> map, final String key) {
++        final V value = map.get(key);
++        return value != null ? value : map.get(key + '.');
+     }
+ 
+     /**
+@@ -1076,17 +1070,14 @@
+      */
+     @Override
+     public boolean equals(final Object obj) {
+-        if (!(obj instanceof FastDateParser)) {
++        if (!(obj instanceof FastDateParser other)) {
+             return false;
+         }
+-        final FastDateParser other = (FastDateParser) obj;
+         return pattern.equals(other.pattern) && timeZone.equals(other.timeZone) && locale.equals(other.locale);
+     }
+ 
+-    /*
+-     * (non-Javadoc)
+-     *
+-     * @see org.apache.commons.lang3.time.DateParser#getLocale()
++    /**
++     * {@inheritDoc}
+      */
+     @Override
+     public Locale getLocale() {
+@@ -1106,10 +1097,8 @@
+                         : new CaseInsensitiveTextStrategy(field, definingCalendar, locale));
+     }
+ 
+-    /*
+-     * (non-Javadoc)
+-     *
+-     * @see org.apache.commons.lang3.time.DateParser#getPattern()
++    /**
++     * {@inheritDoc}
+      */
+     @Override
+     public String getPattern() {
+@@ -1129,44 +1118,43 @@
+      * @return The Strategy that will handle parsing for the field
+      */
+     private Strategy getStrategy(final char f, final int width, final Calendar definingCalendar) {
+-        switch (f) {
++        return switch (f) {
+         case 'D':
+-            return DAY_OF_YEAR_STRATEGY;
++            yield DAY_OF_YEAR_STRATEGY;
+         case 'E':
+-            return getLocaleSpecificStrategy(Calendar.DAY_OF_WEEK, definingCalendar);
++            yield getLocaleSpecificStrategy(Calendar.DAY_OF_WEEK, definingCalendar);
+         case 'F':
+-            return DAY_OF_WEEK_IN_MONTH_STRATEGY;
++            yield DAY_OF_WEEK_IN_MONTH_STRATEGY;
+         case 'G':
+-            return getLocaleSpecificStrategy(Calendar.ERA, definingCalendar);
++            yield getLocaleSpecificStrategy(Calendar.ERA, definingCalendar);
+         case 'H': // Hour in day (0-23)
+-            return HOUR_OF_DAY_STRATEGY;
++            yield HOUR_OF_DAY_STRATEGY;
+         case 'K': // Hour in am/pm (0-11)
+-            return HOUR_STRATEGY;
+-        case 'M':
+-        case 'L':
+-            return width >= 3 ? getLocaleSpecificStrategy(Calendar.MONTH, definingCalendar) : NUMBER_MONTH_STRATEGY;
++            yield HOUR_STRATEGY;
++        case 'M', 'L':
++            yield width >= 3 ? getLocaleSpecificStrategy(Calendar.MONTH, definingCalendar) : NUMBER_MONTH_STRATEGY;
+         case 'S':
+-            return MILLISECOND_STRATEGY;
++            yield MILLISECOND_STRATEGY;
+         case 'W':
+-            return WEEK_OF_MONTH_STRATEGY;
++            yield WEEK_OF_MONTH_STRATEGY;
+         case 'a':
+-            return getLocaleSpecificStrategy(Calendar.AM_PM, definingCalendar);
++            yield getLocaleSpecificStrategy(Calendar.AM_PM, definingCalendar);
+         case 'd':
+-            return DAY_OF_MONTH_STRATEGY;
++            yield DAY_OF_MONTH_STRATEGY;
+         case 'h': // Hour on a 12-hour clock (1-12); noon and midnight are 12, not 0.
+-            return HOUR12_STRATEGY;
++            yield HOUR12_STRATEGY;
+         case 'k': // Hour on a 24-hour clock (1-24); midnight is 24, not 0.
+-            return HOUR24_OF_DAY_STRATEGY;
++            yield HOUR24_OF_DAY_STRATEGY;
+         case 'm':
+-            return MINUTE_STRATEGY;
++            yield MINUTE_STRATEGY;
+         case 's':
+-            return SECOND_STRATEGY;
++            yield SECOND_STRATEGY;
+         case 'u':
+-            return DAY_OF_WEEK_STRATEGY;
++            yield DAY_OF_WEEK_STRATEGY;
+         case 'w':
+-            return WEEK_OF_YEAR_STRATEGY;
++            yield WEEK_OF_YEAR_STRATEGY;
+         case 'y':
+-            return width > 2 ? LITERAL_YEAR_STRATEGY : ABBREVIATED_YEAR_STRATEGY;
++            yield yearStrategy(width);
+         case 'Y':
+             // Week year: the number is parsed like a year (including the two-digit-century adjustment,
+             // as SimpleDateFormat does for 'YY'), but it must be resolved through the calendar's
+@@ -1176,30 +1164,40 @@
+             // calendar does not support week dates, the value falls back to Calendar.YEAR, exactly
+             // like FastDatePrinter's fallback.
+             weekYear = true;
+-            return width > 2 ? LITERAL_YEAR_STRATEGY : ABBREVIATED_YEAR_STRATEGY;
++            yield yearStrategy(width);
+         case 'X':
+-            return ISO8601TimeZoneStrategy.getStrategy(width);
++            yield ISO8601TimeZoneStrategy.getStrategy(width);
+         case 'Z':
+             if (width == 2) {
+-                return ISO8601TimeZoneStrategy.ISO_8601_3_STRATEGY;
+-            }
+-            if (width >= 3) {
++                yield ISO8601TimeZoneStrategy.ISO_8601_3_STRATEGY;
++            } else if (width >= 3) {
+                 // FastDatePrinter formats three or more 'Z' as the ISO 8601 extended offset "+hh:mm", so parsing
+                 // 'Z' must accept that form as well. 'z' keeps exact SimpleDateFormat parity and rejects it.
+-                return TimeZoneStrategy.getIsoExtendedStrategy(locale);
+-            }
+-            // falls-through
++                yield TimeZoneStrategy.getIsoExtendedStrategy(locale);
++            } else {
++                // A single 'Z' keeps exact SimpleDateFormat parity with 'z', below.
++                yield getLocaleSpecificStrategy(Calendar.ZONE_OFFSET, definingCalendar);
++            }
+         case 'z':
+-            return getLocaleSpecificStrategy(Calendar.ZONE_OFFSET, definingCalendar);
++            yield getLocaleSpecificStrategy(Calendar.ZONE_OFFSET, definingCalendar);
+         default:
+             throw new IllegalArgumentException("Format '" + f + "' not supported");
+-        }
+-    }
+-
+-    /*
+-     * (non-Javadoc)
+-     *
+-     * @see org.apache.commons.lang3.time.DateParser#getTimeZone()
++        };
++    }
++
++    /**
++     * Chooses the strategy for a {@code 'y'} or {@code 'Y'} pattern letter: a literal year for three or more
++     * letters, otherwise a two-digit year subject to the century adjustment in {@link #adjustYear(int)}.
++     *
++     * @param width The number of consecutive pattern letters.
++     * @return The year-parsing strategy for that width.
++     */
++    private static Strategy yearStrategy(final int width) {
++        return width > 2 ? LITERAL_YEAR_STRATEGY : ABBREVIATED_YEAR_STRATEGY;
++    }
++
++    /**
++     * {@inheritDoc}
+      */
+     @Override
+     public TimeZone getTimeZone() {
+@@ -1234,10 +1232,8 @@
+         }
+     }
+ 
+-    /*
+-     * (non-Javadoc)
+-     *
+-     * @see org.apache.commons.lang3.time.DateParser#parse(String)
++    /**
++     * {@inheritDoc}
+      */
+     @Override
+     public Date parse(final String source) throws ParseException {
+@@ -1308,20 +1304,16 @@
+         return true;
+     }
+ 
+-    /*
+-     * (non-Javadoc)
+-     *
+-     * @see org.apache.commons.lang3.time.DateParser#parseObject(String)
++    /**
++     * {@inheritDoc}
+      */
+     @Override
+     public Object parseObject(final String source) throws ParseException {
+         return parse(source);
+     }
+ 
+-    /*
+-     * (non-Javadoc)
+-     *
+-     * @see org.apache.commons.lang3.time.DateParser#parseObject(String, java.text.ParsePosition)
++    /**
++     * {@inheritDoc}
+      */
+     @Override
+     public Object parseObject(final String source, final ParsePosition pos) {

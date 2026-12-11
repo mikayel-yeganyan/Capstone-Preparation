@@ -1,0 +1,77 @@
+--- V1_legacy/WindowsLineEndingInputStream.java
++++ V2_refactored/WindowsLineEndingInputStream.java
+@@ -30,12 +30,16 @@
+  */
+ public class WindowsLineEndingInputStream extends AbstractLineEndingInputStream {
+ 
+-    private boolean injectSlashLf;
++    /**
++     * True when a bare LF was just read and replaced by CR, so the next call to {@link #read()} must emit the LF half
++     * of the CRLF pair.
++     */
++    private boolean pendingLineFeed;
+ 
+     /**
+      * Constructs an input stream that filters another stream.
+      *
+-     * @param in                        The input stream to wrap.
++     * @param in            The input stream to wrap.
+      * @param lineFeedAtEos true to ensure that the stream ends with CRLF.
+      */
+     public WindowsLineEndingInputStream(final InputStream in, final boolean lineFeedAtEos) {
+@@ -44,6 +48,10 @@
+ 
+     /**
+      * Handles the end of stream condition.
++     * <p>
++     * When {@code lineFeedAtEos} is set, emits the missing parts of a trailing CRLF: first CR (unless the stream already
++     * ended with CR or LF), then LF (unless the stream already ended with LF), and finally EOF.
++     * </p>
+      *
+      * @return The next char to output to the stream.
+      */
+@@ -52,10 +60,12 @@
+             return EOF;
+         }
+         if (!atSlashLf && !atSlashCr) {
++            // Stream did not end with a line break: emit CR first.
+             atSlashCr = true;
+             return CR;
+         }
+         if (!atSlashLf) {
++            // Stream ended with CR (original or emitted): emit the closing LF.
+             atSlashCr = false;
+             atSlashLf = true;
+             return LF;
+@@ -71,22 +81,22 @@
+         if (atEos) {
+             return handleEos();
+         }
+-        if (injectSlashLf) {
+-            injectSlashLf = false;
++        if (pendingLineFeed) {
++            pendingLineFeed = false;
+             return LF;
+         }
+-        final boolean prevWasSlashR = atSlashCr;
++        final boolean previousWasCr = atSlashCr;
+         final int target = in.read();
+         atEos = target == EOF;
+-        if (!atEos) {
+-            atSlashCr = target == CR;
+-            atSlashLf = target == LF;
+-        }
+         if (atEos) {
+             return handleEos();
+         }
+-        if (target == LF && !prevWasSlashR) {
+-            injectSlashLf = true;
++        atSlashCr = target == CR;
++        atSlashLf = target == LF;
++        final boolean isBareLf = target == LF && !previousWasCr;
++        if (isBareLf) {
++            // Convert a lone LF to CRLF: emit CR now and LF on the next call.
++            pendingLineFeed = true;
+             return CR;
+         }
+         return target;

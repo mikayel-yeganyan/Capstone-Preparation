@@ -1,0 +1,59 @@
+Refactoring CharSequenceInputStream
+The module is already reasonably structured and has a clear responsibility: encoding a CharSequence into bytes and exposing those bytes through InputStream. It does not need a major redesign.
+
+The most valuable refactoring is extracting repeated buffer operations and encoding-state reset logic into small private methods, while keeping the encoder lifecycle, stream state, and public API intact.
+1. Code smells identified
+Code smell	Location	Proposed improvement
+Repeated buffer-management logic	read(byte[], int, int) and skipBytes(long)	Extract helpers for consuming buffered bytes
+Duplicated reset logic	Constructor recovery and reset()	Extract resetEncodingState()
+Repeated EOF condition	read(), bulk read, skip	Extract atEndOfStream()
+Long methods with mixed responsibilities	Bulk read and skip loops	Delegate buffer consumption to focused helpers
+Verbose state manipulation	Encoding and buffer operations	Reduce unnecessary this. qualifiers where clarity is unaffected
+State complexity	Encoder lifecycle flags	Keep the state flags, but make repeated transitions easier to follow
+
+Important: The multiple encoder state flags are not necessarily a code smell that should be eliminated. They represent distinct stages of encoding and flushing, and combining them could risk changing behavior for stateful charsets.
+2. Refactoring implemented
+The refactoring is deliberately conservative.
+New helper methods
+- resetEncodingState() — centralizes encoder reset and buffer initialization.
+- atEndOfStream() — centralizes the EOF condition.
+- readBufferedBytes(...) — reads bytes from the buffer and updates the stream position.
+- skipBufferedBytes(...) — advances the buffer and updates the stream position.
+Refactored methods
+- Constructor — uses the shared encoding reset helper for its exception recovery path.
+- fillBuffer() — simplified buffer and encoder references.
+- read() — uses the shared EOF check.
+- read(byte[], int, int) — delegates buffer consumption and EOF checks.
+- reset() — uses the shared encoding-state reset helper.
+- skipBytes(long) — delegates buffered-byte skipping and EOF detection.
+3. Refactored source file
+CharSequenceInputStream-refactored.java
+Refactored Java source — original public API and behavior intended to remain unchanged.
+
+Download the refactored Java source
+
+4. Behavior preservation
+The refactoring retains:
+- All public constructors, methods, and the Builder API.
+- Charset and CharsetEncoder behavior.
+- Encoding replacement behavior.
+- Buffer sizing and encoding/flush lifecycle.
+- read(), bulk reads, skip(), available(), mark(), and reset() behavior.
+- Closed-stream behavior.
+- Existing exception handling and exception messages.
+- Existing edge cases, including zero-length reads and mark/reset replay.
+No new dependencies or public API changes were introduced.
+5. Summary
+Aspect	Result
+Readability	Improved
+Duplication	Reduced
+Method responsibilities	More focused
+Coupling	No new coupling
+Complexity	Reduced locally
+Public API	Preserved
+Business/functional logic	Intended to be preserved
+Dependencies	Unchanged
+
+This is a focused refactoring rather than a redesign. It avoids introducing abstractions, classes, or patterns that would add complexity to a relatively small stream implementation.
+
+I have not executed the project's test suite or performed a compilation against Apache Commons IO's full dependency setup, so functional equivalence should still be validated with the existing tests—especially encoding, stateful charset, buffer-boundary, and mark/reset tests.

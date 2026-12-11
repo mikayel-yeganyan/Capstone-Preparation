@@ -1,0 +1,4 @@
+M01 v1 BomSubclassEqualsWitness: BASE_EQUALS_SUB=true SUB_EQUALS_BASE=true BASE_EQUALS_COPY=true
+M01 v2/deepseek BomSubclassEqualsWitness: BASE_EQUALS_SUB=false SUB_EQUALS_BASE=false BASE_EQUALS_COPY=true
+M03 v1 SkipScratchReentrancyWitness: SKIPPED=100 READ_CALLS=1 ALIASED=false
+M03 v2/deepseek SkipScratchReentrancyWitness: SKIPPED=100 READ_CALLS=1 ALIASED=true

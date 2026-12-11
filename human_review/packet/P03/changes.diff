@@ -1,0 +1,129 @@
+--- V1_legacy/ObservableInputStream.java
++++ V2_refactored/ObservableInputStream.java
+@@ -26,6 +26,7 @@
+ 
+ import org.apache.commons.io.IOUtils;
+ import org.apache.commons.io.function.IOConsumer;
++import org.apache.commons.io.function.IOSupplier;
+ 
+ /**
+  * The {@link ObservableInputStream} allows, that an InputStream may be consumed by other receivers, apart from the
+@@ -249,7 +250,7 @@
+     }
+ 
+     /**
+-     * Notifies the observers by invoking {@link Observer#finished()}.
++     * Notifies the observers by invoking {@link Observer#closed()}.
+      *
+      * @throws IOException Some observer has thrown an exception, which is being passed down.
+      */
+@@ -258,7 +259,7 @@
+     }
+ 
+     /**
+-     * Notifies the observers by invoking {@link Observer#data(int)} with the given arguments.
++     * Notifies the observers by invoking {@link Observer#data(int)} with the given argument.
+      *
+      * @param value Passed to the observers.
+      * @throws IOException Some observer has thrown an exception, which is being passed down.
+@@ -299,7 +300,20 @@
+         forEachObserver(Observer::finished);
+     }
+ 
+-    private void notify(final byte[] buffer, final int offset, final int result, final IOException ioe) throws IOException {
++    /**
++     * Dispatches the outcome of a single read operation to the observers.
++     *
++     * <p>This is the single point through which all {@code read} variants report their result, so that error, EOF,
++     * and data notifications stay consistent. On error, observers are notified and the exception is rethrown.</p>
++     *
++     * @param buffer the destination buffer (may be ignored for the single-byte read).
++     * @param offset the offset within {@code buffer}.
++     * @param result the value returned by the underlying stream, or {@code 0} if {@code ioe} is set.
++     * @param ioe the exception thrown by the underlying stream, or {@code null}.
++     * @throws IOException the original {@code ioe}, if any, or whatever an observer throws.
++     */
++    private void notifyRead(final byte[] buffer, final int offset, final int result, final IOException ioe)
++            throws IOException {
+         if (ioe != null) {
+             noteError(ioe);
+             throw ioe;
+@@ -307,54 +321,54 @@
+         if (result == EOF) {
+             noteFinished();
+         } else if (result > 0) {
+-            noteDataBytes(buffer, offset, result);
++            // For the single-byte read(), buffer is null; the offset is irrelevant and result is the byte value.
++            if (buffer == null) {
++                noteDataByte(result);
++            } else {
++                noteDataBytes(buffer, offset, result);
++            }
+         }
+     }
+ 
+     @Override
+     public int read() throws IOException {
+-        int result = 0;
++        int result;
+         IOException ioe = null;
+         try {
+             result = super.read();
+         } catch (final IOException ex) {
+             ioe = ex;
+-        }
+-        if (ioe != null) {
+-            noteError(ioe);
+-            throw ioe;
+-        }
+-        if (result == EOF) {
+-            noteFinished();
+-        } else {
+-            noteDataByte(result);
+-        }
++            result = 0; // unused; assigned only to satisfy the compiler's definite-assignment analysis
++        }
++        notifyRead(null, 0, result, ioe);
+         return result;
+     }
+ 
+     @Override
+     public int read(final byte[] buffer) throws IOException {
+-        int result = 0;
++        int result;
+         IOException ioe = null;
+         try {
+             result = super.read(buffer);
+         } catch (final IOException ex) {
+             ioe = ex;
+-        }
+-        notify(buffer, 0, result, ioe);
++            result = 0;
++        }
++        notifyRead(buffer, 0, result, ioe);
+         return result;
+     }
+ 
+     @Override
+     public int read(final byte[] buffer, final int offset, final int length) throws IOException {
+-        int result = 0;
++        int result;
+         IOException ioe = null;
+         try {
+             result = super.read(buffer, offset, length);
+         } catch (final IOException ex) {
+             ioe = ex;
+-        }
+-        notify(buffer, offset, result, ioe);
++            result = 0;
++        }
++        notifyRead(buffer, offset, result, ioe);
+         return result;
+     }
+ 
+@@ -374,4 +388,4 @@
+         observers.clear();
+     }
+ 
+-}
++}

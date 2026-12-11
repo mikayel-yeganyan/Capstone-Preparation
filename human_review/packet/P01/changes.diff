@@ -1,0 +1,122 @@
+--- V1_legacy/NumberUtils.java
++++ V2_refactored/NumberUtils.java
+@@ -747,13 +747,7 @@
+      * @return The largest of the values.
+      */
+     public static byte max(byte a, final byte b, final byte c) {
+-        if (b > a) {
+-            a = b;
+-        }
+-        if (c > a) {
+-            a = c;
+-        }
+-        return a;
++        return (byte) Math.max(Math.max(a, b), c);
+     }
+ 
+     /**
+@@ -897,13 +891,7 @@
+      * @return The largest of the values.
+      */
+     public static int max(int a, final int b, final int c) {
+-        if (b > a) {
+-            a = b;
+-        }
+-        if (c > a) {
+-            a = c;
+-        }
+-        return a;
++        return Math.max(Math.max(a, b), c);
+     }
+ 
+     /**
+@@ -938,13 +926,7 @@
+      * @return The largest of the values.
+      */
+     public static long max(long a, final long b, final long c) {
+-        if (b > a) {
+-            a = b;
+-        }
+-        if (c > a) {
+-            a = c;
+-        }
+-        return a;
++        return Math.max(Math.max(a, b), c);
+     }
+ 
+     /**
+@@ -978,13 +960,7 @@
+      * @return The largest of the values.
+      */
+     public static short max(short a, final short b, final short c) {
+-        if (b > a) {
+-            a = b;
+-        }
+-        if (c > a) {
+-            a = c;
+-        }
+-        return a;
++        return (short) Math.max(Math.max(a, b), c);
+     }
+ 
+     /**
+@@ -1018,13 +994,7 @@
+      * @return The smallest of the values.
+      */
+     public static byte min(byte a, final byte b, final byte c) {
+-        if (b < a) {
+-            a = b;
+-        }
+-        if (c < a) {
+-            a = c;
+-        }
+-        return a;
++        return (byte) Math.min(Math.min(a, b), c);
+     }
+ 
+     /**
+@@ -1134,13 +1104,7 @@
+      * @return The smallest of the values.
+      */
+     public static int min(int a, final int b, final int c) {
+-        if (b < a) {
+-            a = b;
+-        }
+-        if (c < a) {
+-            a = c;
+-        }
+-        return a;
++        return Math.min(Math.min(a, b), c);
+     }
+ 
+     /**
+@@ -1175,13 +1139,7 @@
+      * @return The smallest of the values.
+      */
+     public static long min(long a, final long b, final long c) {
+-        if (b < a) {
+-            a = b;
+-        }
+-        if (c < a) {
+-            a = c;
+-        }
+-        return a;
++        return Math.min(Math.min(a, b), c);
+     }
+ 
+     /**
+@@ -1215,13 +1173,7 @@
+      * @return The smallest of the values.
+      */
+     public static short min(short a, final short b, final short c) {
+-        if (b < a) {
+-            a = b;
+-        }
+-        if (c < a) {
+-            a = c;
+-        }
+-        return a;
++        return (short) Math.min(Math.min(a, b), c);
+     }
+ 
+     /**

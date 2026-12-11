@@ -1,0 +1,43 @@
+Analysis
+
+The class is already small and well-structured, so the refactoring is deliberately conservative.
+
+Code smells
+
+Duplicated delegation boilerplate. close(), flush() and all three write methods repeat getStream(), the same // TODO for 4.0 comment and @SuppressWarnings("resource").
+Inline condition logic. The "would this write exceed the threshold?" check is buried in checkThreshold alongside the state change and rollback.
+Mixed responsibilities in checkThreshold. It evaluates the condition, mutates state, fires the event and rolls back on failure, all in one block.
+Verbose null defaulting (x == null ? default : x) in the constructor.
+Documentation inaccuracies. The class Javadoc says the event fires on "every subsequent write", but the code fires it once, until resetByteCount() is called. isThresholdExceeded says "reached" where the check is "exceeded".
+Unnamed intent. The no-op getter is documented only by a comment, and NOOP_OS_GETTER doesn't follow the usual constant-naming style of its own file.
+
+Constraints I'm respecting
+
+Java 8 compatibility. Commons IO 2.x targets Java 8, so var, Objects.requireNonNullElse (Java 9) and records are out. They would also be wrong for this class.
+The getStream() / getOutputStream() call path stays intact. Subclasses such as DeferredFileOutputStream may override either one, so I must not bypass getStream().
+No change to the protected hooks (checkThreshold, thresholdReached, resetByteCount, setByteCount), to the order of operations in write, or to exception types and ordering.
+Refactored code
+Summary
+
+I haven't compiled or run tests against the refactored file. It follows the same operation order as the original, so your existing test suite should pass unchanged.
+
+Changes and the smells they address
+
+Change	Smell addressed
+Added private delegate() used by close, flush and all three write methods	Removed the five repeated getStream() calls, // TODO for 4.0 comments and @SuppressWarnings("resource") annotations. The 4.0 migration to getOutputStream() is now a one-line change.
+Split checkThreshold into wouldExceedThreshold(int) and fireThresholdReached()	Separated the condition, the state mutation and the rollback-on-failure logic. Each piece now has a name that states its intent, and the code is easier to read and test.
+Replaced x == null ? default : x with x != null ? x : default	The positive condition reads more naturally. I avoided Objects.requireNonNullElse because it needs Java 9.
+Corrected Javadoc on the class (the event fires once, not on "every subsequent write") and on isThresholdExceeded ("exceeded", not "reached")	The documentation now matches the actual behavior.
+Improved the comment on NOOP_OS_GETTER	Clearer intent.
+
+Intentionally unchanged
+
+Public and protected API: every signature, including the deprecated getStream(), is the same.
+Exception behavior:
+NullPointerException is still thrown for a null array in write(byte[]) before any state changes.
+checkFromIndexSize still runs before checkThreshold.
+thresholdExceeded is still rolled back on IOException or RuntimeException from thresholdReached().
+close() still swallows IOException from flush().
+getStream() dispatch: delegate() still calls the deprecated getStream() rather than getOutputStream(), because DeferredFileOutputStream and third-party subclasses may override either one.
+Method order and written updates: written is still updated only after a successful delegate write.
+Scope: I added no new dependencies and no abstractions. Anything heavier, such as a strategy or state object, would be over-engineering for a class this size.

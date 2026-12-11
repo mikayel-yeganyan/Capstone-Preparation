@@ -1,0 +1,250 @@
+Daikon version 5.9.0, released September 1, 2026; http://plse.cs.washington.edu/daikon.
+Reading declaration files Processing trace data; reading 1 dtrace file:
+
+No return from procedure observed 32 times.  Unmatched entries are ignored!
+Unterminated calls:
+  org.apache.commons.lang3.time.DurationFormatUtils.formatPeriod(long, long, java.lang.String, boolean, java.util.TimeZone) : 5 invocations
+  org.apache.commons.lang3.time.DurationFormatUtils.lexx(java.lang.String) : 9 invocations
+  org.apache.commons.lang3.time.DurationFormatUtils.formatDurationHMS(long) : 1 invocation
+  org.apache.commons.lang3.time.DurationFormatUtils.formatDuration(long, java.lang.String) : 4 invocations
+  org.apache.commons.lang3.time.DurationFormatUtils.formatDuration(long, java.lang.String, boolean) : 7 invocations
+  org.apache.commons.lang3.time.DurationFormatUtils.formatDurationWords(long, boolean, boolean) : 1 invocation
+  org.apache.commons.lang3.time.DurationFormatUtils.formatPeriod(long, long, java.lang.String) : 2 invocations
+  org.apache.commons.lang3.time.DurationFormatUtils.formatDurationISO(long) : 1 invocation
+  org.apache.commons.lang3.time.DurationFormatUtils.format(org.apache.commons.lang3.time.DurationFormatUtils$Token[], long, long, long, long, long, long, long, boolean) : 1 invocation
+  org.apache.commons.lang3.time.DurationFormatUtils.formatPeriodISO(long, long) : 1 invocation
+End of report for procedures not returned from.  Unmatched entries are ignored!
+
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils:::CLASS
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == 60
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == 24
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN has only one value
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN != null
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == "'P'yyyy'Y'M'M'd'DT'H'H'm'M's.SSS'S'"
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils:::OBJECT
+this has only one value
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.DurationFormatUtils():::EXIT
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.format(org.apache.commons.lang3.time.DurationFormatUtils$Token[], long, long, long, long, long, long, long, boolean):::ENTER
+tokens != null
+tokens.getClass().getName() == org.apache.commons.lang3.time.DurationFormatUtils$Token[].class
+tokens[] elements != null
+years >= 0
+days >= 0
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != years
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != months
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != days
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != hours
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != minutes
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != seconds
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != milliseconds
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR > size(tokens[])
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != years
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != months
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != days
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != hours
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != minutes
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != seconds
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != milliseconds
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY > size(tokens[])
+milliseconds != size(tokens[])-1
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.format(org.apache.commons.lang3.time.DurationFormatUtils$Token[], long, long, long, long, long, long, long, boolean):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+tokens[] == orig(tokens[])
+tokens[] elements != null
+return != null
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(years)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(months)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(days)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(hours)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(minutes)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(seconds)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(milliseconds)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR > orig(size(tokens[]))
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(years)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(months)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(days)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(hours)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(minutes)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(seconds)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(milliseconds)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY > orig(size(tokens[]))
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString != return.toString
+orig(milliseconds) != size(tokens[])-1
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatDuration(long, java.lang.String):::ENTER
+durationMillis >= 0
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != durationMillis
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != durationMillis
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString != format.toString
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatDuration(long, java.lang.String):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+format.toString == orig(format.toString)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(durationMillis)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(durationMillis)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString != format.toString
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString != return.toString
+format.toString >= return.toString
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatDuration(long, java.lang.String, boolean):::ENTER
+durationMillis >= 0
+format != null
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != durationMillis
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != durationMillis
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatDuration(long, java.lang.String, boolean):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+format.toString == orig(format.toString)
+return != null
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(durationMillis)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(durationMillis)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString != return.toString
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatDurationHMS(long):::ENTER
+durationMillis == 549
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatDurationHMS(long):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+return has only one value
+return.toString == "00:00:00.549"
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatDurationISO(long):::ENTER
+durationMillis == 330
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatDurationISO(long):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+return has only one value
+return.toString == "P0Y0M0DT0H0M0.330S"
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatDurationWords(long, boolean, boolean):::ENTER
+durationMillis >= 0
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatDurationWords(long, boolean, boolean):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatPeriod(long, long, java.lang.String):::ENTER
+startMillis one of { -12, 0 }
+endMillis one of { 0, 9223372036854775807L }
+format.toString one of { "", "14c1'B3y'sfV8[m+]", "The validated array index is invalid: %d" }
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatPeriod(long, long, java.lang.String):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+format.toString == orig(format.toString)
+format.toString one of { "", "14c1'B3y'sfV8[m+]", "The validated array index is invalid: %d" }
+return.toString one of { "", "14c1B3y0fV8", "The vali228ate228 arra292277024 in228ex i25975 invali228: %228" }
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatPeriod(long, long, java.lang.String, boolean, java.util.TimeZone):::ENTER
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != startMillis
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != endMillis
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != startMillis
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != endMillis
+startMillis <= endMillis
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatPeriod(long, long, java.lang.String, boolean, java.util.TimeZone):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+format.toString == orig(format.toString)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(startMillis)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(endMillis)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(startMillis)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(endMillis)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString != return.toString
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatPeriodISO(long, long):::ENTER
+startMillis == -1810
+endMillis == 3600000
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.formatPeriodISO(long, long):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+return has only one value
+return.toString == "P0Y0M0DT1H0M1.810S"
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.lexx(java.lang.String):::ENTER
+format != null
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.lexx(java.lang.String):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+format.toString == orig(format.toString)
+return != null
+return.getClass().getName() == org.apache.commons.lang3.time.DurationFormatUtils$Token[].class
+return[] elements != null
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR > size(return[])
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY > size(return[])
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.localEpochDay(java.util.Calendar):::ENTER
+calendar.getClass().getName() == java.util.GregorianCalendar.class
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.localEpochDay(java.util.Calendar):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+return == 0
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.paddedValue(long, boolean, int):::ENTER
+value >= 0
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != value
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR > count
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != value
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY > count
+value % count == 0
+===========================================================================
+org.apache.commons.lang3.time.DurationFormatUtils.paddedValue(long, boolean, int):::EXIT
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR == orig(org.apache.commons.lang3.time.DurationFormatUtils.SECONDS_PER_MINUTES)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY == orig(org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString == orig(org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString)
+return != null
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR != orig(value)
+org.apache.commons.lang3.time.DurationFormatUtils.MINUTES_PER_HOUR > orig(count)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY != orig(value)
+org.apache.commons.lang3.time.DurationFormatUtils.HOURS_PER_DAY > orig(count)
+org.apache.commons.lang3.time.DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN.toString < return.toString
+Exiting Daikon.

@@ -1,0 +1,5 @@
+Daikon version 5.9.0, released September 1, 2026; http://plse.cs.washington.edu/daikon.
+Reading declaration files Processing trace data; reading 1 dtrace file:
+
+Unexpected end of dtrace record at /mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/results/gemini/M12/v1.dtrace.gz line 1501974
+  Expected to find variable name for program point org.apache.commons.lang3.text.StrBuilder.ensureCapacity(int):::EXIT1854

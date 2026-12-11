@@ -1,0 +1,16 @@
+--- V1_legacy/StrBuilder.java
++++ V2_refactored/StrBuilder.java
+@@ -1162,11 +1162,8 @@
+      * @see #setNewLineText(String)
+      */
+     public StrBuilder appendNewLine() {
+-        if (newLine == null)  {
+-            append(System.lineSeparator());
+-            return this;
+-        }
+-        return append(newLine);
++        append(newLine == null ? System.lineSeparator() : newLine);
++        return this;
+     }
+ 
+     /**

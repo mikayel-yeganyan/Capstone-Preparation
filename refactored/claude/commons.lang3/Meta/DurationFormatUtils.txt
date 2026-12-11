@@ -1,0 +1,45 @@
+Before changing anything I want to build a safety net. I'll get a JDK and the real Commons Lang sources, so I can compare the original and the refactored class on a large number of generated inputs.
+
+The baseline compiles at --release 8, so I'll keep the refactor Java 8-compatible. Commons Lang's baseline is Java 8 and raising it would be a build-level change. Now the refactored class.
+
+I've refactored DurationFormatUtils.java, and it behaves identically to the original in over 1.5 million side-by-side comparisons. It compiles at --release 8 with no new lint warnings. I kept it at Java 8 because Commons Lang's baseline is Java 8, and moving the language level would be a build change rather than a refactoring.
+
+Analysis (before the changes)
+Code smell	Where	Planned fix
+God method, 99 lines, 7 mutable locals, flag-driven switch	lexx	Extract a single-use PatternParser with one small method per construct
+Complex state machine (6 flags, about 80 lines)	format	Extract a Renderer that handles optional blocks, plus a valueText helper
+Long parameter list (9 args)	format	Introduce a DurationFields parameter object and keep the old signature as an adapter
+Long method with 3 phases mixed together	formatPeriod	Split into between → borrowNegativeTimeFields → borrowNegativeCalendarFields → rollUpUnrequestedUnits
+Copy-pasted nested ifs, temp variables (text, text1, text2…)	formatDurationWords	Data-driven removeSuccessively helper and a loop for plurals
+Parallel switches mapping char ↔ Unit ↔ value	lexx, format	Unit.fromSymbol and DurationFields.get
+Duplicated constructor setup, and the outer class reaching into token.literal	Token	Private delegating constructor, plus isLiteral(), getLiteral() and getOptionalIndex()
+Magic 12, typo'd constant SECONDS_PER_MINUTES, and while used as if	formatPeriod	MONTHS_PER_YEAR, SECONDS_PER_MINUTE, and a plain if
+Duplicated if (has DAY) { x = ms / …; ms -= … } cascade	formatDuration	A wholeUnits helper
+Stale comment saying "normalizing to GMT"	formatPeriod	Corrected, since it uses the caller's time zone
+What changed
+Complexity: the largest methods dropped from roughly 100, 85, 80 and 50 lines to at most 24 lines each.
+Cohesion and testability: the parsing, rendering and calendar-borrowing logic each live in a small private class that can be reasoned about on its own.
+Immutability: Token and DurationFields are the only mutable objects, and both stay internal.
+Dead code: removed the Date import and the new Date(ms) allocation (setTimeInMillis is what setTime calls anyway).
+Preserved on purpose
+Public API: the public signatures, the deprecated public constructor, and the exception types and messages (IllegalArgumentException, and the explicit NPE messages "literal" / "value") are unchanged.
+Package-private surface: lexx, format(Token[], 7 longs, boolean), Token (both constructors) and Unit are kept, since tests in this package typically use them.
+Existing oddities, kept as they were:
+[ and ] don't end an open unquoted literal, so "a[b]c" lexes as one non-optional literal abc.
+Token.equals ignores optionalIndex.
+Negative values passed straight to format pad as 0-5.
+
+These look like bugs but are existing behavior, so I flagged them without fixing them.
+
+Verification
+A harness ran the original (renamed) and the refactored class side by side against the real Commons Lang sources. It covered random and edge-case patterns, durations including Long.MAX_VALUE and negatives, formatPeriod across 13 named zones plus random zone IDs (DST, leap years, extreme epochs, reversed ranges), hand-built tokens and the Token API. Return values and exception types/messages all matched.
+I checked that the harness can fail by planting two bugs; it caught both.
+Not run: the upstream JUnit suite, because it needs dependencies I couldn't fetch here, so please run your own tests too.
+
+Trade-off: in a micro-benchmark the refactored class was about 10–30% slower, roughly 0.1–0.2 µs per call, because of the small helper objects. If this sits on a very hot path, that's worth a look.
+
+If your baseline is Java 14 or later, DurationFields.get could become a switch expression and Token.equals could use pattern matching. I left those out to keep Java 8 compatibility.
+
+Files are in /mnt/user-data/outputs:
+
+DurationFormatUtils.java

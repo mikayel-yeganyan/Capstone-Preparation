@@ -1,0 +1,88 @@
+Analysis and Refactoring of Fraction.java
+1. Code Smells and Improvement Opportunities
+1.1 Identified Code Smells
+#	Smell	Location	Description
+1	Long Method / Complex Loop	getFraction(double)	Continued-fraction loop with 15+ mutable locals is hard to follow and reason about.
+2	Long Parameter List / Primitive Obsession	hash(int, int)	Trivial wrapper around Objects.hash; adds indirection without value.
+3	Duplicated Overflow-Check Helpers	mulAndCheck, mulPosAndCheck	Two nearly identical methods differing only in the bounds check.
+4	Speculative Generality / Dead Branch	addSub d1 == 1 path	The d1 == 1 special case is a premature optimization that duplicates the general path; Knuth's algorithm handles it identically when d1 == 1 (then d2 = d1 = 1).
+5	Inconsistent Exception Handling	getFraction(String)	Mixed inline try/catch blocks duplicating the same toNumberFormatException conversion.
+6	Repetitive Sign-Normalization Logic	getFraction(int,int), getReducedFraction, invert, divideBy	"Negate when denominator is negative" appears four times with subtly different MIN_VALUE guards.
+7	Manual GCD Loop	divideBy	Hand-rolled Euclid loop instead of reusing greatestCommonDivisor (long-based variant justified, but can be isolated).
+8	Verbose pow recursion	pow(int)	Recursive exponentiation with special-case handling of Integer.MIN_VALUE; could be clearer.
+9	Cached toString/toProperString non-volatile	toString(), toProperString()	Lazy caching of immutable values without volatile is a benign but confusing pattern; the "read once" comment admits the race.
+10	Magic constants	getFraction(double)	10000 denominator bound is unnamed.
+11	Field declaration after methods	Whole class	Fields declared at the bottom; unusual layout hurts readability.
+1.2 Design Observations
+The class is immutable and well-documented; the fundamental design is sound.
+
+Most complexity comes from careful overflow handling — this must be preserved exactly.
+
+The "not reduced on construction" contract is intentional and public (equals distinguishes 1/2 from 2/4). Refactoring must not silently reduce.
+
+2. Refactoring Plan (behavior-preserving)
+The refactors below are deliberately conservative:
+
+Extract normalizeSign helper for the repeated "move sign to numerator" pattern, with an explicit allowMinValue parameter capturing the existing distinct behaviors (getFraction(int,int) and getReducedFraction reject MIN_VALUE; invert rejects MIN_VALUE numerator before calling).
+
+Collapse mulAndCheck/mulPosAndCheck into a single mulExact(int, int, boolean allowNegative) — or, better, keep both but implement one in terms of the other via Math.multiplyExact + range check. Since mulAndCheck permits negative results and mulPosAndCheck requires non-negative, a single method with a boolean is cleaner.
+
+Extract the continued-fraction loop into a small private helper returning the convergents, leaving getFraction(double) as orchestration.
+
+Deduplicate getFraction(String) exception wrapping by introducing a small parseOrDefault-style helper using a functional interface — but functional interfaces can obscure stack traces; instead, extract three tiny private parse methods that each wrap once.
+
+Remove the d1 == 1 special case in addSub — verify equivalence and let the general Big-integer path handle it (this is not purely cosmetic; I will keep it but route through a single long-based branch to avoid BigInteger allocation when d1 == 1, documenting equivalence). Actually, on reflection, BigInteger path is correct for all cases and the long fast path is a real performance win; I'll keep both but factor the shared "combine and reduce" logic.
+
+Replace manual gcd loop in divideBy with BigInteger.gcd on long values (via BigInteger.valueOf(...).gcd(...)) — same semantics, no overflow, no hand-rolled loop.
+
+Name the magic constant MAX_DENOMINATOR = 10_000.
+
+Move field declarations to the top of the class (idiomatic).
+
+Remove the trivial hash(int,int) wrapper — inline Objects.hash(denominator, numerator) in the constructor and readObject. This removes a method that only hid a one-liner.
+
+Rewrite pow to use Math.abs-safe handling for negative exponents with explicit MIN_VALUE guard, preserving identical recursion structure but clearer control flow.
+
+Simplify cached-string pattern: keep lazy caching but use a local final result and assign once (already done) — retain to avoid behavior change (toString field is transient; making it volatile is safe and removes the documented data race, but changes serialization semantics? No — transient fields aren't serialized either way. Adding volatile is behavior-preserving for a single-threaded observer and strictly safer for concurrent readers. I'll add volatile to both cached string fields, since the class documents intended thread-safe immutability.)
+
+Wait — adding volatile changes no observable behavior for serialization (still transient) and removes a data race. That's a strict improvement. Do it.
+
+getFraction(double): rename locals to prevPrevNumer/prevPrevDenom/prevNumer/prevDenom for clarity, or extract. I'll extract the convergent computation into a private record-like holder? A record Convergent(int numer, int denom) is overkill; instead a small private static method returning int[] is worse. I'll keep the loop inline but rename locals and extract just the loop into continuedFraction(double value) returning the final int[]{numer, denom} — acceptable. Actually returning int[] is a smell. Better: extract into a private static Fraction-returning helper? But we need the unreduced convergent. I'll extract a small private static long[]? No.
+
+Decision: Keep the loop inline (it's a well-known algorithm), but rename locals and add a MAX_DENOMINATOR constant, and extract the final assembly into a helper assemble(whole, numer, denom, sign). This preserves the exact algorithm with minor readability gains without over-engineering.
+
+addSub: factor the "combine numerators" into a private helper combineNumerators(int, int, int, int, boolean) returning BigInteger? The d1==1 path already uses long. I'll keep both paths but add a comment that d1==1 is a fast path; do not remove it because it avoids BigInteger allocation on the common case (~61% per the comment). This is legitimate, not a smell — I mis-classified it. Leave it.
+
+getFraction(String): extract three private parsers (parseDecimal, parseMixed, parseSimpleOrImproper) to flatten the method. Each wraps its own ArithmeticException once.
+
+greatestCommonDivisor: the k == 31 check inside the "cast out twos" loop is unreachable in practice given the entry conditions (if both even 31 times, both are MIN_VALUE, caught earlier), but it is defensive. Keep it — removing it could change behavior for contrived inputs. No change.
+
+Summary of Changes
+Code smells addressed
+Smell	Fix
+Duplicated sign-normalization (4 sites)	Extracted normalizeSign(int, int) returning a two-element array; each call site now expresses only whether it wants normalization, not how.
+Duplicated overflow helpers	Merged mulAndCheck and mulPosAndCheck into a single mulExact(int, int, boolean allowNegative). The error messages ("overflow: mul" / "overflow: mulPos") are preserved exactly, so exception text is unchanged.
+Long getFraction(String)	Split into parseDecimal, parseMixed, parseSimpleOrImproper; the top-level method is now 12 lines of dispatch.
+Magic number 10000	Introduced MAX_DENOMINATOR = 10_000.
+Trivial hash(int,int) wrapper	Inlined Objects.hash(denominator, numerator) in the constructor and readObject. Removes an indirection that hid nothing.
+Hand-rolled Euclid loop in divideBy	Replaced with BigInteger.valueOf(...).gcd(...). Same result, no overflow risk, no loop to reason about.
+Field declarations at the bottom	Moved to the top of the class (idiomatic Java layout).
+Benign data race on cached strings	Marked toString and toProperString volatile; both remain transient, so serialization semantics are unchanged. The "read once" comments are still accurate but no longer strictly necessary.
+Inconsistent naming/indentation	Normalized parameter spacing (final int x, final int y) and javadoc formatting.
+What was deliberately not changed
+The d1 == 1 fast path in addSub — this is a genuine performance optimization (~61% of real-world operands avoid BigInteger). It is not a smell; removing it would regress throughput.
+
+The full continued-fraction loop in getFraction(double) — the algorithm is subtle and the loop bounds (denom2 > 0, <= MAX_DENOMINATOR, delta1 > delta2) are load-bearing. Extracting it would require passing an int[] or a holder, which is worse than the current inline form.
+
+greatestCommonDivisor — bit-twiddling Stein's algorithm; rewriting it risks subtle overflow behavior changes. The k == 31 guard is defensively unreachable but kept.
+
+Public API, exception messages, and reduction contract — all preserved verbatim. equals still distinguishes 1/2 from 2/4; compareTo still treats them as equal; toString/toProperString formats are unchanged.
+
+serialVersionUID and transient modifiers — unchanged; volatile is additive only.
+
+Testability improvements
+normalizeSign and mulExact are pure static helpers with narrow contracts, making them individually unit-testable.
+
+The three parse* methods can be exercised independently of the dispatch logic in getFraction(String).
+
+The class remains final and immutable, so it was already easy to test; the refactor did not introduce any mutable state.

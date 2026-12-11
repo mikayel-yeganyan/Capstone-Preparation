@@ -1,0 +1,91 @@
+pair_id,module_id,model,test,bucket,first_line
+P01,M11,chatGPT,test213,THROW_SITE_RELOCATED,java.lang.AssertionError: Exception was not thrown in org.apache.commons.lang3.math.NumberUtils but in java.base/java.math.BigInteger.<init>(BigInteger.java:513): java.lang.NumberFormatException: Zero length BigInteger
+P01,M11,chatGPT,test212,THROW_SITE_RELOCATED,java.lang.AssertionError: Exception was not thrown in org.apache.commons.lang3.math.NumberUtils but in java.base/java.math.BigInteger.<init>(BigInteger.java:502): java.lang.NumberFormatException: Illegal embedded sign character
+P01,M11,chatGPT,test216,THROW_SITE_RELOCATED,java.lang.AssertionError: Exception was not thrown in org.apache.commons.lang3.math.NumberUtils but in java.base/java.math.BigInteger.<init>(BigInteger.java:502): java.lang.NumberFormatException: Illegal embedded sign character
+P02,M02,chatGPT,test14,OTHER_EXCEPTION,java.lang.IllegalArgumentException: Buffer size 4 must be at least 6.0 for a CharsetEncoder UTF-8.
+P02,M02,chatGPT,test10,THROW_SITE_RELOCATED,"java.lang.AssertionError: Exception was not thrown in java.util.Objects but in java.base/java.nio.CharBuffer.wrap(CharBuffer.java:535): java.lang.NullPointerException: Cannot invoke ""java.lang.CharSequence.length()"" because ""csq"" is null"
+P02,M02,chatGPT,test19,THROW_SITE_RELOCATED,"java.lang.AssertionError: Exception was not thrown in java.util.Objects but in java.base/java.nio.CharBuffer.wrap(CharBuffer.java:535): java.lang.NullPointerException: Cannot invoke ""java.lang.CharSequence.length()"" because ""csq"" is null"
+P02,M02,chatGPT,test05,THROW_SITE_RELOCATED,"java.lang.AssertionError: Exception was not thrown in org.apache.commons.io.IOUtils but in org.apache.commons.io.input.CharSequenceInputStream.read(CharSequenceInputStream.java:326): java.lang.IndexOutOfBoundsException: Array Size=0, offset=1058, length=1058"
+P02,M02,chatGPT,test00,OTHER_EXCEPTION,java.lang.IllegalArgumentException: Buffer size -993 must be at least 6.0 for a CharsetEncoder UTF-8.
+P02,M02,chatGPT,test23,OTHER_EXCEPTION,java.lang.IllegalArgumentException: Buffer size 0 must be at least 6.0 for a CharsetEncoder UTF-8.
+P02,M02,chatGPT,test08,THROW_SITE_RELOCATED,"java.lang.AssertionError: Exception was not thrown in java.util.Objects but in java.base/java.nio.CharBuffer.wrap(CharBuffer.java:535): java.lang.NullPointerException: Cannot invoke ""java.lang.CharSequence.length()"" because ""csq"" is null"
+P04,M12,chatGPT,test063,VALUE_MISMATCH,java.lang.AssertionError: expected:<3> but was:<2>
+P04,M12,chatGPT,test080,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'char[] org.apache.commons.lang3.text.StrBuilder.getBuffer()'
+P04,M12,chatGPT,test382,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'char[] org.apache.commons.lang3.text.StrBuilder.getBuffer()'
+P04,M12,chatGPT,test116,OTHER_EXCEPTION,org.junit.runners.model.TestTimedOutException: test timed out after 4000 milliseconds
+P06,M07,claude,test50,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(org.apache.commons.lang3.time.DurationFormatUtils$Unit, boolean, int)'"
+P06,M07,claude,test51,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(org.apache.commons.lang3.time.DurationFormatUtils$Unit, boolean, int)'"
+P06,M07,claude,test14,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(org.apache.commons.lang3.time.DurationFormatUtils$Unit, boolean, int)'"
+P06,M07,claude,test03,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(org.apache.commons.lang3.time.DurationFormatUtils$Unit, boolean, int)'"
+P06,M07,claude,test47,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(java.lang.StringBuilder, boolean, int)'"
+P06,M07,claude,test02,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(org.apache.commons.lang3.time.DurationFormatUtils$Unit, boolean, int)'"
+P06,M07,claude,test46,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(org.apache.commons.lang3.time.DurationFormatUtils$Unit, boolean, int)'"
+P06,M07,claude,test05,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(org.apache.commons.lang3.time.DurationFormatUtils$Unit, boolean, int)'"
+P06,M07,claude,test49,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(org.apache.commons.lang3.time.DurationFormatUtils$Unit, boolean, int)'"
+P06,M07,claude,test04,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(java.lang.StringBuilder, boolean, int)'"
+P06,M07,claude,test48,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(org.apache.commons.lang3.time.DurationFormatUtils$Unit, boolean, int)'"
+P06,M07,claude,test01,VALUE_MISMATCH,org.junit.ComparisonFailure: expected:<Ne1te0[ optional block at in0]ex: > but was:<Ne1te0[0 optional block at in]ex: >
+P06,M07,claude,test45,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(java.lang.StringBuilder, boolean, int)'"
+P06,M07,claude,test07,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(java.lang.StringBuilder, boolean, int)'"
+P06,M07,claude,test06,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.DurationFormatUtils$Token.<init>(java.lang.StringBuilder, boolean, int)'"
+P06,M07,claude,test35,VALUE_MISMATCH,org.junit.ComparisonFailure: expected:<The vali228ate[228 arra292277024 in228ex i25975 invali228: %228]> but was:<The vali228ate[ arra292277024 in228ex i25975 invali228: %]>
+P06,M07,claude,test24,VALUE_MISMATCH,org.junit.ComparisonFailure: expected:<...8a29227702455 7 hour[55 12 372inute55 55 55]econ22855> but was:<...8a29227702455 7 hour[ 12 372inute55 55 ]econ22855>
+P07,M05,gemini,test02,OTHER_EXCEPTION,java.lang.AssertionError
+P07,M05,gemini,test24,MISSING_EXCEPTION,java.lang.AssertionError: Expecting exception: NullPointerException
+P07,M05,gemini,test09,MISSING_EXCEPTION,java.lang.AssertionError: Expecting exception: IndexOutOfBoundsException
+P08,M08,gemini,test029,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'org.apache.commons.lang3.builder.EqualsBuilder$Builder org.apache.commons.lang3.builder.EqualsBuilder.builder()'
+P08,M08,gemini,test027,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'org.apache.commons.lang3.builder.EqualsBuilder$Builder org.apache.commons.lang3.builder.EqualsBuilder.builder()'
+P08,M08,gemini,test024,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'org.apache.commons.lang3.builder.EqualsBuilder$Builder org.apache.commons.lang3.builder.EqualsBuilder.builder()'
+P08,M08,gemini,test015,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'org.apache.commons.lang3.builder.EqualsBuilder$Builder org.apache.commons.lang3.builder.EqualsBuilder.builder()'
+P08,M08,gemini,test046,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'org.apache.commons.lang3.builder.EqualsBuilder$Builder org.apache.commons.lang3.builder.EqualsBuilder.builder()'
+P08,M08,gemini,test043,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'org.apache.commons.lang3.builder.EqualsBuilder$Builder org.apache.commons.lang3.builder.EqualsBuilder.builder()'
+P08,M08,gemini,test131,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'org.apache.commons.lang3.builder.EqualsBuilder$Builder org.apache.commons.lang3.builder.EqualsBuilder.builder()'
+P09,M10,gemini,test046,THROW_SITE_RELOCATED,java.lang.AssertionError: Exception was not thrown in java.lang.Math but in org.apache.commons.lang3.math.Fraction.mulPosAndCheck(Fraction.java:435): java.lang.ArithmeticException: overflow: mulPos
+P09,M10,gemini,test044,MISSING_EXCEPTION,java.lang.AssertionError: Expecting exception: ArithmeticException
+P09,M10,gemini,test040,THROW_SITE_RELOCATED,java.lang.AssertionError: Exception was not thrown in java.lang.Math but in org.apache.commons.lang3.math.Fraction.mulAndCheck(Fraction.java:417): java.lang.ArithmeticException: overflow: mul
+P09,M10,gemini,test086,THROW_SITE_RELOCATED,java.lang.AssertionError: Exception was not thrown in java.lang.Math but in org.apache.commons.lang3.math.Fraction.mulAndCheck(Fraction.java:417): java.lang.ArithmeticException: overflow: mul
+P10,M03,deepseek,test202,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromIndexSize(java.lang.String, int, int)'"
+P10,M03,deepseek,test091,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'org.apache.commons.io.output.UnsynchronizedByteArrayOutputStream org.apache.commons.io.IOUtils.copyToOutputStream(java.io.InputStream, long, int)'"
+P10,M03,deepseek,test058,OTHER_EXCEPTION,java.lang.NullPointerException
+P10,M03,deepseek,test179,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromToIndex(int, int, int)'"
+P10,M03,deepseek,test059,THROW_SITE_RELOCATED,java.lang.AssertionError: Exception was not thrown in org.apache.commons.io.IOUtils but in java.base/java.util.Objects.requireNonNull(Objects.java:209): java.lang.NullPointerException
+P10,M03,deepseek,test180,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromToIndex(int, int, int)'"
+P10,M03,deepseek,test181,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromToIndex(java.lang.CharSequence, int, int)'"
+P10,M03,deepseek,test061,OTHER_EXCEPTION,java.lang.NegativeArraySizeException: -90
+P10,M03,deepseek,test182,OTHER_EXCEPTION,java.lang.IllegalArgumentException: Length must not be negative: -136
+P10,M03,deepseek,test063,OTHER_EXCEPTION,java.lang.IllegalArgumentException: Length must not be negative: -1345
+P10,M03,deepseek,test064,MISSING_EXCEPTION,java.lang.AssertionError: Expecting exception: IndexOutOfBoundsException
+P10,M03,deepseek,test067,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'org.apache.commons.io.output.UnsynchronizedByteArrayOutputStream org.apache.commons.io.IOUtils.copyToOutputStream(java.io.InputStream, long, int)'"
+P10,M03,deepseek,test070,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'org.apache.commons.io.output.UnsynchronizedByteArrayOutputStream org.apache.commons.io.IOUtils.copyToOutputStream(java.io.InputStream, long, int)'"
+P10,M03,deepseek,test076,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromIndexSize(char[], int, int)'"
+P10,M03,deepseek,test077,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromIndexSize(java.lang.String, int, int)'"
+P10,M03,deepseek,test199,VALUE_MISMATCH,java.lang.AssertionError: expected:<68> but was:<0>
+P10,M03,deepseek,test040,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'org.apache.commons.io.output.UnsynchronizedByteArrayOutputStream org.apache.commons.io.IOUtils.copyToOutputStream(java.io.InputStream, long, int)'"
+P10,M03,deepseek,test166,THROW_SITE_RELOCATED,"java.lang.AssertionError: Exception was not thrown in java.util.Objects but in java.base/java.nio.file.Files.provider(Files.java:105): java.lang.NullPointerException: Cannot invoke ""java.nio.file.Path.getFileSystem()"" because ""path"" is null"
+P10,M03,deepseek,test145,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'byte[] org.apache.commons.io.channels.ByteArraySeekableByteChannel$Builder.getByteArray()'
+P10,M03,deepseek,test114,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromIndexSize(byte[], int, int)'"
+P10,M03,deepseek,test115,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromIndexSize(char[], int, int)'"
+P10,M03,deepseek,test236,OTHER_EXCEPTION,java.lang.NegativeArraySizeException: -1928
+P10,M03,deepseek,test242,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'java.lang.Throwable org.apache.commons.io.IOUtils.closeQuietlySuppress(java.io.Closeable, java.lang.Throwable)'"
+P10,M03,deepseek,test003,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromToIndex(java.lang.CharSequence, int, int)'"
+P10,M03,deepseek,test004,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromIndexSize(char[], int, int)'"
+P10,M03,deepseek,test008,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromToIndex(java.lang.CharSequence, int, int)'"
+P10,M03,deepseek,test009,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromIndexSize(java.lang.String, int, int)'"
+P10,M03,deepseek,test221,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'org.apache.commons.io.output.UnsynchronizedByteArrayOutputStream org.apache.commons.io.IOUtils.copyToOutputStream(java.io.InputStream, long, int)'"
+P10,M03,deepseek,test104,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromToIndex(int, int, int)'"
+P10,M03,deepseek,test225,VALUE_MISMATCH,org.junit.ComparisonFailure: expected:<[IOUtils.class
+P10,M03,deepseek,test105,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromIndexSize(int, int, int)'"
+P10,M03,deepseek,test106,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromIndexSize(int, int, int)'"
+P10,M03,deepseek,test107,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.io.IOUtils.checkFromIndexSize(int, int, int)'"
+P10,M03,deepseek,test109,INTERNAL_API_COUPLING,java.lang.NoClassDefFoundError: Could not initialize class org.apache.commons.io.IOUtils$ScratchChars
+P10,M03,deepseek,test111,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'byte[] org.apache.commons.io.IOUtils$ScratchBytes.array()'
+P11,M09,claude,test76,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.FastDateParser$TimeZoneStrategy.<init>(java.util.Locale, boolean)'"
+P11,M09,claude,test66,VALUE_MISMATCH,java.lang.AssertionError: expected:<110> but was:<-1>
+P11,M09,claude,test23,VALUE_MISMATCH,java.lang.AssertionError: expected:<3984> but was:<-1>
+P11,M09,claude,test61,INTERNAL_API_COUPLING,"java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.FastDateParser$TimeZoneStrategy.<init>(java.util.Locale, boolean)'"
+P11,M09,claude,test11,MISSING_EXCEPTION,java.lang.AssertionError: Expecting exception: NullPointerException
+P11,M09,claude,test09,THROW_SITE_RELOCATED,"java.lang.AssertionError: Exception was not thrown in org.apache.commons.lang3.time.FastDateParser but in org.apache.commons.lang3.time.FastDateParser$NumberStrategy.parse(FastDateParser.java:279): java.lang.NullPointerException: Cannot invoke ""java.text.ParsePosition.getIndex()"" because ""pos"" is nu"
+P11,M09,claude,test06,VALUE_MISMATCH,java.lang.AssertionError: expected not same
+P11,M09,claude,test05,VALUE_MISMATCH,java.lang.AssertionError: expected not same
+P11,M09,claude,test02,INTERNAL_API_COUPLING,java.lang.NoSuchMethodError: 'void org.apache.commons.lang3.time.FastDateParser$TimeZoneStrategy.clearIsoExtendedCache()'
+P12,M06,claude,test7,INTERNAL_API_COUPLING,java.lang.IllegalAccessError: class org.apache.commons.io.input.WindowsLineEndingInputStream_ESTest tried to access private field org.apache.commons.io.input.WindowsLineEndingInputStream.atSlashLf (org.apache.commons.io.input.WindowsLineEndingInputStream_ESTest and org.apache.commons.io.input.Window

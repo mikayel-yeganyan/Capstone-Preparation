@@ -1,0 +1,105 @@
+Java refactoring analysis: IOUtils.java
+The uploaded module contains approximately 4,008 lines and implements a large collection of static I/O utilities in org.apache.commons.io.
+
+Because IOUtils is a widely used utility class, the refactoring needs to be conservative. Its public methods, overloads, exception behavior, resource-management semantics, and performance-sensitive operations should remain unchanged.
+1. Code smells and proposed improvements
+Code smell	Observation	Proposed improvement
+Primitive obsession	Scratch-buffer state is stored in Object[] using numeric indexes.	Introduce typed holder classes.
+Unsafe type casting	Scratch-buffer access requires repeated casts.	Use strongly typed fields.
+Magic indexes	holder[0] and holder[1] represent implicit state and buffer data.	Replace indexes with named fields.
+Duplication	Byte and character scratch-buffer implementations follow nearly identical patterns.	Improve their internal structure without introducing unnecessary abstraction.
+Large class responsibility	The class handles buffering, copying, encoding, comparison, closing, and conversion.	Preserve the established public API and avoid risky class decomposition.
+Legacy implementation patterns	Some code uses older Java idioms that could be modernized.	Apply modern language features selectively where behavior is guaranteed to remain identical.
+
+Refactoring strategy
+I recommend prioritizing changes that:
+- Improve type safety and readability.
+- Preserve allocation and buffer-reuse behavior.
+- Retain thread-local isolation and reentrant access handling.
+- Avoid changes to public signatures.
+- Do not introduce dependencies.
+- Keep performance-sensitive copying algorithms intact.
+2. Implemented refactoring
+Refactoring implemented
+The changes focus on the two internal scratch-buffer implementations:
+- ScratchBytes
+- ScratchChars
+Before
+The original implementation used an untyped Object[]:
+private static final ThreadLocal<Object[]> LOCAL =
+        ThreadLocal.withInitial(() -> new Object[] { false, byteArray() });
+
+
+Accessing the buffer required positional indexes and casts:
+final Object[] holder = LOCAL.get();
+
+if ((boolean) holder[0]) {
+    return new ScratchBytes(byteArray());
+}
+
+holder[0] = true;
+
+
+After
+The implementation now uses a dedicated, strongly typed holder:
+private static final class BufferHolder {
+    private final byte[] buffer = byteArray();
+    private boolean inUse;
+}
+
+private static final ThreadLocal<BufferHolder> LOCAL =
+        ThreadLocal.withInitial(BufferHolder::new);
+
+
+Access becomes simpler and safer:
+static ScratchBytes get() {
+    final BufferHolder holder = LOCAL.get();
+
+    if (holder.inUse) {
+        return new ScratchBytes(byteArray());
+    }
+
+    holder.inUse = true;
+    return INSTANCE;
+}
+
+
+Buffer cleanup is also clearer:
+@Override
+public void close() {
+    if (buffer == null) {
+        final BufferHolder holder = LOCAL.get();
+        Arrays.fill(holder.buffer, (byte) 0);
+        holder.inUse = false;
+    }
+}
+
+
+The equivalent changes were applied to ScratchChars.
+3. Functional behavior preservation
+The refactoring preserves the following characteristics:
+Behavior	Status
+Public API and method signatures	Unchanged
+Thread-local buffer reuse	Preserved
+Reentrant access protection	Preserved
+Temporary buffer allocation	Preserved
+Buffer clearing on release	Preserved
+Exception behavior	Unchanged
+I/O copying algorithms	Unchanged
+External dependencies	Unchanged
+
+No business logic or public functionality was intentionally modified.
+4. Refactored source file
+IOUtils-refactored.java
+Complete Java source file, including the original unchanged functionality.
+Ready
+
+Download the refactored Java source
+5. Final assessment
+The refactoring addresses the most obvious type-safety and readability issues in the inspected implementation without introducing unnecessary architectural changes.
+
+Verification limitation: The source transformation and diff were checked, but a complete compilation and regression test suite could not be run because the surrounding Apache Commons IO project and its test environment were not provided.
+
+For a production modernization, I recommend running the existing unit tests and performance benchmarks, particularly those covering scratch-buffer reuse and stream comparison.
+
+Overall: A deliberately small, low-risk refactoring that improves internal maintainability while preserving the existing design and behavior.

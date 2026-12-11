@@ -1,0 +1,8 @@
+A,B,pairs,both_correct,only_A_correct,only_B_correct,both_wrong,exact_p_two_sided,min_attainable_p
+R1,Pipeline (verdict),11,6,4,1,0,0.375,0.062
+R2,Pipeline (verdict),11,6,4,1,0,0.375,0.062
+R1,Pipeline (attributed),11,4,6,1,0,0.125,0.016
+R2,Pipeline (attributed),11,5,5,0,1,0.062,0.062
+Reviewers (any),Pipeline (verdict),11,6,4,1,0,0.375,0.062
+Reviewers (any),Pipeline (attributed),11,4,6,1,0,0.125,0.016
+R1,R2,12,10,1,1,0,1.000,0.500

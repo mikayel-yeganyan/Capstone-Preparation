@@ -1,0 +1,6 @@
+test,kind,first_line
+test109,internal,java.lang.NoSuchMethodError: 'char[] org.apache.commons.io.IOUtils$ScratchChars.array()'
+test111,internal,java.lang.NoSuchMethodError: 'byte[] org.apache.commons.io.IOUtils$ScratchBytes.array()'
+test199,api,java.lang.AssertionError: expected:<68> but was:<135>
+test221,api,java.lang.AssertionError: expected:<136> but was:<270>
+test225,api,org.junit.ComparisonFailure: expected:<...Utils.class

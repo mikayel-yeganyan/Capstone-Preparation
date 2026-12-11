@@ -1,0 +1,98 @@
+Daikon version 5.9.0, released September 1, 2026; http://plse.cs.washington.edu/daikon.
+Reading declaration files Processing trace data; reading 1 dtrace file:
+
+No return from procedure observed 228 times.  Unmatched entries are ignored!
+Unterminated calls:
+  org.apache.commons.io.IOUtils.toString(java.net.URI, java.lang.String) : 1 invocation
+  org.apache.commons.io.IOUtils.checkFromIndexSize(java.lang.String, int, int) : 2 invocations
+  org.apache.commons.io.IOUtils.checkFromIndexSize(int, int, int) : 9 invocations
+  org.apache.commons.io.IOUtils.toString(java.io.InputStream, java.lang.String) : 2 invocations
+  org.apache.commons.io.IOUtils.toString(java.net.URL) : 1 invocation
+  org.apache.commons.io.IOUtils.toString(java.net.URL, java.nio.charset.Charset) : 4 invocations
+  org.apache.commons.io.IOUtils.toString(org.apache.commons.io.function.IOSupplier, java.nio.charset.Charset) : 4 invocations
+  org.apache.commons.io.IOUtils.toString(org.apache.commons.io.function.IOSupplier, java.nio.charset.Charset, org.apache.commons.io.function.IOSupplier) : 4 invocations
+  org.apache.commons.io.IOUtils.writeLines(java.util.Collection, java.lang.String, java.io.OutputStream, java.lang.String) : 1 invocation
+  org.apache.commons.io.IOUtils.toBufferedInputStream(java.io.InputStream) : 2 invocations
+  org.apache.commons.io.IOUtils.copy(java.io.Reader, java.io.OutputStream, java.lang.String) : 1 invocation
+  org.apache.commons.io.IOUtils.buffer(java.io.Writer, int) : 2 invocations
+  org.apache.commons.io.IOUtils.buffer(java.io.Reader, int) : 2 invocations
+  org.apache.commons.io.IOUtils.buffer(java.io.Reader) : 1 invocation
+  org.apache.commons.io.IOUtils.buffer(java.io.OutputStream, int) : 2 invocations
+  org.apache.commons.io.IOUtils.buffer(java.io.OutputStream) : 1 invocation
+  org.apache.commons.io.IOUtils.buffer(java.io.InputStream, int) : 2 invocations
+  org.apache.commons.io.IOUtils.write(java.lang.String, java.io.OutputStream, java.nio.charset.Charset) : 1 invocation
+  org.apache.commons.io.IOUtils.toByteArray(org.apache.commons.io.function.IOTriFunction, int) : 8 invocations
+  org.apache.commons.io.IOUtils.skipFully(java.io.Reader, long) : 4 invocations
+  org.apache.commons.io.IOUtils.skip(java.io.InputStream, long, java.util.function.Supplier) : 9 invocations
+  org.apache.commons.io.IOUtils.readFully(java.io.InputStream, byte[], int, int) : 6 invocations
+  org.apache.commons.io.IOUtils.read(java.io.InputStream, byte[], int, int) : 5 invocations
+  org.apache.commons.io.IOUtils.checkFromIndexSize(byte[], int, int) : 4 invocations
+  org.apache.commons.io.IOUtils.readFully(java.io.InputStream, byte[]) : 4 invocations
+  org.apache.commons.io.IOUtils.checkFromToIndex(int, int, int) : 4 invocations
+  org.apache.commons.io.IOUtils.checkFromToIndex(java.lang.CharSequence, int, int) : 2 invocations
+  org.apache.commons.io.IOUtils.readFully(java.io.InputStream, int) : 4 invocations
+  org.apache.commons.io.IOUtils.toByteArray(java.io.InputStream, int) : 5 invocations
+  org.apache.commons.io.IOUtils.readFully(java.io.Reader, char[], int, int) : 1 invocation
+  org.apache.commons.io.IOUtils.read(java.io.Reader, char[], int, int) : 2 invocations
+  org.apache.commons.io.IOUtils.checkFromIndexSize(char[], int, int) : 4 invocations
+  org.apache.commons.io.IOUtils.lineIterator(java.io.Reader) : 1 invocation
+  org.apache.commons.io.IOUtils.lineIterator(java.io.InputStream, java.lang.String) : 1 invocation
+  org.apache.commons.io.IOUtils.copyToOutputStream(java.io.InputStream, long, int) : 2 invocations
+  org.apache.commons.io.IOUtils.copyLarge(java.io.InputStream, java.io.OutputStream, long, long) : 3 invocations
+  org.apache.commons.io.IOUtils.copyLarge(java.io.InputStream, java.io.OutputStream, long, long, byte[]) : 4 invocations
+  org.apache.commons.io.IOUtils.skipFully(java.io.InputStream, long) : 7 invocations
+  org.apache.commons.io.IOUtils.copyLarge(java.io.InputStream, java.io.OutputStream) : 1 invocation
+  org.apache.commons.io.IOUtils.copy(java.io.InputStream, java.io.OutputStream, int) : 1 invocation
+  org.apache.commons.io.IOUtils.copyLarge(java.io.InputStream, java.io.OutputStream, byte[]) : 1 invocation
+  org.apache.commons.io.IOUtils.copy(java.io.Reader, java.io.Writer) : 4 invocations
+  org.apache.commons.io.IOUtils.copyLarge(java.io.Reader, java.io.Writer) : 4 invocations
+  org.apache.commons.io.IOUtils.copyLarge(java.io.Reader, java.io.Writer, char[]) : 4 invocations
+  org.apache.commons.io.IOUtils.copy(java.net.URL, java.io.OutputStream) : 1 invocation
+  org.apache.commons.io.IOUtils.skip(java.io.InputStream, long) : 5 invocations
+  org.apache.commons.io.IOUtils.copy(java.net.URL, java.io.File) : 2 invocations
+  org.apache.commons.io.IOUtils.write(byte[], java.io.Writer, java.lang.String) : 2 invocations
+  org.apache.commons.io.IOUtils.copy(java.io.Reader, java.lang.Appendable, java.nio.CharBuffer) : 2 invocations
+  org.apache.commons.io.IOUtils.toCharArray(java.io.InputStream, java.lang.String) : 1 invocation
+  org.apache.commons.io.IOUtils.contentEqualsIgnoreEOL(java.io.Reader, java.io.Reader) : 2 invocations
+  org.apache.commons.io.IOUtils.contentEqualsIgnoreEOL(java.io.BufferedReader, java.io.BufferedReader) : 2 invocations
+  org.apache.commons.io.IOUtils.contentEquals(java.util.stream.Stream, java.util.stream.Stream) : 2 invocations
+  org.apache.commons.io.IOUtils.contentEquals(java.util.Iterator, java.util.Iterator) : 2 invocations
+  org.apache.commons.io.IOUtils.toInputStream(java.lang.String, java.lang.String) : 3 invocations
+  org.apache.commons.io.IOUtils.toString(byte[]) : 1 invocation
+  org.apache.commons.io.IOUtils.byteArray(int) : 1 invocation
+  org.apache.commons.io.IOUtils.toInputStream(java.lang.String) : 1 invocation
+  org.apache.commons.io.IOUtils.toInputStream(java.lang.String, java.nio.charset.Charset) : 2 invocations
+  org.apache.commons.io.IOUtils.toInputStream(java.lang.CharSequence, java.lang.String) : 2 invocations
+  org.apache.commons.io.IOUtils.toByteArray(java.io.InputStream) : 1 invocation
+  org.apache.commons.io.IOUtils.toCharArray(java.io.Reader) : 2 invocations
+  org.apache.commons.io.IOUtils.copyLarge(java.io.Reader, java.io.Writer, long, long) : 3 invocations
+  org.apache.commons.io.IOUtils.copyLarge(java.io.Reader, java.io.Writer, long, long, char[]) : 5 invocations
+  org.apache.commons.io.IOUtils.toByteArray(java.net.URLConnection) : 1 invocation
+  org.apache.commons.io.IOUtils.toByteArray(java.net.URL) : 1 invocation
+  org.apache.commons.io.IOUtils.skip(java.io.Reader, long) : 2 invocations
+  org.apache.commons.io.IOUtils.toBufferedReader(java.io.Reader, int) : 2 invocations
+  org.apache.commons.io.IOUtils.toBufferedReader(java.io.Reader) : 1 invocation
+  org.apache.commons.io.IOUtils.skipFully(java.io.InputStream, long, java.util.function.Supplier) : 4 invocations
+  org.apache.commons.io.IOUtils.resourceToURL(java.lang.String) : 2 invocations
+  org.apache.commons.io.IOUtils.resourceToURL(java.lang.String, java.lang.ClassLoader) : 9 invocations
+  org.apache.commons.io.IOUtils.resourceToString(java.lang.String, java.nio.charset.Charset, java.lang.ClassLoader) : 3 invocations
+  org.apache.commons.io.IOUtils.resourceToString(java.lang.String, java.nio.charset.Charset) : 1 invocation
+  org.apache.commons.io.IOUtils.resourceToByteArray(java.lang.String, java.lang.ClassLoader) : 3 invocations
+  org.apache.commons.io.IOUtils.resourceToByteArray(java.lang.String) : 1 invocation
+  org.apache.commons.io.IOUtils.skipFully(java.nio.channels.ReadableByteChannel, long) : 1 invocation
+  org.apache.commons.io.IOUtils.writeChunked(char[], java.io.Writer) : 2 invocations
+  org.apache.commons.io.IOUtils.write(char[], java.io.OutputStream, java.lang.String) : 2 invocations
+  org.apache.commons.io.IOUtils.write(java.lang.String, java.io.OutputStream, java.lang.String) : 1 invocation
+  org.apache.commons.io.IOUtils.toString(byte[], java.lang.String) : 1 invocation
+  org.apache.commons.io.IOUtils.toString(java.net.URI, java.nio.charset.Charset) : 3 invocations
+  org.apache.commons.io.IOUtils.toByteArray(java.io.Reader, java.nio.charset.Charset) : 1 invocation
+  org.apache.commons.io.IOUtils.copy(java.io.Reader, java.io.OutputStream, java.nio.charset.Charset) : 1 invocation
+  org.apache.commons.io.IOUtils.readLines(java.io.Reader) : 1 invocation
+  org.apache.commons.io.IOUtils.toString(java.net.URI) : 1 invocation
+  org.apache.commons.io.IOUtils.write(char[], java.io.Writer) : 1 invocation
+  org.apache.commons.io.IOUtils.write(byte[], java.io.OutputStream) : 1 invocation
+  org.apache.commons.io.IOUtils.read(java.io.Reader, char[]) : 1 invocation
+  org.apache.commons.io.IOUtils.toByteArray(java.io.Reader, java.lang.String) : 1 invocation
+  org.apache.commons.io.IOUtils.readLines(java.io.InputStream, java.lang.String) : 1 invocation
+End of report for procedures not returned from.  Unmatched entries are ignored!
+

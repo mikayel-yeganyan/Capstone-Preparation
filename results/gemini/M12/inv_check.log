@@ -1,0 +1,3 @@
+Exception in thread "main" java.lang.Error: File /mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/results/gemini/M12/v1.inv.gz not found.
+	at daikon.tools.InvariantChecker.mainHelper(InvariantChecker.java:205)
+	at daikon.tools.InvariantChecker.main(InvariantChecker.java:108)

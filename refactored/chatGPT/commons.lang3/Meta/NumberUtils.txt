@@ -1,0 +1,81 @@
+1. Code analysis
+The uploaded NumberUtils.java is a large utility class from Apache Commons Lang. It contains numeric parsing, validation, conversion, comparison, and minimum/maximum operations.
+
+The implementation is generally mature, but several areas offer opportunities for focused modernization.
+Main code smells and proposed improvements
+Code smell	Observation	Proposed improvement
+Code duplication	Similar implementations exist across primitive numeric types.	Standardize equivalent operations using Java's Math utilities where appropriate.
+Repetitive conditionals	Three-argument min/max methods repeat comparison logic.	Use Math.min() and Math.max() consistently.
+Large utility class	Many unrelated numeric operations are grouped in one class.	Preserve the existing public API and avoid unnecessary architectural changes.
+Complex parsing logic	createNumber() contains extensive branching for hexadecimal, octal, decimal, and scientific notation.	Keep the parsing algorithm intact to avoid changing edge-case behavior.
+Broad exception handling	Several conversion methods catch RuntimeException.	Preserve existing exception-handling behavior rather than narrowing exception types.
+Legacy API methods	Deprecated methods delegate to newer Java or class methods.	Retain them for backward compatibility.
+
+Refactoring strategy: Keep the changes deliberately conservative. This class has extensive numeric edge-case handling, so a large rewrite would introduce unnecessary regression risks.
+2. Implemented refactoring
+The following changes were applied:
+
+Three-argument minimum and maximum methods
+
+Replaced repetitive comparison-and-assignment blocks with Math.min() and Math.max().
+
+For example, the original implementation:
+public static int max(int a, final int b, final int c) {
+    if (b > a) {
+        a = b;
+    }
+    if (c > a) {
+        a = c;
+    }
+    return a;
+}
+
+
+Becomes:
+public static int max(int a, final int b, final int c) {
+    return Math.max(Math.max(a, b), c);
+}
+
+
+The same improvement was applied to:
+- max(byte, byte, byte)
+- max(short, short, short)
+- max(int, int, int)
+- max(long, long, long)
+- min(byte, byte, byte)
+- min(short, short, short)
+- min(int, int, int)
+- min(long, long, long)
+Explicit casts preserve the original return types for byte and short.
+
+Preserved functionality
+
+The following were intentionally left unchanged:
+- Public method signatures and visibility.
+- Numeric parsing and type-selection logic.
+- Hexadecimal and octal number handling.
+- Exception handling and error messages.
+- Null and empty-input behavior.
+- Deprecated methods and compatibility constants.
+- Existing dependencies and class structure.
+This avoids introducing behavioral changes into sensitive numeric parsing operations.
+3. Refactored source file
+
+NumberUtilsRefactored.java
+Complete refactored Java source · Apache license preserved
+Created
+
+Download NumberUtilsRefactored.java⁠
+4. Validation
+- Passed
+   Java compilation and syntax validation using temporary dependency stubs.
+- Passed
+   Original public method signatures retained.
+- No new dependencies introduced.
+- No project-level regression tests executed.
+5. Summary
+The refactoring primarily addresses duplicated comparison logic in the eight three-argument min() and max() methods.
+
+The result is a slightly shorter, more consistent implementation that uses standard Java utilities without unnecessarily restructuring a mature utility class.
+
+Overall: A conservative refactoring prioritizing readability, maintainability, and behavioral compatibility over extensive code changes.

@@ -1,0 +1,46 @@
+NOTE: Picked up JDK_JAVA_OPTIONS: --add-opens=java.desktop/java.awt=ALL-UNNAMED --add-opens=java.desktop/javax.swing=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.nio.file=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED --add-opens=java.base/sun.nio.fs=ALL-UNNAMED --add-opens=java.base/sun.security.util=ALL-UNNAMED --add-opens=java.logging/java.util.logging=ALL-UNNAMED -Djdk.attach.allowAttachSelf=true -Djava.security.manager=allow
+NOTE: Picked up JDK_JAVA_OPTIONS: --add-opens=java.desktop/java.awt=ALL-UNNAMED --add-opens=java.desktop/javax.swing=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.nio.file=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED --add-opens=java.base/sun.nio.fs=ALL-UNNAMED --add-opens=java.base/sun.security.util=ALL-UNNAMED --add-opens=java.logging/java.util.logging=ALL-UNNAMED -Djdk.attach.allowAttachSelf=true -Djava.security.manager=allow
+JUnit version 4.13.2-Daikon
+Chicory warning: ClassFile: org.slf4j.LoggerFactory - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.ILoggerFactory - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.event.LoggingEvent - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.helpers.SubstituteLoggerFactory - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.Logger - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.helpers.NOPLoggerFactory - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.helpers.Util - classfile version (49) is out of date and may not be processed correctly.
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Chicory warning: ClassFile: org.slf4j.helpers.NOPLogger - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.helpers.MarkerIgnoringBase - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.slf4j.helpers.NamedLoggerBase - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.ClassWriter - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.ClassVisitor - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.org.objectweb.asm.tree.ClassNode - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AgentProvider - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$ProcessProvider - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentTypeEvaluator$InstallationAction - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentTypeEvaluator - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentTypeEvaluator$Disabled - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$Compound - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$Accessor - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$ForModularizedVm - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$ForJ9Vm - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$ForStandardToolsJarVm - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$ForUserDefinedToolsJar - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$ForEmulatedAttachment - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AgentProvider$ForExistingAgent - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$Accessor$Simple - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.ByteBuddyAgent$AttachmentProvider$Accessor$Simple$WithExternalAttachment - classfile version (49) is out of date and may not be processed correctly.
+Chicory warning: ClassFile: org.evosuite.shaded.net.bytebuddy.agent.Attacher - classfile version (49) is out of date and may not be processed correctly.
+WARNING: A terminally deprecated method in java.lang.System has been called
+WARNING: System::setSecurityManager has been called by org.evosuite.runtime.sandbox.MSecurityManager (file:/mnt/c/Users/Mika/Desktop/AUA-Classes/GRAD/Capstone-Preparation/Assignment-9/lib/evosuite-standalone-runtime-1.2.0.jar)
+WARNING: Please consider reporting this to the maintainers of org.evosuite.runtime.sandbox.MSecurityManager
+WARNING: System::setSecurityManager will be removed in a future release
+..........
+Time: 1.183
+
+OK (10 tests)
+
